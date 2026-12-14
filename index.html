@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ai_creations | Editing Services & Order Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #09090b;
+      color: #fafafa;
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .insta-gradient {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .accent-glow {
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-50 glass-card border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full insta-gradient p-[2px]">
+          <div class="w-full h-full bg-zinc-950 rounded-full flex items-center justify-center font-extrabold text-sm text-white">
+            AI
+          </div>
+        </div>
+        <div>
+          <h1 class="font-bold text-sm sm:text-base leading-tight">Ai_creations</h1>
+          <p class="text-[11px] text-zinc-400">@ai_unique_creations_</p>
+        </div>
+      </div>
+      <a href="#order-form" class="px-4 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-xs sm:text-sm font-semibold transition">
+        Place an Order
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pb-16">
+
+    <!-- Hero Section -->
+    <section class="pt-10 pb-8 text-center">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-purple-500/10 text-purple-300 border border-purple-500/20 mb-4">
+        ✨ Digital Creator • Fast Delivery • Custom Edits
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-white via-purple-200 to-pink-300 bg-clip-text text-transparent">
+        Next-Level AI Content & Creative Edits
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
+        Stand out on Instagram with viral Reels editing, eye-catching Posters, custom AI videos, and professional Business Logos.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#order-form" class="px-6 py-3 rounded-xl bg-white text-zinc-950 font-bold text-sm hover:bg-zinc-200 transition">
+          Book Your Edit Now
+        </a>
+        <a href="https://ig.me/m/ai_unique_creations_" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl glass-card hover:bg-zinc-800 text-white font-semibold text-sm flex items-center gap-2 transition">
+          <span>Direct DM Chat</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Services & Price List -->
+    <section id="services" class="py-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg sm:text-xl font-bold">Services & Starting Prices</h3>
+        <span class="text-xs text-zinc-400">Tap any service to select</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Poster Editing -->
+        <div onclick="selectService('Poster Editing', 199)" class="cursor-pointer glass-card hover:border-purple-500/50 rounded-2xl p-5 transition group">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-2xl">🖼️</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 font-bold text-sm">₹199</span>
+          </div>
+          <h4 class="font-bold text-base group-hover:text-purple-300 transition">Poster Editing</h4>
+          <p class="text-xs text-zinc-400 mt-1 mb-3">Event flyers, promotional posters, birthday & social media creatives.</p>
+          <span class="text-xs font-semibold text-purple-400">Select Service →</span>
+        </div>
+
+        <!-- Reels Editing -->
+        <div onclick="selectService('Reels Editing', 249)" class="cursor-pointer glass-card hover:border-purple-500/50 rounded-2xl p-5 transition group">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-2xl">🎬</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 font-bold text-sm">₹249</span>
+          </div>
+          <h4 class="font-bold text-base group-hover:text-purple-300 transition">Reels Editing</h4>
+          <p class="text-xs text-zinc-400 mt-1 mb-3">Beat-sync transitions, color grading, captions & viral Instagram reels.</p>
+          <span class="text-xs font-semibold text-purple-400">Select Service →</span>
+        </div>
+
+        <!-- AI Content Creation -->
+        <div onclick="selectService('AI Content Creation', 299)" class="cursor-pointer glass-card hover:border-purple-500/50 rounded-2xl p-5 transition group">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-2xl">🤖</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 font-bold text-sm">₹299</span>
+          </div>
+          <h4 class="font-bold text-base group-hover:text-purple-300 transition">AI Content Creation</h4>
+          <p class="text-xs text-zinc-400 mt-1 mb-3">Custom AI visuals, cinematic AI videos, character art & unique edits.</p>
+          <span class="text-xs font-semibold text-purple-400">Select Service →</span>
+        </div>
+
+        <!-- Business Logo & Details -->
+        <div onclick="selectService('Business Logo & Details Editing', 399)" class="cursor-pointer glass-card hover:border-purple-500/50 rounded-2xl p-5 transition group">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-2xl">💼</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 font-bold text-sm">₹399</span>
+          </div>
+          <h4 class="font-bold text-base group-hover:text-purple-300 transition">Business Logo & Details</h4>
+          <p class="text-xs text-zinc-400 mt-1 mb-3">Brand logos, visiting cards, business intro cards & profile branding.</p>
+          <span class="text-xs font-semibold text-purple-400">Select Service →</span>
+        </div>
+      </div>
+
+      <!-- Combo Offer -->
+      <div onclick="selectService('Business Branding Combo Pack', 799)" class="mt-4 cursor-pointer glass-card border-purple-500/30 hover:border-purple-400 rounded-2xl p-5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-400">🔥 Best Value Combo</span>
+          <h4 class="font-bold text-base mt-0.5">Business Branding Combo Pack</h4>
+          <p class="text-xs text-zinc-400 mt-1">Includes 1 Business Logo + 1 Promo Poster + 1 Promo Reel Edit.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="text-xl font-extrabold text-white">₹799</span>
+          <span class="px-3 py-1.5 rounded-lg bg-purple-600 text-xs font-bold">Select</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Place an Order Section -->
+    <section id="order-form" class="pt-8">
+      <div class="glass-card accent-glow rounded-3xl p-6 sm:p-8 border border-purple-500/30">
+        <h3 class="text-xl sm:text-2xl font-extrabold mb-1">Place an Order</h3>
+        <p class="text-xs sm:text-sm text-zinc-400 mb-6">Fill in your details below — your order summary will copy automatically and open Instagram DM.</p>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">YOUR NAME *</label>
+              <input id="clientName" type="text" placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm focus:outline-none focus:border-purple-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">YOUR INSTAGRAM ID *</label>
+              <input id="clientInsta" type="text" placeholder="@yourusername" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm focus:outline-none focus:border-purple-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">SELECT SERVICE *</label>
+            <select id="serviceSelect" onchange="calculateTotal()" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm focus:outline-none focus:border-purple-500">
+              <option value="Poster Editing" data-price="199">Poster Editing — ₹199</option>
+              <option value="Reels Editing" data-price="249" selected>Reels Editing — ₹249</option>
+              <option value="AI Content Creation" data-price="299">AI Content Creation — ₹299</option>
+              <option value="Business Logo & Details Editing" data-price="399">Business Logo & Details Editing — ₹399</option>
+              <option value="Business Branding Combo Pack" data-price="799">Business Branding Combo Pack — ₹799</option>
+            </select>
+          </div>
+
+          <!-- Optional Add-ons -->
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-2">OPTIONAL ADD-ONS</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/70 border border-white/10 cursor-pointer text-xs">
+                <span class="flex items-center gap-2">
+                  <input id="addonExpress" type="checkbox" onchange="calculateTotal()" class="accent-purple-500 w-4 h-4" />
+                  <span>⚡ Express 12-Hr Delivery</span>
+                </span>
+                <span class="font-bold text-purple-300">+₹100</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/70 border border-white/10 cursor-pointer text-xs">
+                <span class="flex items-center gap-2">
+                  <input id="addon4k" type="checkbox" onchange="calculateTotal()" class="accent-purple-500 w-4 h-4" />
+                  <span>✨ 4K / Source File Export</span>
+                </span>
+                <span class="font-bold text-purple-300">+₹50</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">PROJECT / EDITING DETAILS *</label>
+            <textarea id="projectDetails" rows="3" placeholder="Share reference reel link, business name, song choice, text to add, or your creative idea..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-white/10 text-sm focus:outline-none focus:border-purple-500"></textarea>
+          </div>
+
+          <!-- Live Order Summary -->
+          <div class="p-4 rounded-2xl bg-zinc-950/80 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-zinc-400">🧾 Live Order Summary</p>
+              <p id="summaryService" class="text-xs font-medium text-zinc-300 mt-0.5">Reels Editing</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-zinc-400 block">Estimated Total</span>
+              <span id="totalPrice" class="text-2xl font-extrabold text-emerald-400">₹249</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <button onclick="sendOrderToDM()" class="w-full py-4 px-6 rounded-2xl insta-gradient text-white font-extrabold text-sm sm:text-base shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+            <span>📩 Copy Order & Open Instagram DM</span>
+          </button>
+
+          <button onclick="copyOrderOnly()" class="w-full py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 font-semibold text-xs transition">
+            📋 Copy Order Text Only
+          </button>
+
+          <p class="text-[11px] text-center text-zinc-400">
+            Copies your order with estimated price & opens <span class="text-white font-semibold">@ai_unique_creations_</span> DM — just paste & send!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-zinc-900 border border-emerald-500/40 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium">
+    ✅ Order copied! Paste it in Instagram DM.
+  </div>
+
+  <script>
+    function selectService(serviceName, price) {
+      const select = document.getElementById('serviceSelect');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === serviceName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      calculateTotal();
+      document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculateTotal() {
+      const select = document.getElementById('serviceSelect');
+      const selectedOption = select.options[select.selectedIndex];
+      let total = parseInt(selectedOption.getAttribute('data-price'), 10);
+      let addons = [];
+
+      if (document.getElementById('addonExpress').checked) {
+        total += 100;
+        addons.push('Express 12-Hr Delivery');
+      }
+      if (document.getElementById('addon4k').checked) {
+        total += 50;
+        addons.push('4K / Source File');
+      }
+
+      document.getElementById('totalPrice').textContent = '₹' + total;
+      document.getElementById('summaryService').textContent =
+        selectedOption.value + (addons.length ? ' + ' + addons.join(', ') : '');
+      return { service: selectedOption.value, addons, total };
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('clientName').value.trim() || 'Not provided';
+      const insta = document.getElementById('clientInsta').value.trim() || 'Not provided';
+      const details = document.getElementById('projectDetails').value.trim() || 'Will share details in chat';
+      const { service, addons, total } = calculateTotal();
+
+      return `✨ *NEW EDITING ORDER - Ai_creations* ✨\n\n` +
+        `👤 *Name:* ${name}\n` +
+        `📱 *Instagram:* ${insta}\n` +
+        `🎬 *Service:* ${service}\n` +
+        `➕ *Add-ons:* ${addons.length ? addons.join(', ') : 'None'}\n` +
+        `💰 *Estimated Price:* ₹${total}\n` +
+        `📝 *Details:* ${details}\n\n` +
+        `Please confirm availability & payment details!`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyOrderOnly() {
+      const msg = buildOrderMessage();
+      copyText(msg);
+      showToast('✅ Order copied! Paste it in Instagram DM.');
+    }
+
+    function sendOrderToDM() {
+      const msg = buildOrderMessage();
+      copyText(msg);
+      showToast('✅ Order copied! Opening Instagram DM...');
+      setTimeout(() => {
+        window.open('https://ig.me/m/ai_unique_creations_', '_blank', 'noopener,noreferrer');
+      }, 400);
+    }
+  </script>
+</body>
+</html>
