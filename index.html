@@ -11,8 +11,8 @@
   <style>
     :root {
       --bg: #050508;
-      --surface: rgba(16, 16, 26, 0.82);
-      --surface-hover: rgba(24, 24, 38, 0.95);
+      --surface: rgba(16, 16, 26, 0.84);
+      --surface-hover: rgba(24, 24, 38, 0.96);
       --border: rgba(255, 255, 255, 0.09);
       --border-glow: rgba(139, 92, 246, 0.48);
       --text: #f8f8fc;
@@ -88,7 +88,7 @@
     .nav-inner {
       display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-radius: 999px;
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: rgba(12, 12, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(12, 12, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .brand {
       font-size: 0.98rem; font-weight: 700;
@@ -185,11 +185,30 @@
       background: rgba(0, 212, 255, 0.14); color: #7ee8ff;
     }
     .work-price { font-family: "Space Grotesk", sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--gold); }
-    .order-mini {
-      display: inline-block; width: 100%; text-align: center; text-decoration: none;
-      font-size: 0.82rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px;
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .preview-btn, .order-mini {
+      width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+      font-size: 0.8rem; font-weight: 700; color: #fff;
+      padding: 10px 10px; border-radius: 10px; border: 1px solid var(--border);
     }
+    .preview-btn { background: rgba(123, 44, 255, 0.22); border-color: rgba(123, 44, 255, 0.45); }
+    .order-mini { background: rgba(255, 255, 255, 0.07); }
+
+    /* Video Preview Modal */
+    #videoModal {
+      display: none; position: fixed; inset: 0; z-index: 9998;
+      background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; padding: 18px;
+    }
+    #videoModal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 440px; background: #0d0d16; border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 22px; padding: 18px; position: relative;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-close { background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
+    .modal-video { width: 100%; max-height: 62vh; border-radius: 14px; background: #000; display: none; }
+    .modal-note { font-size: 0.84rem; color: var(--muted); margin-top: 12px; line-height: 1.45; }
 
     .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
     .step-num {
@@ -307,7 +326,7 @@
     <section class="samples" id="samples">
       <div class="section-eyebrow">Example Edits</div>
       <h2 class="section-title">Sample Edits</h2>
-      <p class="section-sub">Style examples based on recent edits — tap any card to pre-fill your order.</p>
+      <p class="section-sub">Add direct MP4 links in <code>VIDEO_URLS</code> below to play videos inside the popup.</p>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="filterSamples('all', this)">All (6)</button>
@@ -321,37 +340,55 @@
           <div class="sample-top"><span class="work-type">Promo Edit</span><span class="work-price">₹399</span></div>
           <h4>Bachpan Bites</h4>
           <p>Chocolate shop walkthrough, box showcase, and promotional end poster.</p>
-          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book This Style</a>
+          <div class="card-actions">
+            <button type="button" class="preview-btn" onclick="openVideoModal('bachpan', 'Bachpan Bites')">▶ Preview</button>
+            <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
+          </div>
         </div>
         <div class="sample-card" data-category="logo">
           <div class="sample-top"><span class="work-type">Logo Promo</span><span class="work-price">₹199</span></div>
           <h4>Sarveen Fancy World</h4>
           <p>Golden crown promo transitioning smoothly into traditional jewellery.</p>
-          <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book This Style</a>
+          <div class="card-actions">
+            <button type="button" class="preview-btn" onclick="openVideoModal('sarveen', 'Sarveen Fancy World')">▶ Preview</button>
+            <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book Style</a>
+          </div>
         </div>
         <div class="sample-card" data-category="logo">
           <div class="sample-top"><span class="work-type">Logo Promo</span><span class="work-price">₹199</span></div>
           <h4>Raji Fresh Bakes</h4>
           <p>Spark-lit home baker logo promo with dark luxury finish.</p>
-          <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book This Style</a>
+          <div class="card-actions">
+            <button type="button" class="preview-btn" onclick="openVideoModal('raji', 'Raji Fresh Bakes')">▶ Preview</button>
+            <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book Style</a>
+          </div>
         </div>
         <div class="sample-card" data-category="promo">
           <div class="sample-top"><span class="work-type">Promo + Brand</span><span class="work-price">₹699</span></div>
           <h4>Aarvi's Fashion World</h4>
           <p>Petals, mirrors, apparel highlights, and custom business end card.</p>
-          <a href="#book" class="order-mini" onclick="selectService('Custom Brand Collaboration')">Book This Style</a>
+          <div class="card-actions">
+            <button type="button" class="preview-btn" onclick="openVideoModal('aarvi', \"Aarvi's Fashion World\")">▶ Preview</button>
+            <a href="#book" class="order-mini" onclick="selectService('Custom Brand Collaboration')">Book Style</a>
+          </div>
         </div>
         <div class="sample-card" data-category="scenic">
           <div class="sample-top"><span class="work-type">Scenic Clip</span><span class="work-price">₹399</span></div>
           <h4>Sunset Wind Turbines</h4>
           <p>Golden-hour outdoor framing ready for color grading &amp; reels.</p>
-          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book This Style</a>
+          <div class="card-actions">
+            <button type="button" class="preview-btn" onclick="openVideoModal('sunset', 'Sunset Wind Turbines')">▶ Preview</button>
+            <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
+          </div>
         </div>
         <div class="sample-card" data-category="promo">
           <div class="sample-top"><span class="work-type">Promo Reel</span><span class="work-price">₹399</span></div>
           <h4>Banjara Pilla's Chocolate Bowls</h4>
           <p>Cafe intro, chocolate pour shots, tasting moments, and final card.</p>
-          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book This Style</a>
+          <div class="card-actions">
+            <button type="button" class="preview-btn" onclick="openVideoModal('banjara', \"Banjara Pilla's Chocolate Bowls\")">▶ Preview</button>
+            <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
+          </div>
         </div>
       </div>
     </section>
@@ -413,6 +450,17 @@
     </section>
   </main>
 
+  <div id="videoModal" onclick="if(event.target===this)closeVideoModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4 id="modalTitle">Preview</h4>
+        <button type="button" class="modal-close" onclick="closeVideoModal()">✕</button>
+      </div>
+      <video id="modalPlayer" class="modal-video" controls playsinline></video>
+      <p id="modalNote" class="modal-note"></p>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
       © 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener">@ai_unique_creations_</a> • Built for creators &amp; brands
@@ -420,6 +468,16 @@
   </footer>
 
   <script>
+    // Paste direct MP4 URLs (e.g., GitHub Releases assets) here when ready
+    const VIDEO_URLS = {
+      bachpan: "",
+      sarveen: "",
+      raji: "",
+      aarvi: "",
+      sunset: "",
+      banjara: ""
+    };
+
     function closeSplash() {
       const splash = document.getElementById('splashScreen');
       if (splash) splash.classList.add('hide');
@@ -433,6 +491,35 @@
         if (category === 'all' || card.dataset.category === category) card.classList.remove('hidden');
         else card.classList.add('hidden');
       });
+    }
+
+    function openVideoModal(key, title) {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('modalPlayer');
+      const note = document.getElementById('modalNote');
+      const url = VIDEO_URLS[key];
+
+      document.getElementById('modalTitle').textContent = title;
+      if (url) {
+        player.src = url;
+        player.style.display = 'block';
+        player.play().catch(() => {});
+        note.textContent = 'Playing sample edit directly inside AiCreations.';
+      } else {
+        player.pause();
+        player.removeAttribute('src');
+        player.style.display = 'none';
+        note.textContent = 'Video link not attached yet for this sample. Add a direct MP4 link in VIDEO_URLS inside index.html to play it here.';
+      }
+      modal.classList.add('open');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('modalPlayer');
+      player.pause();
+      player.removeAttribute('src');
+      modal.classList.remove('open');
     }
 
     function updatePriceDisplay() {
