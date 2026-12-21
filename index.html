@@ -315,7 +315,7 @@
     <section class="section" id="samples">
       <div class="eyebrow">Showcase</div>
       <h2 class="sec-title">Sample Edits</h2>
-      <p class="sec-sub">Tap Preview to watch sample reels.</p>
+      <p class="sec-sub">Tap Preview to play videos from your GitHub <code>videos/</code> folder.</p>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="filterSamples('all', this)">All (6)</button>
@@ -443,7 +443,7 @@
         player.style.display = 'block';
         player.onerror = () => {
           player.style.display = 'none';
-          note.textContent = 'Sample file not uploaded in GitHub yet. Watch on Instagram or place an order below.';
+          note.textContent = 'Preview loading soon. Check @ai_unique_creations_ or place an order below.';
         };
         player.play().catch(() => {});
         note.textContent = 'Playing sample edit directly inside AiCreations.';
