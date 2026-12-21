@@ -419,7 +419,7 @@
     <section class="samples" id="samples">
       <div class="section-eyebrow">Showcase</div>
       <h2 class="section-title">Sample Edits</h2>
-      <p class="section-sub">Explore recent edit styles — tap Preview or Book Style directly.</p>
+      <p class="section-sub">Upload your 6 MP4 files inside the <code>videos/</code> folder in GitHub to play them here.</p>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="filterSamples('all', this)">All (6)</button>
@@ -583,14 +583,13 @@
   </div>
 
   <script>
-    // Paste direct MP4 URLs (e.g., GitHub Releases assets) here when ready
     const VIDEO_URLS = {
-      bachpan: "",
-      sarveen: "",
-      raji: "",
-      aarvi: "",
-      sunset: "",
-      banjara: ""
+      bachpan: "videos/bachpan.mp4",
+      sarveen: "videos/sarveen.mp4",
+      raji: "videos/raji.mp4",
+      aarvi: "videos/aarvi.mp4",
+      sunset: "videos/sunset.mp4",
+      banjara: "videos/banjara.mp4"
     };
 
     window.addEventListener('scroll', () => {
@@ -625,13 +624,17 @@
       if (url) {
         player.src = url;
         player.style.display = 'block';
+        player.onerror = () => {
+          player.style.display = 'none';
+          note.textContent = `Could not load ${url}. Upload the MP4 inside the videos/ folder in GitHub.`;
+        };
         player.play().catch(() => {});
         note.textContent = 'Playing sample edit directly inside AiCreations.';
       } else {
         player.pause();
         player.removeAttribute('src');
         player.style.display = 'none';
-        note.textContent = 'Video link not attached yet for this sample. Add a direct MP4 link in VIDEO_URLS inside index.html to play it here.';
+        note.textContent = 'Video link not attached yet for this sample.';
       }
       modal.classList.add('open');
     }
