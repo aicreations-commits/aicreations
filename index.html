@@ -3,420 +3,615 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ai_unique_creations_ | Logo Promo Edits & Cinematic Reels</title>
-  <meta name="description" content="Logo promo edits, Insta reel edits, and cinematic reels by Ai_unique_creations_. Starting from ₹199." />
+  <title>Ai_unique_creations_ | Logo Promo & Cinematic Reel Studio</title>
+  <meta name="description" content="Luxury logo promo edits, Insta reel edits, and cinematic branding reels by Ai_unique_creations_. Starting from ₹199." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #030305;
-      --surface: rgba(13, 13, 20, 0.76);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(255, 209, 102, 0.42);
-      --text: #f9f9fd;
-      --muted: #9898b3;
-      --pink: #ff2e93;
-      --violet: #7b2cff;
-      --cyan: #00d4ff;
-      --gold: #ffd166;
+      --bg: #050506;
+      --bg-soft: #0c0c0f;
+      --surface: rgba(18, 18, 22, 0.78);
+      --surface-hi: rgba(24, 24, 30, 0.94);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-gold: rgba(212, 175, 55, 0.45);
+      --text: #f5f3ee;
+      --muted: #98968f;
+      --gold: #d4af37;
+      --gold-bright: #f5d77f;
+      --amber: #b8860b;
+      --gold-grad: linear-gradient(125deg, #f5d77f 0%, #d4af37 45%, #9f751d 100%);
       --insta-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      --aurora: linear-gradient(110deg, #ff2e93, #7b2cff, #00d4ff, #ffd166, #ff2e93);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     h1, h2, .splash-title { font-family: "Syne", "Space Grotesk", sans-serif; }
-    h3, h4, .brand, .stat-num, .price-big, .work-price { font-family: "Space Grotesk", sans-serif; }
+    h3, h4, .brand, .stat-num, .price-big, .work-price, .step-num { font-family: "Space Grotesk", sans-serif; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg); color: var(--text); line-height: 1.55;
-      overflow-x: hidden; min-height: 100vh; padding-bottom: 86px; position: relative;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      position: relative;
     }
 
-    #scrollProgress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--aurora); background-size: 250% auto; z-index: 10001; animation: shimmer 4s linear infinite;
-    }
-
+    /* Film Grain & Architectural Grid */
     body::before {
-      content: ""; position: fixed; inset: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 38px 38px;
-      mask-image: radial-gradient(circle at 50% 22%, black 18%, transparent 78%);
-      -webkit-mask-image: radial-gradient(circle at 50% 22%, black 18%, transparent 78%);
-      pointer-events: none; z-index: -2;
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 18%, black 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 18%, black 20%, transparent 80%);
+      pointer-events: none;
+      z-index: -2;
     }
 
-    .aurora-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-    .glow { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.34; animation: drift 16s ease-in-out infinite alternate; }
-    .g1 { width: 420px; height: 420px; background: var(--violet); top: -130px; left: -120px; }
-    .g2 { width: 340px; height: 340px; background: var(--pink); top: 18%; right: -130px; animation-duration: 20s; }
-    .g3 { width: 360px; height: 360px; background: var(--gold); bottom: -140px; left: 12%; opacity: 0.16; animation-duration: 24s; }
-    @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px, 50px) scale(1.12); } }
-    @keyframes shimmer { to { background-position: 250% center; } }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .beam {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.16;
+      animation: breathe 14s ease-in-out infinite alternate;
+    }
+    .b1 { width: 460px; height: 460px; background: var(--gold); top: -180px; left: 50%; transform: translateX(-50%); }
+    .b2 { width: 320px; height: 320px; background: #8c6d1f; bottom: -120px; right: -80px; animation-duration: 18s; }
+    @keyframes breathe { 0% { opacity: 0.11; transform: translateX(-50%) scale(1); } 100% { opacity: 0.22; transform: translateX(-48%) scale(1.08); } }
 
-    #splashScreen {
+    /* Top Scroll Bar */
+    #scrollBar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--gold-grad);
+      z-index: 10002;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Splash Intro */
+    #splash {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, rgba(123, 44, 255, 0.32), #030305 74%);
+      background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.16), #050506 72%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; text-align: center; transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+      text-align: center; padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
     }
-    #splashScreen.hide { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
+    #splash.hide { opacity: 0; visibility: hidden; transform: scale(1.05); pointer-events: none; }
 
-    .logo-ring {
-      width: 112px; height: 112px; border-radius: 32px; padding: 3px;
-      background: linear-gradient(135deg, var(--pink), var(--gold), var(--cyan));
-      box-shadow: 0 0 55px rgba(123, 44, 255, 0.6), 0 0 85px rgba(255, 209, 102, 0.22);
-      animation: popIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; margin-bottom: 22px;
-    }
-    .logo-inner {
-      width: 100%; height: 100%; border-radius: 29px; background: #07070c;
+    .monogram {
+      width: 104px; height: 104px; border-radius: 50%;
+      border: 1.5px solid var(--line-gold);
       display: flex; align-items: center; justify-content: center;
-      font-family: "Syne", sans-serif; font-size: 2.3rem; font-weight: 800;
+      position: relative; margin-bottom: 22px;
+      background: rgba(12, 12, 15, 0.85);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.18), inset 0 0 24px rgba(212, 175, 55, 0.08);
+      animation: monogramPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .logo-inner span { background: linear-gradient(135deg, #fff, var(--gold), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .splash-sub { font-size: 0.76rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-    .splash-title { font-size: clamp(1.85rem, 7vw, 2.9rem); font-weight: 800; background: linear-gradient(90deg, #fff, #edd4ff, #ff99cb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .skip-hint { margin-top: 26px; font-size: 0.74rem; color: var(--muted); }
-    @keyframes popIn { 0% { transform: scale(0.55) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    .monogram::after {
+      content: ""; position: absolute; inset: -7px; border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      animation: spinSlow 18s linear infinite;
+    }
+    .monogram span {
+      font-family: "Syne", sans-serif; font-size: 2.15rem; font-weight: 800;
+      background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .splash-kicker { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .splash-title { font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .splash-hint { margin-top: 24px; font-size: 0.74rem; color: var(--muted); }
+    @keyframes monogramPop { 0% { opacity: 0; transform: scale(0.7); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
 
-    .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 18px; }
+    .container { width: 100%; max-width: 1020px; margin: 0 auto; padding: 0 18px; }
 
+    /* Minimal Studio Navbar */
     nav { position: sticky; top: 12px; z-index: 100; padding: 0 12px; margin-top: 12px; }
-    .nav-inner {
-      display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 10px 18px; border-radius: 999px;
+    .nav-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px 10px 18px; border-radius: 999px;
+      background: rgba(10, 10, 13, 0.84);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      background: rgba(10, 10, 16, 0.84); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
     }
-    .brand { font-size: 0.94rem; font-weight: 700; background: linear-gradient(90deg, #fff, #ffd166, #ff8ac4, #fff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 6s linear infinite; }
-    .nav-btn { text-decoration: none; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: var(--insta-grad); }
-
-    .hero { text-align: center; padding: 52px 0 28px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #f3e8ff; background: rgba(123, 44, 255, 0.16); border: 1px solid rgba(167, 139, 250, 0.4); padding: 7px 15px; border-radius: 999px; margin-bottom: 20px;
+    .brand {
+      font-size: 0.92rem; font-weight: 700; letter-spacing: 0.02em;
+      background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: ping 1.8s infinite; }
-    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .nav-cta {
+      text-decoration: none; font-size: 0.76rem; font-weight: 700; color: #0b0b0d;
+      background: var(--gold-grad); padding: 9px 18px; border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
 
-    .hero h1 { font-size: clamp(2.2rem, 8vw, 3.85rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px; }
-    .grad { background: var(--aurora); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 6s linear infinite; }
-    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 530px; margin: 0 auto 28px; }
+    /* Editorial Hero */
+    .hero { text-align: center; padding: 62px 0 34px; position: relative; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-bright); padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--line-gold); background: rgba(212, 175, 55, 0.06);
+      margin-bottom: 22px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 10px var(--gold); }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 8.6vw, 4.2rem);
+      font-weight: 800; line-height: 1.02; letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+    .gold-text {
+      background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted); font-size: 0.96rem; max-width: 520px; margin: 0 auto 30px;
+    }
 
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-primary, .btn-ghost { text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 14px 26px; border-radius: 16px; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-primary { background: var(--insta-grad); color: #fff; box-shadow: 0 12px 30px rgba(220, 39, 67, 0.42); }
-    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.14); }
-
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 38px 0 32px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 10px; text-align: center; }
-    .stat-num { font-size: 1.32rem; font-weight: 700; background: linear-gradient(90deg, #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .stat-card span { font-size: 0.72rem; color: var(--muted); }
-
-    .marquee-wrap {
-      overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02); padding: 13px 0; margin-bottom: 54px;
-      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    .btn-gold {
+      text-decoration: none; font-weight: 700; font-size: 0.9rem; color: #09090b;
+      background: var(--gold-grad); padding: 14px 28px; border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.24);
     }
-    .marquee-track { display: flex; gap: 32px; width: max-content; animation: scrollX 22s linear infinite; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #dcdcf2; }
-    .marquee-track span { display: inline-flex; align-items: center; gap: 32px; }
-    .marquee-track span::after { content: "✦"; color: var(--gold); }
-    @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .btn-outline {
+      text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.03);
+      padding: 14px 26px; border-radius: 999px;
+    }
 
-    .eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 6px; }
-    .sec-title { font-size: clamp(1.55rem, 4.5vw, 2.1rem); font-weight: 800; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; }
+    /* Editorial Stat Strip */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line);
+      border-radius: 22px; overflow: hidden; margin: 42px 0 36px;
+    }
+    .stat { background: var(--bg-soft); padding: 20px 10px; text-align: center; }
+    .stat-num { font-size: 1.32rem; font-weight: 700; color: var(--gold-bright); }
+    .stat span { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
-    .section { margin-bottom: 58px; }
+    /* Ticker Tape */
+    .ticker {
+      overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 13px 0; margin-bottom: 58px; background: rgba(212, 175, 55, 0.025);
+    }
+    .ticker-track {
+      display: flex; gap: 36px; width: max-content; animation: ticker 24s linear infinite;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #ddd6c4;
+    }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 36px; }
+    .ticker-track span::after { content: "◆"; color: var(--gold); font-size: 0.65rem; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .section { margin-bottom: 64px; }
+    .kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .title { font-size: clamp(1.6rem, 4.8vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
 
-    .card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 26px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.featured { background: linear-gradient(155deg, rgba(123, 44, 255, 0.22), rgba(13, 13, 20, 0.94)); border-color: var(--border-gold); }
-    .card-tag-top { position: absolute; top: 18px; right: 20px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #0b0b12; background: var(--gold); padding: 4px 10px; border-radius: 999px; }
-    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .icon-box { width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; background: linear-gradient(135deg, rgba(123, 44, 255, 0.3), rgba(255, 46, 147, 0.22)); }
-    .price-big { font-size: 1.7rem; font-weight: 700; color: var(--gold); line-height: 1; }
-    .price-note { font-size: 0.72rem; color: var(--muted); }
-    .card h3 { font-size: 1.24rem; margin-bottom: 8px; }
-    .card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
-    .perks { list-style: none; display: grid; gap: 8px; font-size: 0.83rem; color: #dedef2; margin-bottom: 20px; }
-    .perks li::before { content: "✦ "; color: var(--gold); }
-    .card-cta { display: block; text-align: center; text-decoration: none; font-size: 0.88rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); padding: 12px 14px; border-radius: 14px; }
-    .card.featured .card-cta { background: var(--insta-grad); border: none; }
+    /* Studio Package Cards */
+    .pkg {
+      position: relative; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 24px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .pkg:hover { transform: translateY(-4px); border-color: var(--line-gold); }
+    .pkg.featured {
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(14, 14, 18, 0.94));
+      border-color: var(--line-gold);
+    }
+    .ribbon {
+      position: absolute; top: 18px; right: 18px; font-size: 0.64rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #09090b;
+      background: var(--gold-grad); padding: 4px 10px; border-radius: 999px;
+    }
+    .pkg-price { font-family: "Space Grotesk", sans-serif; font-size: 1.85rem; font-weight: 700; color: var(--gold-bright); line-height: 1; margin-bottom: 4px; }
+    .pkg-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; }
+    .pkg h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .pkg p { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .perks { list-style: none; display: grid; gap: 8px; font-size: 0.82rem; color: #e2dfd7; margin-bottom: 22px; }
+    .perks li::before { content: "— "; color: var(--gold); font-weight: 700; }
+    .pkg-btn {
+      display: block; text-align: center; text-decoration: none; font-size: 0.86rem; font-weight: 700;
+      color: var(--text); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+    }
+    .pkg.featured .pkg-btn { background: var(--gold-grad); color: #09090b; border: none; }
 
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 18px; scrollbar-width: none; }
+    /* Showcase Filter & Cards */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 0 0 auto; background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border); padding: 9px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: linear-gradient(90deg, var(--violet), var(--pink)); color: #fff; border-color: transparent; }
-
-    .sample-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .sample-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .chip { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(0, 212, 255, 0.14); color: #7ee8ff; }
-    .work-price { font-size: 0.88rem; font-weight: 700; color: var(--gold); }
-    .sample-card h4 { font-size: 1.08rem; margin-bottom: 6px; }
-    .sample-card p { font-size: 0.84rem; color: var(--muted); }
-    .order-mini {
-      display: block; width: 100%; text-align: center; text-decoration: none;
-      font-size: 0.82rem; font-weight: 700; color: #fff; padding: 11px 12px;
-      border-radius: 12px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.07);
+    .tab {
+      flex: 0 0 auto; font-size: 0.8rem; font-weight: 600; color: var(--muted);
+      background: transparent; border: 1px solid var(--line); padding: 8px 18px; border-radius: 999px; cursor: pointer;
     }
+    .tab.active { background: var(--gold-grad); color: #09090b; border-color: transparent; font-weight: 700; }
 
-    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; }
-    .step-num { font-family: "Space Grotesk", sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255, 209, 102, 0.12); }
-    .step-card h4 { font-size: 1.04rem; margin-bottom: 6px; }
-    .step-card p { font-size: 0.84rem; color: var(--muted); }
-
-    .order-box { background: linear-gradient(150deg, rgba(123, 44, 255, 0.2), rgba(255, 46, 147, 0.12)); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 28px; padding: 30px 22px; margin-bottom: 42px; }
-    .price-banner { display: flex; justify-content: space-between; align-items: center; background: rgba(4, 4, 9, 0.8); border: 1px solid var(--border-gold); border-radius: 16px; padding: 14px 16px; margin-top: 14px; }
-    .price-banner span { font-size: 0.84rem; color: var(--muted); }
-    .price-banner strong { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; color: var(--gold); }
-    .form-grid { display: grid; gap: 14px; margin-top: 14px; }
-    label { font-size: 0.8rem; font-weight: 600; color: #e8e8f6; display: block; margin-bottom: 6px; }
-    input, select, textarea { width: 100%; background: rgba(5, 5, 10, 0.88); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text); padding: 13px 15px; border-radius: 14px; font-size: 0.92rem; outline: none; }
-    .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 15px; font-size: 0.95rem; font-weight: 700; color: #fff; background: var(--insta-grad); }
-    .helper-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 8px; }
-
-    footer { text-align: center; padding: 24px 0 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; }
-    footer a { color: #ff85c0; text-decoration: none; font-weight: 700; }
-
-    .mobile-bar {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 440px; z-index: 95;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: rgba(11, 11, 18, 0.9); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 999px; padding: 8px 10px 8px 18px;
+    .work {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      position: relative; transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .mobile-bar span { font-size: 0.82rem; font-weight: 600; color: #ececfa; }
-    .mobile-bar strong { color: var(--gold); }
-    .mobile-bar a { text-decoration: none; font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--insta-grad); padding: 9px 18px; border-radius: 999px; }
+    .work:hover { border-color: var(--line-gold); transform: translateY(-3px); }
+    .work-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .tag {
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .work-price { font-size: 0.9rem; font-weight: 700; color: var(--gold-bright); }
+    .work h4 { font-size: 1.08rem; margin-bottom: 6px; }
+    .work p { font-size: 0.84rem; color: var(--muted); }
+    .work-link {
+      display: flex; justify-content: space-between; align-items: center;
+      text-decoration: none; font-size: 0.82rem; font-weight: 700; color: var(--text);
+      border-top: 1px solid var(--line); padding-top: 14px;
+    }
+    .work-link span { color: var(--gold-bright); }
+
+    /* Process */
+    .step {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+    }
+    .step-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 10px; display: block; }
+    .step h4 { font-size: 1.04rem; margin-bottom: 6px; }
+    .step p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Order Form */
+    .order-wrap {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.12), rgba(12, 12, 15, 0.96));
+      border: 1px solid var(--line-gold); border-radius: 28px; padding: 32px 22px;
+      margin-bottom: 42px;
+    }
+    .price-box {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(5, 5, 6, 0.82); border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .price-box span { font-size: 0.82rem; color: var(--muted); }
+    .price-box strong { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; color: var(--gold-bright); }
+    .form-grid { display: grid; gap: 14px; }
+    label { font-size: 0.78rem; font-weight: 600; color: #e6e3da; display: block; margin-bottom: 6px; letter-spacing: 0.02em; }
+    input, select, textarea {
+      width: 100%; background: rgba(6, 6, 8, 0.9); border: 1px solid var(--line);
+      color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.92rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .submit-btn {
+      width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px;
+      font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad);
+      box-shadow: 0 12px 28px rgba(220, 39, 67, 0.35);
+    }
+    .helper { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
+
+    footer {
+      text-align: center; padding: 24px 0 30px; border-top: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    footer a { color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+
+    /* Floating Mobile Dock */
+    .dock {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 440px; z-index: 95;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(12, 12, 15, 0.92); backdrop-filter: blur(20px);
+      border: 1px solid var(--line-gold); border-radius: 999px;
+      padding: 8px 10px 8px 18px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+    }
+    .dock span { font-size: 0.8rem; color: #ece9e0; font-weight: 600; }
+    .dock strong { color: var(--gold-bright); }
+    .dock a {
+      text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #09090b;
+      background: var(--gold-grad); padding: 9px 18px; border-radius: 999px;
+    }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <div id="scrollProgress"></div>
+  <div id="scrollBar"></div>
 
-  <div id="splashScreen" onclick="closeSplash()">
-    <div class="logo-ring"><div class="logo-inner"><span>AC</span></div></div>
-    <div class="splash-sub">Welcome to</div>
+  <div id="splash" onclick="closeSplash()">
+    <div class="monogram"><span>AC</span></div>
+    <div class="splash-kicker">Welcome to</div>
     <div class="splash-title">AiCreations</div>
-    <div class="skip-hint">Tap anywhere to enter</div>
+    <div class="splash-hint">Tap anywhere to enter</div>
   </div>
 
-  <div class="aurora-bg">
-    <div class="glow g1"></div>
-    <div class="glow g2"></div>
-    <div class="glow g3"></div>
+  <div class="ambient">
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
   </div>
 
   <nav>
     <div class="container">
-      <div class="nav-inner">
+      <div class="nav-bar">
         <div class="brand">@ai_unique_creations_</div>
-        <a href="#book" class="nav-btn">Place Order</a>
+        <a href="#book" class="nav-cta">Place Order</a>
       </div>
     </div>
   </nav>
 
   <main class="container">
     <section class="hero">
-      <div class="badge"><span class="live-dot"></span> Booking Open • Reels &amp; Logo Promos</div>
-      <h1>Edits That Stop The <span class="grad">Scroll.</span></h1>
-      <p>Luxury logo promo edits, Insta reel edits, and cinematic reels designed to make your brand look premium on Instagram.</p>
+      <div class="hero-eyebrow"><span class="dot"></span> Booking Open • Editing Studio</div>
+      <h1>Crafted To Look <span class="gold-text">Expensive.</span></h1>
+      <p>Minimal logo promo edits, trend-ready Insta reels, and full business branding combos designed to elevate your Instagram page.</p>
       <div class="hero-actions">
-        <a href="#book" class="btn-primary">⚡ Place Order (From ₹199)</a>
-        <a href="#samples" class="btn-ghost">🎬 Sample Edits (6)</a>
+        <a href="#book" class="btn-gold">Start Order — ₹199+</a>
+        <a href="#packages" class="btn-outline">View Packages</a>
       </div>
 
       <div class="stats">
-        <div class="stat-card"><div class="stat-num">₹199+</div><span>Starting Price</span></div>
-        <div class="stat-card"><div class="stat-num">HD / 4K</div><span>Reel Export</span></div>
-        <div class="stat-card"><div class="stat-num">Fast</div><span>Delivery</span></div>
+        <div class="stat"><div class="stat-num">₹199+</div><span>Starting Price</span></div>
+        <div class="stat"><div class="stat-num">9:16 HD</div><span>Reel Format</span></div>
+        <div class="stat"><div class="stat-num">Fast</div><span>Turnaround</span></div>
       </div>
     </section>
   </main>
 
-  <div class="marquee-wrap">
-    <div class="marquee-track">
+  <div class="ticker">
+    <div class="ticker-track">
       <span>Logo Promo Edit ₹199</span>
       <span>Insta Reel Edit ₹299</span>
-      <span>Cinematic Reels ₹399</span>
-      <span>Logo + Promo + Branding ₹699</span>
+      <span>Cinematic Promo Reel ₹399</span>
+      <span>Business Logo + Promo + Branding Combo ₹699</span>
       <span>Logo Promo Edit ₹199</span>
       <span>Insta Reel Edit ₹299</span>
-      <span>Cinematic Reels ₹399</span>
-      <span>Logo + Promo + Branding ₹699</span>
+      <span>Cinematic Promo Reel ₹399</span>
+      <span>Business Logo + Promo + Branding Combo ₹699</span>
     </div>
   </div>
 
   <main class="container">
-    <section class="section" id="services">
-      <div class="eyebrow">Packages</div>
-      <h2 class="sec-title">What I Create</h2>
-      <p class="sec-sub">Clear starting prices — tap any package to book instantly.</p>
+    <section class="section" id="packages">
+      <div class="kicker">01 / Packages</div>
+      <h2 class="title">Editing Services</h2>
+      <p class="sub">Transparent starting rates — tap any package to pre-fill your order.</p>
 
-      <div class="grid-3">
-        <div class="card featured">
-          <div class="card-tag-top">Most Popular</div>
+      <div class="grid-2">
+        <div class="pkg featured">
+          <div class="ribbon">Most Popular</div>
           <div>
-            <div class="card-head"><div class="icon-box">⚡</div><div><div class="price-big">₹199</div><div class="price-note">starting price</div></div></div>
+            <div class="pkg-price">₹199</div>
+            <div class="pkg-label">Starting Price</div>
             <h3>Logo Promo Edit</h3>
-            <p>Animated logo intros, brand highlights, and clean outros built for shops &amp; Instagram pages.</p>
+            <p>Sharp animated logo intros, brand highlights, and clean end frames tailored for shops &amp; pages.</p>
             <ul class="perks">
-              <li>Vertical 9:16 Reels format</li>
-              <li>Smooth motion &amp; sound sync</li>
-              <li>Custom brand colors &amp; end frame</li>
+              <li>Vertical 9:16 Instagram Reels format</li>
+              <li>Custom brand colors &amp; audio sync</li>
+              <li>Ready-to-post HD export</li>
             </ul>
           </div>
-          <a href="#book" class="card-cta" onclick="selectService('Logo Promo Edit')">Order Logo Promo Edit →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Logo Promo Edit')">Select Logo Promo Edit →</a>
         </div>
 
-        <div class="card">
+        <div class="pkg">
           <div>
-            <div class="card-head"><div class="icon-box">📱</div><div><div class="price-big">₹299</div><div class="price-note">starting price</div></div></div>
+            <div class="pkg-price">₹299</div>
+            <div class="pkg-label">Starting Price</div>
             <h3>Insta Reel Edit</h3>
-            <p>Trending cuts, clean beat sync, captions, and smooth transitions for creators &amp; pages.</p>
+            <p>Trending cuts, clean beat sync, crisp captions, and smooth transitions for creators &amp; brands.</p>
             <ul class="perks">
-              <li>Trend-ready pacing &amp; effects</li>
-              <li>Crisp 1080p vertical export</li>
-              <li>Fast turnaround for daily reels</li>
+              <li>High-retention pacing &amp; effects</li>
+              <li>1080p vertical reel export</li>
+              <li>Quick delivery for regular posting</li>
             </ul>
           </div>
-          <a href="#book" class="card-cta" onclick="selectService('Insta Reel Edit')">Order Insta Reel Edit →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Insta Reel Edit')">Select Insta Reel Edit →</a>
         </div>
 
-        <div class="card">
+        <div class="pkg">
           <div>
-            <div class="card-head"><div class="icon-box">🎬</div><div><div class="price-big">₹399</div><div class="price-note">starting price</div></div></div>
-            <h3>Cinematic Reels</h3>
-            <p>Slow-motion edits, rich color grading, beat-sync transitions, and full promotional reels.</p>
+            <div class="pkg-price">₹399</div>
+            <div class="pkg-label">Starting Price</div>
+            <h3>Cinematic Promo Reel</h3>
+            <p>Slow-motion storytelling, rich color grading, and polished transitions for launches &amp; promos.</p>
             <ul class="perks">
-              <li>Multi-clip storytelling edit</li>
-              <li>Color grading &amp; clean transitions</li>
-              <li>Best for launches &amp; promos</li>
+              <li>Multi-clip narrative edit</li>
+              <li>Color grading &amp; sound design</li>
+              <li>Built for product &amp; store launches</li>
             </ul>
           </div>
-          <a href="#book" class="card-cta" onclick="selectService('Cinematic Promo Reel')">Order Cinematic Reel →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Cinematic Promo Reel')">Select Cinematic Reel →</a>
+        </div>
+
+        <div class="pkg">
+          <div>
+            <div class="pkg-price">₹699</div>
+            <div class="pkg-label">Complete Pack</div>
+            <h3>Business Logo + Promo + Branding Video Combo</h3>
+            <p>Everything a growing business needs in one pack — logo reveal, promo edit, and branding reel.</p>
+            <ul class="perks">
+              <li>Custom logo promo intro</li>
+              <li>Full business branding reel</li>
+              <li>Cohesive end card &amp; store details</li>
+            </ul>
+          </div>
+          <a href="#book" class="pkg-btn" onclick="selectService('Business Logo + Promo + Branding Video Combo')">Select ₹699 Combo →</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="samples">
-      <div class="eyebrow">Showcase</div>
-      <h2 class="sec-title">Sample Edits</h2>
-      <p class="sec-sub">Recent styles — tap Book Style to pre-fill your order.</p>
+    <section class="section" id="showcase">
+      <div class="kicker">02 / Showcase</div>
+      <h2 class="title">Recent Edit Styles</h2>
+      <p class="sub">Pick a style below to book a similar look for your brand.</p>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="filterSamples('all', this)">All (6)</button>
-        <button class="tab-btn" onclick="filterSamples('logo', this)">Logo Promo</button>
-        <button class="tab-btn" onclick="filterSamples('promo', this)">Promo Reels</button>
-        <button class="tab-btn" onclick="filterSamples('scenic', this)">Scenic</button>
+        <button class="tab active" onclick="filterWorks('all', this)">All (6)</button>
+        <button class="tab" onclick="filterWorks('logo', this)">Logo Promo</button>
+        <button class="tab" onclick="filterWorks('promo', this)">Promo Reels</button>
+        <button class="tab" onclick="filterWorks('scenic', this)">Scenic</button>
       </div>
 
-      <div class="grid-3" id="samplesGrid">
-        <div class="sample-card" data-category="promo">
-          <div><div class="sample-top"><span class="chip">Promo Edit</span><span class="work-price">₹399</span></div><h4>Bachpan Bites</h4><p>Chocolate shop walkthrough, box showcase, and promotional end poster.</p></div>
-          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
+      <div class="grid-3" id="worksGrid">
+        <div class="work" data-category="promo">
+          <div>
+            <div class="work-meta"><span class="tag">Promo Edit</span><span class="work-price">₹399</span></div>
+            <h4>Bachpan Bites</h4>
+            <p>Chocolate shop walkthrough, box showcase, and promotional end poster.</p>
+          </div>
+          <a href="#book" class="work-link" onclick="selectService('Cinematic Promo Reel')">Book This Style <span>→</span></a>
         </div>
-        <div class="sample-card" data-category="logo">
-          <div><div class="sample-top"><span class="chip">Logo Promo</span><span class="work-price">₹199</span></div><h4>Sarveen Fancy World</h4><p>Golden crown promo transitioning smoothly into traditional jewellery.</p></div>
-          <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book Style</a>
+
+        <div class="work" data-category="logo">
+          <div>
+            <div class="work-meta"><span class="tag">Logo Promo</span><span class="work-price">₹199</span></div>
+            <h4>Sarveen Fancy World</h4>
+            <p>Golden crown promo transitioning smoothly into traditional jewellery.</p>
+          </div>
+          <a href="#book" class="work-link" onclick="selectService('Logo Promo Edit')">Book This Style <span>→</span></a>
         </div>
-        <div class="sample-card" data-category="logo">
-          <div><div class="sample-top"><span class="chip">Logo Promo</span><span class="work-price">₹199</span></div><h4>Raji Fresh Bakes</h4><p>Spark-lit home baker logo promo with dark luxury finish.</p></div>
-          <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book Style</a>
+
+        <div class="work" data-category="logo">
+          <div>
+            <div class="work-meta"><span class="tag">Logo Promo</span><span class="work-price">₹199</span></div>
+            <h4>Raji Fresh Bakes</h4>
+            <p>Spark-lit home baker logo promo with dark luxury finish.</p>
+          </div>
+          <a href="#book" class="work-link" onclick="selectService('Logo Promo Edit')">Book This Style <span>→</span></a>
         </div>
-        <div class="sample-card" data-category="promo">
-          <div><div class="sample-top"><span class="chip">Branding Combo</span><span class="work-price">₹699</span></div><h4>Aarvi's Fashion World</h4><p>Business logo, promo edit, and branding video combo with end card.</p></div>
-          <a href="#book" class="order-mini" onclick="selectService('Business Logo + Promo + Branding Video Combo')">Book Style</a>
+
+        <div class="work" data-category="promo">
+          <div>
+            <div class="work-meta"><span class="tag">Branding Combo</span><span class="work-price">₹699</span></div>
+            <h4>Aarvi's Fashion World</h4>
+            <p>Business logo, promo edit, and branding video combo with end card.</p>
+          </div>
+          <a href="#book" class="work-link" onclick="selectService('Business Logo + Promo + Branding Video Combo')">Book This Style <span>→</span></a>
         </div>
-        <div class="sample-card" data-category="scenic">
-          <div><div class="sample-top"><span class="chip">Scenic Clip</span><span class="work-price">₹299</span></div><h4>Sunset Wind Turbines</h4><p>Golden-hour outdoor framing ready for color grading &amp; reels.</p></div>
-          <a href="#book" class="order-mini" onclick="selectService('Insta Reel Edit')">Book Style</a>
+
+        <div class="work" data-category="scenic">
+          <div>
+            <div class="work-meta"><span class="tag">Scenic Clip</span><span class="work-price">₹299</span></div>
+            <h4>Sunset Wind Turbines</h4>
+            <p>Golden-hour outdoor framing ready for color grading &amp; reels.</p>
+          </div>
+          <a href="#book" class="work-link" onclick="selectService('Insta Reel Edit')">Book This Style <span>→</span></a>
         </div>
-        <div class="sample-card" data-category="promo">
-          <div><div class="sample-top"><span class="chip">Promo Reel</span><span class="work-price">₹399</span></div><h4>Banjara Pilla's Chocolate Bowls</h4><p>Cafe intro, chocolate pour shots, tasting moments, and final card.</p></div>
-          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
+
+        <div class="work" data-category="promo">
+          <div>
+            <div class="work-meta"><span class="tag">Promo Reel</span><span class="work-price">₹399</span></div>
+            <h4>Banjara Pilla's Chocolate Bowls</h4>
+            <p>Cafe intro, chocolate pour shots, tasting moments, and final card.</p>
+          </div>
+          <a href="#book" class="work-link" onclick="selectService('Cinematic Promo Reel')">Book This Style <span>→</span></a>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="eyebrow">Process</div>
-      <h2 class="sec-title">How It Works</h2>
-      <p class="sec-sub">Three quick steps from raw clips to ready-to-post reel.</p>
+      <div class="kicker">03 / Workflow</div>
+      <h2 class="title">How It Works</h2>
+      <p class="sub">From raw clips to ready-to-post Instagram reel in 3 simple steps.</p>
+
       <div class="grid-3">
-        <div class="step-card"><span class="step-num">STEP 01</span><h4>Choose &amp; Brief</h4><p>Select your package below and share your logo or clips in Instagram DM.</p></div>
-        <div class="step-card"><span class="step-num">STEP 02</span><h4>Creative Edit</h4><p>Custom transitions, pacing, sound sync, and clean color grading.</p></div>
-        <div class="step-card"><span class="step-num">STEP 03</span><h4>HD / 4K Delivery</h4><p>Ready-to-post video tailored for Instagram Reels and Stories.</p></div>
+        <div class="step"><span class="step-num">STEP 01</span><h4>Choose &amp; DM</h4><p>Select your package below and send your logo or clips via Instagram DM.</p></div>
+        <div class="step"><span class="step-num">STEP 02</span><h4>Edit &amp; Grade</h4><p>Crafted with smooth pacing, sound sync, transitions, and color grading.</p></div>
+        <div class="step"><span class="step-num">STEP 03</span><h4>HD Delivery</h4><p>Receive your final 9:16 video ready to post on Reels &amp; Stories.</p></div>
       </div>
     </section>
 
-    <section class="order-box" id="book">
-      <div class="eyebrow">Place Order</div>
-      <h2 class="sec-title">Start Your Edit</h2>
-      <p class="sec-sub">Pick your package to see the starting price — we'll copy your message and open Instagram DM.</p>
-      <div class="price-banner"><span>Estimated Starting Price</span><strong id="selectedPrice">₹199</strong></div>
+    <section class="order-wrap" id="book">
+      <div class="kicker">04 / Place Order</div>
+      <h2 class="title">Start Your Edit</h2>
+      <p class="sub">Your message is automatically copied — just paste it in Instagram DM.</p>
+
+      <div class="price-box">
+        <span>Selected Starting Price</span>
+        <strong id="selectedPrice">₹199</strong>
+      </div>
+
       <form class="form-grid" onsubmit="sendToInsta(event)">
-        <div><label for="clientName">Your Name / Brand Name</label><input type="text" id="clientName" placeholder="e.g., Rahul / My Clothing Brand" required /></div>
         <div>
-          <label for="editType">Type of Edit</label>
-          <select id="editType" onchange="updatePriceDisplay()">
+          <label for="clientName">Your Name / Brand Name</label>
+          <input type="text" id="clientName" placeholder="e.g., Rahul / My Store" required />
+        </div>
+        <div>
+          <label for="editType">Package</label>
+          <select id="editType" onchange="updatePrice()">
             <option value="Logo Promo Edit" data-price="₹199">Logo Promo Edit — ₹199</option>
             <option value="Insta Reel Edit" data-price="₹299">Insta Reel Edit — ₹299</option>
             <option value="Cinematic Promo Reel" data-price="₹399">Cinematic Promo Reel — ₹399</option>
             <option value="Business Logo + Promo + Branding Video Combo" data-price="₹699">Business Logo + Promo + Branding Video Combo — ₹699</option>
           </select>
         </div>
-        <div><label for="details">Short Idea / Requirements</label><textarea id="details" rows="3" placeholder="Tell me about your clips, logo, or preferred style..."></textarea></div>
+        <div>
+          <label for="details">Short Brief / Requirements</label>
+          <textarea id="details" rows="3" placeholder="Tell me about your logo, clips, or preferred style..."></textarea>
+        </div>
         <button type="submit" class="submit-btn">Copy Message &amp; Open Instagram DM</button>
-        <div class="helper-note" id="copyStatus">Opens @ai_unique_creations_ directly on Instagram.</div>
+        <div class="helper" id="copyStatus">Opens @ai_unique_creations_ directly on Instagram.</div>
       </form>
     </section>
   </main>
 
   <footer>
-    <div class="container">© 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener">@ai_unique_creations_</a> • Built for creators &amp; brands</div>
+    <div class="container">
+      © 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener">@ai_unique_creations_</a> • Obsidian &amp; Gold Studio Edition
+    </div>
   </footer>
 
-  <div class="mobile-bar"><span>Edits from <strong>₹199</strong></span><a href="#book">Place Order →</a></div>
+  <div class="dock">
+    <span>Edits from <strong>₹199</strong></span>
+    <a href="#book">Place Order →</a>
+  </div>
 
   <script>
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
-      document.getElementById('scrollProgress').style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+      document.getElementById('scrollBar').style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
     });
 
-    function closeSplash() { const s = document.getElementById('splashScreen'); if (s) s.classList.add('hide'); }
-    setTimeout(closeSplash, 2100);
+    function closeSplash() {
+      const s = document.getElementById('splash');
+      if (s) s.classList.add('hide');
+    }
+    setTimeout(closeSplash, 2000);
 
-    function filterSamples(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    function filterWorks(cat, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('#samplesGrid .sample-card').forEach(card => {
-        card.classList.toggle('hidden', !(category === 'all' || card.dataset.category === category));
+      document.querySelectorAll('#worksGrid .work').forEach(card => {
+        card.classList.toggle('hidden', !(cat === 'all' || card.dataset.category === cat));
       });
     }
 
-    function updatePriceDisplay() {
-      const select = document.getElementById('editType');
-      document.getElementById('selectedPrice').textContent = select.options[select.selectedIndex].dataset.price || '₹199';
+    function updatePrice() {
+      const sel = document.getElementById('editType');
+      document.getElementById('selectedPrice').textContent = sel.options[sel.selectedIndex].dataset.price || '₹199';
     }
 
     function selectService(val) {
       document.getElementById('editType').value = val;
-      updatePriceDisplay();
+      updatePrice();
     }
 
     function sendToInsta(e) {
       e.preventDefault();
       const name = document.getElementById('clientName').value.trim();
-      const select = document.getElementById('editType');
-      const type = select.value;
-      const price = select.options[select.selectedIndex].dataset.price || '₹199';
+      const sel = document.getElementById('editType');
+      const type = sel.value;
+      const price = sel.options[sel.selectedIndex].dataset.price || '₹199';
       const details = document.getElementById('details').value.trim();
       const msg = `Hi @ai_unique_creations_!\nName/Brand: ${name}\nNeed: ${type} (${price})\nDetails: ${details || 'Let us discuss!'}`;
 
