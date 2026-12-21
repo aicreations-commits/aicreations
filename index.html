@@ -33,7 +33,6 @@
       overflow-x: hidden; min-height: 100vh; position: relative;
     }
 
-    /* Splash Logo Intro */
     #splashScreen {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at 50% 45%, rgba(123, 44, 255, 0.28), #050508 72%);
@@ -85,7 +84,6 @@
 
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
-    /* Navbar */
     nav { position: sticky; top: 10px; z-index: 100; padding: 0 12px; margin-top: 10px; }
     .nav-inner {
       display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-radius: 999px;
@@ -104,7 +102,6 @@
       border-radius: 999px; background: var(--insta-grad); box-shadow: 0 4px 18px rgba(220, 39, 67, 0.42);
     }
 
-    /* Hero */
     .hero { text-align: center; padding: 62px 0 34px; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 600;
@@ -134,33 +131,18 @@
     .stat-num { font-size: 1.28rem; font-weight: 700; background: linear-gradient(90deg, #fff, #9ae6ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .stat-card span { font-size: 0.74rem; color: var(--muted); }
 
-    /* Marquee */
-    .marquee-wrap {
-      overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02); padding: 12px 0; margin-bottom: 54px;
-      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-    }
-    .marquee-track {
-      display: flex; gap: 32px; width: max-content; animation: scrollMarquee 22s linear infinite;
-      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #c8c8de;
-    }
-    .marquee-track span { display: inline-flex; align-items: center; gap: 32px; }
-    .marquee-track span::after { content: "✦"; color: var(--accent1); }
-    @keyframes scrollMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
     .section-eyebrow { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #b794f4; margin-bottom: 6px; }
     .section-title { font-size: clamp(1.45rem, 4vw, 1.85rem); font-weight: 700; margin-bottom: 6px; }
     .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
 
-    .services, .process { margin-bottom: 56px; }
+    .services, .samples { margin-bottom: 56px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
 
-    .card {
+    .card, .sample-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .card:hover { border-color: var(--border-glow); background: var(--surface-hover); transform: translateY(-4px); }
+    .card:hover, .sample-card:hover { border-color: var(--border-glow); background: var(--surface-hover); transform: translateY(-4px); }
     .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .icon-box {
       width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
@@ -170,20 +152,30 @@
       font-family: "Space Grotesk", sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--gold);
       background: rgba(255, 209, 102, 0.12); border: 1px solid rgba(255, 209, 102, 0.35); padding: 5px 12px; border-radius: 999px;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-    .card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+    .card h3, .sample-card h4 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p, .sample-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
     .card-tag { font-size: 0.78rem; font-weight: 700; color: #ff85c0; text-decoration: none; }
 
-    /* Process */
-    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
-    .step-num {
-      font-family: "Space Grotesk", sans-serif; font-size: 0.8rem; font-weight: 700; color: #7ee8ff;
-      margin-bottom: 10px; display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(0, 212, 255, 0.1);
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 18px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .step-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
-    .step-card p { font-size: 0.84rem; color: var(--muted); }
+    .tab-btn.active { background: linear-gradient(90deg, var(--accent2), var(--accent1)); color: #fff; border-color: transparent; }
 
-    /* Order Box */
+    .sample-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .work-type {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+      background: rgba(0, 212, 255, 0.14); color: #7ee8ff;
+    }
+    .work-price { font-family: "Space Grotesk", sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--gold); }
+    .order-mini {
+      display: inline-block; width: 100%; text-align: center; text-decoration: none;
+      font-size: 0.82rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px;
+    }
+
     .order-box {
       background: linear-gradient(145deg, rgba(123, 44, 255, 0.16), rgba(255, 46, 147, 0.12));
       border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 26px; padding: 30px 22px; margin-bottom: 60px;
@@ -209,11 +201,11 @@
 
     footer { text-align: center; padding: 26px 0 42px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; }
     footer a { color: #ff85c0; text-decoration: none; font-weight: 700; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Splash Logo Screen -->
   <div id="splashScreen" onclick="closeSplash()">
     <div class="logo-ring"><div class="logo-inner"><span>AC</span></div></div>
     <div class="splash-sub">Welcome to</div>
@@ -227,7 +219,6 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Navbar -->
   <nav>
     <div class="container">
       <div class="nav-inner">
@@ -238,95 +229,101 @@
   </nav>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="status-pill"><span class="pulse-dot"></span> AI-Assisted Video Editing &amp; Brand Visuals</div>
       <h1>Turn Your Ideas Into <span class="gradient-text">Cinematic Reels</span></h1>
       <p>Custom kinetic logo reveals, slow-motion cinematic reels, promotional videos, and AI transformations crafted for creators &amp; businesses.</p>
       <div class="hero-actions">
         <a href="#book" class="btn-primary">⚡ Place Order (From ₹199)</a>
-        <a href="#services" class="btn-secondary">💰 View Prices</a>
+        <a href="#samples" class="btn-secondary">🎬 Sample Edits (6)</a>
       </div>
 
       <div class="stats">
         <div class="stat-card"><div class="stat-num">₹199+</div><span>Starting Price</span></div>
-        <div class="stat-card"><div class="stat-num">HD / 4K</div><span>Reel Quality</span></div>
+        <div class="stat-card"><div class="stat-num">6+</div><span>Sample Styles</span></div>
         <div class="stat-card"><div class="stat-num">Fast</div><span>Turnaround</span></div>
       </div>
     </section>
-  </main>
 
-  <!-- Marquee -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span>Logo Reveals ₹199</span>
-      <span>AI Edits ₹299</span>
-      <span>Cinematic Reels ₹399</span>
-      <span>Brand Collab ₹699</span>
-      <span>Color Grading</span>
-      <span>Logo Reveals ₹199</span>
-      <span>AI Edits ₹299</span>
-      <span>Cinematic Reels ₹399</span>
-      <span>Brand Collab ₹699</span>
-      <span>Color Grading</span>
-    </div>
-  </div>
-
-  <main class="container">
-    <!-- Services & Prices -->
     <section class="services" id="services">
       <div class="section-eyebrow">Services &amp; Pricing</div>
       <h2 class="section-title">What I Create</h2>
-      <p class="section-sub">Transparent starting prices — tap any service to select it in your order.</p>
+      <p class="section-sub">Tap any service to select it in your order.</p>
 
       <div class="grid-3">
         <div class="card">
           <div class="card-head"><div class="icon-box">⚡</div><div class="price-pill">₹199</div></div>
           <h3>Kinetic Logo Reveals</h3>
-          <p>High-impact animated logo intros and outros tailored for brands and shops.</p>
+          <p>Animated logo intros and outros tailored for brands and shops.</p>
           <a href="#book" class="card-tag" onclick="selectService('Kinetic Logo Reveal')">Order Logo Reveal →</a>
         </div>
         <div class="card">
           <div class="card-head"><div class="icon-box">🎨</div><div class="price-pill">₹299</div></div>
           <h3>AI Transformations</h3>
-          <p>Realistic face-preserved AI edits, pencil-art transformations, and unique visuals.</p>
+          <p>Stylized visuals, brand promos, and custom creative edits.</p>
           <a href="#book" class="card-tag" onclick="selectService('AI Video / Photo Transformation')">Order AI Edit →</a>
         </div>
         <div class="card">
           <div class="card-head"><div class="icon-box">🎬</div><div class="price-pill">₹399</div></div>
           <h3>Cinematic Reels</h3>
-          <p>Smooth slow-motion edits, clean color grading, beat-sync transitions, and promo reels.</p>
+          <p>Promo reels with transitions, product highlights, and end frames.</p>
           <a href="#book" class="card-tag" onclick="selectService('Cinematic Promo Reel')">Order Promo Reel →</a>
         </div>
       </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="process">
-      <div class="section-eyebrow">Workflow</div>
-      <h2 class="section-title">How It Works</h2>
-      <p class="section-sub">Simple 3-step process from idea to final reel.</p>
+    <section class="samples" id="samples">
+      <div class="section-eyebrow">Example Edits</div>
+      <h2 class="section-title">Sample Edits</h2>
+      <p class="section-sub">Style examples based on recent edits — tap any card to pre-fill your order.</p>
 
-      <div class="grid-3">
-        <div class="step-card">
-          <span class="step-num">STEP 01</span>
-          <h4>Choose &amp; Brief</h4>
-          <p>Select your package below and send your logo or clips in Instagram DM.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterSamples('all', this)">All (6)</button>
+        <button class="tab-btn" onclick="filterSamples('logo', this)">Logo Reveals</button>
+        <button class="tab-btn" onclick="filterSamples('promo', this)">Promo Reels</button>
+        <button class="tab-btn" onclick="filterSamples('scenic', this)">Scenic</button>
+      </div>
+
+      <div class="grid-3" id="samplesGrid">
+        <div class="sample-card" data-category="promo">
+          <div class="sample-top"><span class="work-type">Promo Edit</span><span class="work-price">₹399</span></div>
+          <h4>Bachpan Bites</h4>
+          <p>Chocolate shop walkthrough, box showcase, and promotional end poster.</p>
+          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book This Style</a>
         </div>
-        <div class="step-card">
-          <span class="step-num">STEP 02</span>
-          <h4>Creative Editing</h4>
-          <p>We craft the edit with custom transitions, color grading, and AI enhancements.</p>
+        <div class="sample-card" data-category="logo">
+          <div class="sample-top"><span class="work-type">Logo Reveal</span><span class="work-price">₹199</span></div>
+          <h4>Sarveen Fancy World</h4>
+          <p>Golden crown reveal transitioning smoothly into traditional jewellery.</p>
+          <a href="#book" class="order-mini" onclick="selectService('Kinetic Logo Reveal')">Book This Style</a>
         </div>
-        <div class="step-card">
-          <span class="step-num">STEP 03</span>
-          <h4>HD / 4K Delivery</h4>
-          <p>Receive your ready-to-post reel optimized for Instagram, Reels, and Stories.</p>
+        <div class="sample-card" data-category="logo">
+          <div class="sample-top"><span class="work-type">Logo Reveal</span><span class="work-price">₹199</span></div>
+          <h4>Raji Fresh Bakes</h4>
+          <p>Spark-lit home baker logo animation with dark luxury finish.</p>
+          <a href="#book" class="order-mini" onclick="selectService('Kinetic Logo Reveal')">Book This Style</a>
+        </div>
+        <div class="sample-card" data-category="promo">
+          <div class="sample-top"><span class="work-type">Logo + Promo</span><span class="work-price">₹699</span></div>
+          <h4>Aarvi's Fashion World</h4>
+          <p>Petals, mirrors, apparel highlights, and custom business end card.</p>
+          <a href="#book" class="order-mini" onclick="selectService('Custom Brand Collaboration')">Book This Style</a>
+        </div>
+        <div class="sample-card" data-category="scenic">
+          <div class="sample-top"><span class="work-type">Scenic Clip</span><span class="work-price">₹299</span></div>
+          <h4>Sunset Wind Turbines</h4>
+          <p>Golden-hour outdoor framing ready for color grading &amp; reels.</p>
+          <a href="#book" class="order-mini" onclick="selectService('AI Video / Photo Transformation')">Book This Style</a>
+        </div>
+        <div class="sample-card" data-category="promo">
+          <div class="sample-top"><span class="work-type">Promo Reel</span><span class="work-price">₹399</span></div>
+          <h4>Banjara Pilla's Chocolate Bowls</h4>
+          <p>Cafe intro, chocolate pour shots, tasting moments, and final card.</p>
+          <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book This Style</a>
         </div>
       </div>
     </section>
 
-    <!-- Place Order -->
     <section class="order-box" id="book">
       <div class="section-eyebrow">Place Order</div>
       <h2 class="section-title">Start Your Edit</h2>
@@ -373,6 +370,15 @@
       if (splash) splash.classList.add('hide');
     }
     setTimeout(closeSplash, 2200);
+
+    function filterSamples(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#samplesGrid .sample-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) card.classList.remove('hidden');
+        else card.classList.add('hidden');
+      });
+    }
 
     function updatePriceDisplay() {
       const select = document.getElementById('editType');
