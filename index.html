@@ -5,24 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ai_unique_creations_ | AI Edits & Kinetic Logo Reveals</title>
   <meta name="description" content="AI-assisted visual edits, kinetic logo reveals, and cinematic reels by Ai_unique_creations_. DM on Instagram to book your edit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07070c;
-      --card: rgba(20, 20, 32, 0.78);
-      --card-border: rgba(255, 255, 255, 0.09);
-      --text: #f5f5fa;
-      --muted: #a1a1b5;
+      --bg: #050508;
+      --surface: rgba(16, 16, 26, 0.72);
+      --surface-hover: rgba(24, 24, 38, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(139, 92, 246, 0.48);
+      --text: #f8f8fc;
+      --muted: #9c9cb4;
       --accent1: #ff2e93;
       --accent2: #7b2cff;
       --accent3: #00d4ff;
-      --insta-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --insta-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    h1, h2, h3, h4, .brand, .stat-num {
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html {
@@ -32,18 +41,79 @@
     body {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Subtle Cinematic Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(123, 44, 255, 0.22), transparent 38%),
-        radial-gradient(circle at 85% 30%, rgba(255, 46, 147, 0.16), transparent 35%),
-        radial-gradient(circle at 50% 85%, rgba(0, 212, 255, 0.12), transparent 40%);
-      background-attachment: fixed;
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 80%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Floating Ambient Glow Orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.42;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--accent2);
+      top: -80px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent1);
+      top: 28%;
+      right: -110px;
+      animation-duration: 20s;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: var(--accent3);
+      bottom: -90px;
+      left: 22%;
+      opacity: 0.24;
+      animation-duration: 24s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.12); }
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 18px;
     }
@@ -51,584 +121,88 @@
     /* Navbar */
     nav {
       position: sticky;
-      top: 0;
+      top: 10px;
       z-index: 100;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 7, 12, 0.72);
-      border-bottom: 1px solid var(--card-border);
+      padding: 0 12px;
+      margin-top: 10px;
     }
 
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
+      padding: 11px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(12, 12, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff, #d7b4ff, #ff85c0);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #ffffff, #d9b8ff, #ff8ac4, #ffffff);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
     }
 
     .nav-btn {
       text-decoration: none;
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: var(--insta-grad);
-      box-shadow: 0 4px 16px rgba(220, 39, 67, 0.35);
-      transition: transform 0.2s ease;
+      box-shadow: 0 4px 18px rgba(220, 39, 67, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .nav-btn:active {
-      transform: scale(0.95);
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(220, 39, 67, 0.6);
     }
 
     /* Hero */
     .hero {
       text-align: center;
-      padding: 58px 0 42px;
+      padding: 62px 0 34px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #d8c2ff;
-      background: rgba(123, 44, 255, 0.16);
-      border: 1px solid rgba(123, 44, 255, 0.4);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.4px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 6.5vw, 3.1rem);
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 560px;
-      margin: 0 auto 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .btn-primary, .btn-secondary {
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.94rem;
-      padding: 13px 24px;
-      border-radius: 14px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .btn-primary {
-      background: var(--insta-grad);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(220, 39, 67, 0.38);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-    }
-
-    .btn-primary:hover, .btn-secondary:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 34px 0 48px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px 10px;
-      text-align: center;
-    }
-
-    .stat-card h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #fff, #b8e8ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .stat-card span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    /* Section Header */
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e6dcff;
+      background: rgba(123, 44, 255, 0.14);
+      border: 1px solid rgba(123, 44, 255, 0.42);
+      padding: 6px 14px;
+      border-radius: 999px;
       margin-bottom: 20px;
+      backdrop-filter: blur(8px);
     }
 
-    /* Services */
-    .services {
-      margin-bottom: 50px;
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 1.8s infinite;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 20px;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(123, 44, 255, 0.55);
-      transform: translateY(-3px);
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-      background: rgba(123, 44, 255, 0.16);
-      border: 1px solid rgba(123, 44, 255, 0.35);
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .card-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ff85c0;
-    }
-
-    /* Portfolio Filter */
-    .portfolio {
-      margin-bottom: 52px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      flex: 0 0 auto;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      border: 1px solid var(--card-border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(90deg, var(--accent2), var(--accent1));
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .work-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .work-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .work-type {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 212, 255, 0.14);
-      color: #6ce3ff;
-    }
-
-    .work-card h4 {
-      font-size: 1rem;
-      margin-top: 4px;
-    }
-
-    .work-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .work-link {
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 9px 14px;
-      border-radius: 10px;
-      text-align: center;
-      border: 1px solid var(--card-border);
-    }
-
-    .work-link:hover {
-      background: rgba(255, 46, 147, 0.22);
-      border-color: var(--accent1);
-    }
-
-    /* Quick Request Box */
-    .order-box {
-      background: linear-gradient(145deg, rgba(123, 44, 255, 0.14), rgba(255, 46, 147, 0.12));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      padding: 26px 20px;
-      margin-bottom: 54px;
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #e4e4f0;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: rgba(7, 7, 12, 0.8);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent2);
-    }
-
-    .submit-btn {
-      width: 100%;
-      border: none;
-      cursor: pointer;
-      padding: 14px;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #fff;
-      background: var(--insta-grad);
-      box-shadow: 0 8px 22px rgba(220, 39, 67, 0.35);
-    }
-
-    .helper-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 26px 0 38px;
-      border-top: 1px solid var(--card-border);
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    footer a {
-      color: #ff85c0;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navbar -->
-  <nav>
-    <div class="container nav-inner">
-      <div class="brand">@ai_unique_creations_</div>
-      <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" class="nav-btn">
-        DM on Insta
-      </a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="badge">✨ AI-Assisted Video Editing & Brand Visuals</div>
-      <h1>Turn Your Ideas Into <span class="gradient-text">Cinematic Reels</span></h1>
-      <p>
-        Custom kinetic logo reveals, slow-motion cinematic reels, promotional videos, and AI transformations crafted for creators & businesses.
-      </p>
-      <div class="hero-actions">
-        <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" class="btn-primary">
-          📩 Book via Instagram DM
-        </a>
-        <a href="#work" class="btn-secondary">
-          🎬 View Work
-        </a>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <h3>HD / 4K</h3>
-          <span>Reel Quality</span>
-        </div>
-        <div class="stat-card">
-          <h3>Fast</h3>
-          <span>Turnaround</span>
-        </div>
-        <div class="stat-card">
-          <h3>Custom</h3>
-          <span>Brand Style</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section class="services" id="services">
-      <h2 class="section-title">What I Create</h2>
-      <p class="section-sub">Tap any service below or send your idea directly in Instagram DM.</p>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="icon-box">⚡</div>
-          <h3>Kinetic Logo Reveals</h3>
-          <p>High-impact animated logo intros and outros tailored for fashion brands, shops, and Instagram pages.</p>
-          <span class="card-tag">DM @ai_unique_creations_ for quote</span>
-        </div>
-
-        <div class="card">
-          <div class="icon-box">🎬</div>
-          <h3>Cinematic Reels</h3>
-          <p>Smooth slow-motion edits, clean color grading, beat-sync transitions, and promo reels that hold attention.</p>
-          <span class="card-tag">DM @ai_unique_creations_ for quote</span>
-        </div>
-
-        <div class="card">
-          <div class="icon-box">🎨</div>
-          <h3>AI Transformations</h3>
-          <p>Realistic face-preserved AI edits, pencil-art transformations, and unique visual concepts for your content.</p>
-          <span class="card-tag">DM @ai_unique_creations_ for quote</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio -->
-    <section class="portfolio" id="work">
-      <h2 class="section-title">Featured Projects</h2>
-      <p class="section-sub">A glimpse of recent styles and brand collaborations.</p>
-
-      <div class="tabs">
-        <button class="tab-btn active" onclick="filterWork('all', this)">All</button>
-        <button class="tab-btn" onclick="filterWork('logo', this)">Logo Reveals</button>
-        <button class="tab-btn" onclick="filterWork('reel', this)">Cinematic Reels</button>
-        <button class="tab-btn" onclick="filterWork('ai', this)">AI Edits</button>
-      </div>
-
-      <div class="grid-3" id="workGrid">
-        <div class="work-card" data-category="logo">
-          <div>
-            <div class="work-top">
-              <span class="work-type">Logo Reveal</span>
-            </div>
-            <h4>The Horizon Collections</h4>
-            <p>Custom kinetic logo reveal designed for a Hyderabad ethnic wear & fashion brand.</p>
-          </div>
-          <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" class="work-link">Watch on Instagram →</a>
-        </div>
-
-        <div class="work-card" data-category="reel">
-          <div>
-            <div class="work-top">
-              <span class="work-type">Promo Reel</span>
-            </div>
-            <h4>Banjara Pilla's Chocolate Bowls</h4>
-            <p>High-impact brand promo reel blending clips with custom end-frame logo branding.</p>
-          </div>
-          <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" class="work-link">Watch on Instagram →</a>
-        </div>
-
-        <div class="work-card" data-category="logo">
-          <div>
-            <div class="work-top">
-              <span class="work-type">Logo + Reel</span>
-            </div>
-            <h4>Aarvi's Fashion World</h4>
-            <p>Cinematic promo reel & dynamic logo animation for dresses, bags, and jewellery.</p>
-          </div>
-          <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" class="work-link">Watch on Instagram →</a>
-        </div>
-
-        <div class="work-card" data-category="ai">
-          <div>
-            <div class="work-top">
-              <span class="work-type">AI Visual Edit</span>
-            </div>
-            <h4>Pencil-Art & Cinematic Portraits</h4>
-            <p>Realistic face-preserved AI video transformations and stylized visual reels.</p>
-          </div>
-          <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" class="work-link">Watch on Instagram →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Order Request -->
-    <section class="order-box" id="book">
-      <h2 class="section-title">Start Your Edit</h2>
-      <p class="section-sub">Fill this quick brief — we'll copy your message and open Instagram DM so you can just hit paste & send.</p>
-
-      <form class="form-grid" onsubmit="sendToInsta(event)">
-        <div>
-          <label for="clientName">Your Name / Brand Name</label>
-          <input type="text" id="clientName" placeholder="e.g., Rahul / My Clothing Brand" required />
-        </div>
-
-        <div>
-          <label for="editType">Type of Edit</label>
-          <select id="editType">
-            <option value="Kinetic Logo Reveal">Kinetic Logo Reveal</option>
-            <option value="Cinematic Promo Reel">Cinematic Promo Reel</option>
-            <option value="AI Video / Photo Transformation">AI Video / Photo Transformation</option>
-            <option value="Custom Brand Collaboration">Custom Brand Collaboration</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="details">Short Idea / Requirements</label>
-          <textarea id="details" rows="3" placeholder="Tell me about your clips, logo, or preferred style..."></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn">Copy Message & Open Instagram DM</button>
-        <div class="helper-note" id="copyStatus">Opens @ai_unique_creations_ directly on Instagram.</div>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      © 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener">@ai_unique_creations_</a> • Built for creators & brands
-    </div>
-  </footer>
-
-  <script>
-    function filterWork(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      document.querySelectorAll('#workGrid .work-card').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    function sendToInsta(e) {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const type = document.getElementById('editType').value;
-      const details = document.getElementById('details').value.trim();
-
-      const msg = `Hi @ai_unique_creations_!\nName/Brand: ${name}\nNeed: ${type}\nDetails: ${details || 'Let us discuss!'}`;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(() => {
-          document.getElementById('copyStatus').textContent = 'Message copied! Opening Instagram DM...';
-        }).catch(() => {});
-      }
-
-      window.open('https://www.instagram.com/ai_unique_creations_/', '_blank');
-    }
-  </script>
-</body>
-</html>
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-
