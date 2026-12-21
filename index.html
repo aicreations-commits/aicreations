@@ -10,32 +10,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050508;
-      --surface: rgba(16, 16, 26, 0.84);
-      --surface-hover: rgba(24, 24, 38, 0.96);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-glow: rgba(139, 92, 246, 0.48);
+      --bg: #040407;
+      --surface: rgba(15, 15, 24, 0.78);
+      --surface-strong: rgba(20, 20, 32, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(167, 139, 250, 0.55);
       --text: #f8f8fc;
-      --muted: #9c9cb4;
-      --accent1: #ff2e93;
-      --accent2: #7b2cff;
-      --accent3: #00d4ff;
+      --muted: #9898b2;
+      --pink: #ff2e93;
+      --violet: #7b2cff;
+      --cyan: #00d4ff;
       --gold: #ffd166;
       --insta-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --neon-grad: linear-gradient(90deg, #ff2e93, #7b2cff, #00d4ff, #ff2e93);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    h1, h2, h3, h4, .brand, .stat-num, .splash-title { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    h1, h2, h3, h4, .brand, .stat-num, .splash-title, .price-big { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg); color: var(--text); line-height: 1.55;
-      overflow-x: hidden; min-height: 100vh; position: relative;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: 76px;
     }
 
+    /* Scroll Progress Line */
+    #scrollProgress {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--neon-grad);
+      background-size: 200% auto;
+      z-index: 10000;
+      box-shadow: 0 0 12px rgba(255, 46, 147, 0.65);
+      transition: width 0.08s linear;
+    }
+
+    /* Subtle Film Grain & Grid */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 50% 28%, black 22%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 28%, black 22%, transparent 78%);
+      pointer-events: none; z-index: -2;
+    }
+
+    .bg-orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.38; animation: floatOrb 16s ease-in-out infinite alternate; }
+    .orb-1 { width: 380px; height: 380px; background: var(--violet); top: -110px; left: -100px; }
+    .orb-2 { width: 320px; height: 320px; background: var(--pink); top: 24%; right: -120px; animation-duration: 19s; }
+    .orb-3 { width: 340px; height: 340px; background: var(--cyan); bottom: -100px; left: 18%; opacity: 0.22; animation-duration: 23s; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, 42px) scale(1.12); } }
+
+    /* Splash Intro */
     #splashScreen {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 45%, rgba(123, 44, 255, 0.28), #050508 72%);
+      background: radial-gradient(circle at 50% 45%, rgba(123, 44, 255, 0.32), #040407 74%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; text-align: center;
       transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
@@ -43,210 +80,255 @@
     #splashScreen.hide { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
 
     .logo-ring {
-      width: 104px; height: 104px; border-radius: 28px; padding: 3px;
-      background: linear-gradient(135deg, var(--accent1), var(--gold), var(--accent3));
-      box-shadow: 0 0 45px rgba(123, 44, 255, 0.55), 0 0 70px rgba(255, 46, 147, 0.3);
-      animation: logoPop 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; margin-bottom: 20px;
+      width: 108px; height: 108px; border-radius: 30px; padding: 3px;
+      background: linear-gradient(135deg, var(--pink), var(--gold), var(--cyan));
+      box-shadow: 0 0 50px rgba(123, 44, 255, 0.6), 0 0 75px rgba(255, 46, 147, 0.32);
+      animation: logoPop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; margin-bottom: 22px;
     }
     .logo-inner {
-      width: 100%; height: 100%; border-radius: 25px; background: #08080f;
+      width: 100%; height: 100%; border-radius: 27px; background: #07070d;
       display: flex; align-items: center; justify-content: center;
-      font-family: "Space Grotesk", sans-serif; font-size: 2.3rem; font-weight: 700;
+      font-family: "Space Grotesk", sans-serif; font-size: 2.35rem; font-weight: 700;
     }
     .logo-inner span {
-      background: linear-gradient(135deg, #fff, var(--gold), var(--accent1));
+      background: linear-gradient(135deg, #fff, var(--gold), var(--pink));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .splash-sub { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .splash-sub { font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .splash-title {
-      font-size: clamp(1.65rem, 6.5vw, 2.6rem); font-weight: 700;
-      background: linear-gradient(90deg, #ffffff, #e6c6ff, #ff99cb);
+      font-size: clamp(1.75rem, 6.5vw, 2.7rem); font-weight: 700;
+      background: linear-gradient(90deg, #fff, #e8c9ff, #ff96c9);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .skip-hint { margin-top: 26px; font-size: 0.74rem; color: var(--muted); }
     @keyframes logoPop { 0% { transform: scale(0.55) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
 
-    body::before {
-      content: ""; position: fixed; inset: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 25%, transparent 80%);
-      pointer-events: none; z-index: -2;
-    }
-
-    .bg-orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.4; animation: floatOrb 16s ease-in-out infinite alternate; }
-    .orb-1 { width: 340px; height: 340px; background: var(--accent2); top: -80px; left: -90px; }
-    .orb-2 { width: 300px; height: 300px; background: var(--accent1); top: 28%; right: -110px; animation-duration: 20s; }
-    .orb-3 { width: 320px; height: 320px; background: var(--accent3); bottom: -90px; left: 22%; opacity: 0.24; animation-duration: 24s; }
-    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, 45px) scale(1.12); } }
-
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
-    nav { position: sticky; top: 10px; z-index: 100; padding: 0 12px; margin-top: 10px; }
+    /* Navbar */
+    nav { position: sticky; top: 12px; z-index: 100; padding: 0 12px; margin-top: 12px; }
     .nav-inner {
-      display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-radius: 999px;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: rgba(12, 12, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-radius: 999px;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(11, 11, 18, 0.82); border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
     }
     .brand {
-      font-size: 0.98rem; font-weight: 700;
-      background: linear-gradient(90deg, #ffffff, #d9b8ff, #ff8ac4, #ffffff);
+      font-size: 0.96rem; font-weight: 700;
+      background: linear-gradient(90deg, #fff, #d9b8ff, #ff8ac4, #fff);
       background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: shimmer 5s linear infinite;
     }
     @keyframes shimmer { to { background-position: 200% center; } }
     .nav-btn {
-      text-decoration: none; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 8px 16px;
-      border-radius: 999px; background: var(--insta-grad); box-shadow: 0 4px 18px rgba(220, 39, 67, 0.42);
+      text-decoration: none; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 8px 16px;
+      border-radius: 999px; background: var(--insta-grad); box-shadow: 0 4px 18px rgba(220, 39, 67, 0.45);
     }
 
-    .hero { text-align: center; padding: 62px 0 34px; }
+    /* Hero */
+    .hero { text-align: center; padding: 56px 0 30px; }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 600;
-      color: #e6dcff; background: rgba(123, 44, 255, 0.14); border: 1px solid rgba(123, 44, 255, 0.42);
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.73rem; font-weight: 600;
+      color: #e6dcff; background: rgba(123, 44, 255, 0.14); border: 1px solid rgba(123, 44, 255, 0.45);
+      padding: 6px 15px; border-radius: 999px; margin-bottom: 20px;
     }
     .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: pulse 1.8s infinite; }
     @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
 
-    .hero h1 { font-size: clamp(2.1rem, 7vw, 3.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.15rem, 7.2vw, 3.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 16px; }
     .gradient-text {
-      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent1));
-      background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background: var(--neon-grad); background-size: 250% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: shimmer 6s linear infinite;
     }
-    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 560px; margin: 0 auto 30px; }
+    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 540px; margin: 0 auto 28px; }
+
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .btn-primary, .btn-secondary {
       text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 13px 24px;
-      border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;
+      border-radius: 14px; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s ease;
     }
-    .btn-primary { background: var(--insta-grad); color: #fff; box-shadow: 0 10px 28px rgba(220, 39, 67, 0.38); }
+    .btn-primary { background: var(--insta-grad); color: #fff; box-shadow: 0 10px 28px rgba(220, 39, 67, 0.42); }
     .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 40px 0 34px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 10px; text-align: center; }
-    .stat-num { font-size: 1.28rem; font-weight: 700; background: linear-gradient(90deg, #fff, #9ae6ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .stat-card span { font-size: 0.74rem; color: var(--muted); }
+    /* Stats Ribbon */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 38px 0 32px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 10px; text-align: center; backdrop-filter: blur(14px);
+    }
+    .stat-num {
+      font-size: 1.28rem; font-weight: 700;
+      background: linear-gradient(90deg, #fff, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-card span { font-size: 0.72rem; color: var(--muted); }
 
+    /* Marquee */
     .marquee-wrap {
       overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02); padding: 12px 0; margin-bottom: 54px;
+      background: rgba(255, 255, 255, 0.02); padding: 12px 0; margin-bottom: 52px;
       mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
       -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
     .marquee-track {
-      display: flex; gap: 32px; width: max-content; animation: scrollMarquee 22s linear infinite;
-      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #c8c8de;
+      display: flex; gap: 30px; width: max-content; animation: scrollMarquee 22s linear infinite;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d0d0e8;
     }
-    .marquee-track span { display: inline-flex; align-items: center; gap: 32px; }
-    .marquee-track span::after { content: "✦"; color: var(--accent1); }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 30px; }
+    .marquee-track span::after { content: "✦"; color: var(--pink); }
     @keyframes scrollMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    .section-eyebrow { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #b794f4; margin-bottom: 6px; }
-    .section-title { font-size: clamp(1.45rem, 4vw, 1.85rem); font-weight: 700; margin-bottom: 6px; }
-    .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    .section-eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #c4b5fd; margin-bottom: 6px; }
+    .section-title { font-size: clamp(1.5rem, 4vw, 1.95rem); font-weight: 700; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; }
 
     .services, .samples, .process { margin-bottom: 56px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
 
-    .card, .sample-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+    /* Bento Pricing Cards */
+    .card {
+      position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px; overflow: hidden; backdrop-filter: blur(14px);
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .card:hover, .sample-card:hover { border-color: var(--border-glow); background: var(--surface-hover); transform: translateY(-4px); }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .card.featured {
+      background: linear-gradient(155deg, rgba(123, 44, 255, 0.2), rgba(15, 15, 24, 0.92));
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+    .card:hover { border-color: var(--border-hi); transform: translateY(-4px); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .icon-box {
-      width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.35rem; background: linear-gradient(135deg, rgba(123, 44, 255, 0.25), rgba(255, 46, 147, 0.18));
+      width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; background: linear-gradient(135deg, rgba(123, 44, 255, 0.3), rgba(255, 46, 147, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .price-pill {
-      font-family: "Space Grotesk", sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--gold);
-      background: rgba(255, 209, 102, 0.12); border: 1px solid rgba(255, 209, 102, 0.35); padding: 5px 12px; border-radius: 999px;
+    .price-big {
+      font-size: 1.35rem; font-weight: 700; color: var(--gold);
+      background: rgba(255, 209, 102, 0.12); border: 1px solid rgba(255, 209, 102, 0.38);
+      padding: 4px 14px; border-radius: 999px;
     }
-    .card h3, .sample-card h4 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p, .sample-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
-    .card-tag { font-size: 0.78rem; font-weight: 700; color: #ff85c0; text-decoration: none; }
+    .card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
+    .perk-list { list-style: none; margin-bottom: 18px; display: grid; gap: 7px; font-size: 0.82rem; color: #d8d8ec; }
+    .perk-list li::before { content: "✓ "; color: #22c55e; font-weight: 700; }
+    .card-cta {
+      display: block; text-align: center; text-decoration: none; font-size: 0.86rem; font-weight: 700;
+      color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 11px 14px; border-radius: 12px;
+    }
+    .card.featured .card-cta { background: var(--insta-grad); border: none; box-shadow: 0 8px 22px rgba(220, 39, 67, 0.35); }
 
+    /* Sample Edits */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 18px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 0 0 auto; background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      padding: 8px 17px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active { background: linear-gradient(90deg, var(--accent2), var(--accent1)); color: #fff; border-color: transparent; }
+    .tab-btn.active { background: linear-gradient(90deg, var(--violet), var(--pink)); color: #fff; border-color: transparent; box-shadow: 0 6px 20px rgba(123, 44, 255, 0.35); }
 
-    .sample-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .work-type {
-      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
-      background: rgba(0, 212, 255, 0.14); color: #7ee8ff;
+    .sample-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .work-price { font-family: "Space Grotesk", sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--gold); }
+    .sample-card:hover { transform: translateY(-4px); border-color: rgba(0, 212, 255, 0.45); }
+    .sample-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .work-type {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 999px; background: rgba(0, 212, 255, 0.14); color: #7ee8ff;
+    }
+    .work-price { font-family: "Space Grotesk", sans-serif; font-size: 0.86rem; font-weight: 700; color: var(--gold); }
+    .sample-card h4 { font-size: 1.06rem; margin-bottom: 6px; }
+    .sample-card p { font-size: 0.84rem; color: var(--muted); }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .preview-btn, .order-mini {
       width: 100%; text-align: center; text-decoration: none; cursor: pointer;
       font-size: 0.8rem; font-weight: 700; color: #fff;
-      padding: 10px 10px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 10px; border-radius: 11px; border: 1px solid var(--border);
     }
-    .preview-btn { background: rgba(123, 44, 255, 0.22); border-color: rgba(123, 44, 255, 0.45); }
+    .preview-btn { background: rgba(123, 44, 255, 0.24); border-color: rgba(123, 44, 255, 0.48); }
     .order-mini { background: rgba(255, 255, 255, 0.07); }
 
-    /* Video Preview Modal */
+    /* Modal */
     #videoModal {
       display: none; position: fixed; inset: 0; z-index: 9998;
-      background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(12px);
       align-items: center; justify-content: center; padding: 18px;
     }
     #videoModal.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 440px; background: #0d0d16; border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 22px; padding: 18px; position: relative;
+      width: 100%; max-width: 440px; background: #0d0d16; border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px; padding: 18px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-close { background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
     .modal-video { width: 100%; max-height: 62vh; border-radius: 14px; background: #000; display: none; }
-    .modal-note { font-size: 0.84rem; color: var(--muted); margin-top: 12px; line-height: 1.45; }
+    .modal-note { font-size: 0.84rem; color: var(--muted); margin-top: 12px; }
 
+    /* Process */
     .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
     .step-num {
-      font-family: "Space Grotesk", sans-serif; font-size: 0.8rem; font-weight: 700; color: #7ee8ff;
+      font-family: "Space Grotesk", sans-serif; font-size: 0.74rem; font-weight: 700; color: #7ee8ff;
       margin-bottom: 10px; display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(0, 212, 255, 0.1);
     }
     .step-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
     .step-card p { font-size: 0.84rem; color: var(--muted); }
 
+    /* Order Form */
     .order-box {
-      background: linear-gradient(145deg, rgba(123, 44, 255, 0.16), rgba(255, 46, 147, 0.12));
-      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 26px; padding: 30px 22px; margin-bottom: 60px;
+      background: linear-gradient(150deg, rgba(123, 44, 255, 0.18), rgba(255, 46, 147, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 26px; padding: 28px 22px; margin-bottom: 42px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
     }
     .price-banner {
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(5, 5, 10, 0.72); border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(5, 5, 10, 0.76); border: 1px solid rgba(255, 209, 102, 0.38);
       border-radius: 14px; padding: 12px 16px; margin-top: 14px;
     }
     .price-banner span { font-size: 0.84rem; color: var(--muted); }
-    .price-banner strong { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; color: var(--gold); }
+    .price-banner strong { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; color: var(--gold); }
     .form-grid { display: grid; gap: 14px; margin-top: 14px; }
     label { font-size: 0.8rem; font-weight: 600; color: #e4e4f2; display: block; margin-bottom: 6px; }
     input, select, textarea {
-      width: 100%; background: rgba(7, 7, 14, 0.82); border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%; background: rgba(6, 6, 12, 0.86); border: 1px solid rgba(255, 255, 255, 0.11);
       color: var(--text); padding: 13px 15px; border-radius: 13px; font-size: 0.92rem; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(123, 44, 255, 0.22); }
     .submit-btn {
       width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 14px; font-size: 0.95rem;
-      font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 10px 26px rgba(220, 39, 67, 0.38);
+      font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 10px 26px rgba(220, 39, 67, 0.42);
     }
     .helper-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 8px; }
 
-    footer { text-align: center; padding: 26px 0 42px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; }
+    footer { text-align: center; padding: 24px 0 30px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; }
     footer a { color: #ff85c0; text-decoration: none; font-weight: 700; }
+
+    /* Floating Mobile Quick Action Bar */
+    .mobile-bar {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 440px; z-index: 95;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(12, 12, 20, 0.88); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px;
+      padding: 8px 10px 8px 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+    .mobile-bar span { font-size: 0.82rem; font-weight: 600; color: #e8e8f8; }
+    .mobile-bar strong { color: var(--gold); }
+    .mobile-bar a {
+      text-decoration: none; font-size: 0.8rem; font-weight: 700; color: #fff;
+      background: var(--insta-grad); padding: 9px 18px; border-radius: 999px;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
+
+  <div id="scrollProgress"></div>
 
   <div id="splashScreen" onclick="closeSplash()">
     <div class="logo-ring"><div class="logo-inner"><span>AC</span></div></div>
@@ -273,8 +355,8 @@
   <main class="container">
     <section class="hero">
       <div class="status-pill"><span class="pulse-dot"></span> Logo Promo Edits &amp; Brand Visuals</div>
-      <h1>Turn Your Ideas Into <span class="gradient-text">Cinematic Reels</span></h1>
-      <p>Logo promo edits, slow-motion cinematic reels, and promotional videos crafted for creators &amp; businesses.</p>
+      <h1>Make Your Brand Look <span class="gradient-text">Unforgettable</span></h1>
+      <p>Scroll-stopping logo promo edits and cinematic reels designed to help shops, creators, and brands stand out on Instagram.</p>
       <div class="hero-actions">
         <a href="#book" class="btn-primary">⚡ Place Order (From ₹199)</a>
         <a href="#samples" class="btn-secondary">🎬 Sample Edits (6)</a>
@@ -282,7 +364,7 @@
 
       <div class="stats">
         <div class="stat-card"><div class="stat-num">₹199+</div><span>Starting Price</span></div>
-        <div class="stat-card"><div class="stat-num">6+</div><span>Sample Styles</span></div>
+        <div class="stat-card"><div class="stat-num">HD / 4K</div><span>Reel Quality</span></div>
         <div class="stat-card"><div class="stat-num">Fast</div><span>Turnaround</span></div>
       </div>
     </section>
@@ -293,40 +375,51 @@
       <span>Logo Promo Edit ₹199</span>
       <span>Cinematic Reels ₹399</span>
       <span>Brand Collab ₹699</span>
-      <span>Color Grading</span>
+      <span>Clean Color Grading</span>
       <span>Logo Promo Edit ₹199</span>
       <span>Cinematic Reels ₹399</span>
       <span>Brand Collab ₹699</span>
-      <span>Color Grading</span>
+      <span>Clean Color Grading</span>
     </div>
   </div>
 
   <main class="container">
     <section class="services" id="services">
-      <div class="section-eyebrow">Services &amp; Pricing</div>
+      <div class="section-eyebrow">Packages</div>
       <h2 class="section-title">What I Create</h2>
-      <p class="section-sub">Tap any service to select it in your order.</p>
+      <p class="section-sub">Simple pricing, custom style — tap any package to book.</p>
 
       <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><div class="icon-box">⚡</div><div class="price-pill">₹199</div></div>
+        <div class="card featured">
+          <div class="card-head"><div class="icon-box">⚡</div><div class="price-big">₹199</div></div>
           <h3>Logo Promo Edit</h3>
-          <p>Animated logo intros, brand highlights, and outros tailored for shops &amp; creators.</p>
-          <a href="#book" class="card-tag" onclick="selectService('Logo Promo Edit')">Order Logo Promo Edit →</a>
+          <p>Animated logo intros, brand highlights, and polished outros tailored for shops &amp; pages.</p>
+          <ul class="perk-list">
+            <li>Vertical 9:16 Reels ready</li>
+            <li>Smooth motion &amp; sound sync</li>
+            <li>Custom brand colors &amp; end frame</li>
+          </ul>
+          <a href="#book" class="card-cta" onclick="selectService('Logo Promo Edit')">Order Logo Promo Edit →</a>
         </div>
+
         <div class="card">
-          <div class="card-head"><div class="icon-box">🎬</div><div class="price-pill">₹399</div></div>
+          <div class="card-head"><div class="icon-box">🎬</div><div class="price-big">₹399</div></div>
           <h3>Cinematic Reels</h3>
-          <p>Smooth slow-motion edits, clean color grading, beat-sync transitions, and promo reels.</p>
-          <a href="#book" class="card-tag" onclick="selectService('Cinematic Promo Reel')">Order Promo Reel →</a>
+          <p>Slow-motion edits, clean color grading, beat-sync transitions, and full brand promo reels.</p>
+          <ul class="perk-list">
+            <li>Multi-clip storytelling edit</li>
+            <li>Color grading &amp; transitions</li>
+            <li>Ideal for launches &amp; promos</li>
+          </ul>
+          <a href="#book" class="card-cta" onclick="selectService('Cinematic Promo Reel')">Order Cinematic Reel →</a>
         </div>
       </div>
     </section>
 
     <section class="samples" id="samples">
-      <div class="section-eyebrow">Example Edits</div>
+      <div class="section-eyebrow">Showcase</div>
       <h2 class="section-title">Sample Edits</h2>
-      <p class="section-sub">Add direct MP4 links in <code>VIDEO_URLS</code> below to play videos inside the popup.</p>
+      <p class="section-sub">Explore recent edit styles — tap Preview or Book Style directly.</p>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="filterSamples('all', this)">All (6)</button>
@@ -337,56 +430,73 @@
 
       <div class="grid-3" id="samplesGrid">
         <div class="sample-card" data-category="promo">
-          <div class="sample-top"><span class="work-type">Promo Edit</span><span class="work-price">₹399</span></div>
-          <h4>Bachpan Bites</h4>
-          <p>Chocolate shop walkthrough, box showcase, and promotional end poster.</p>
+          <div>
+            <div class="sample-top"><span class="work-type">Promo Edit</span><span class="work-price">₹399</span></div>
+            <h4>Bachpan Bites</h4>
+            <p>Chocolate shop walkthrough, box showcase, and promotional end poster.</p>
+          </div>
           <div class="card-actions">
             <button type="button" class="preview-btn" onclick="openVideoModal('bachpan', 'Bachpan Bites')">▶ Preview</button>
             <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
           </div>
         </div>
+
         <div class="sample-card" data-category="logo">
-          <div class="sample-top"><span class="work-type">Logo Promo</span><span class="work-price">₹199</span></div>
-          <h4>Sarveen Fancy World</h4>
-          <p>Golden crown promo transitioning smoothly into traditional jewellery.</p>
+          <div>
+            <div class="sample-top"><span class="work-type">Logo Promo</span><span class="work-price">₹199</span></div>
+            <h4>Sarveen Fancy World</h4>
+            <p>Golden crown promo transitioning smoothly into traditional jewellery.</p>
+          </div>
           <div class="card-actions">
             <button type="button" class="preview-btn" onclick="openVideoModal('sarveen', 'Sarveen Fancy World')">▶ Preview</button>
             <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book Style</a>
           </div>
         </div>
+
         <div class="sample-card" data-category="logo">
-          <div class="sample-top"><span class="work-type">Logo Promo</span><span class="work-price">₹199</span></div>
-          <h4>Raji Fresh Bakes</h4>
-          <p>Spark-lit home baker logo promo with dark luxury finish.</p>
+          <div>
+            <div class="sample-top"><span class="work-type">Logo Promo</span><span class="work-price">₹199</span></div>
+            <h4>Raji Fresh Bakes</h4>
+            <p>Spark-lit home baker logo promo with dark luxury finish.</p>
+          </div>
           <div class="card-actions">
             <button type="button" class="preview-btn" onclick="openVideoModal('raji', 'Raji Fresh Bakes')">▶ Preview</button>
             <a href="#book" class="order-mini" onclick="selectService('Logo Promo Edit')">Book Style</a>
           </div>
         </div>
+
         <div class="sample-card" data-category="promo">
-          <div class="sample-top"><span class="work-type">Promo + Brand</span><span class="work-price">₹699</span></div>
-          <h4>Aarvi's Fashion World</h4>
-          <p>Petals, mirrors, apparel highlights, and custom business end card.</p>
+          <div>
+            <div class="sample-top"><span class="work-type">Promo + Brand</span><span class="work-price">₹699</span></div>
+            <h4>Aarvi's Fashion World</h4>
+            <p>Petals, mirrors, apparel highlights, and custom business end card.</p>
+          </div>
           <div class="card-actions">
-            <button type="button" class="preview-btn" onclick="openVideoModal('aarvi', \"Aarvi's Fashion World\")">▶ Preview</button>
+            <button type="button" class="preview-btn" onclick="openVideoModal('aarvi', &quot;Aarvi's Fashion World&quot;)">▶ Preview</button>
             <a href="#book" class="order-mini" onclick="selectService('Custom Brand Collaboration')">Book Style</a>
           </div>
         </div>
+
         <div class="sample-card" data-category="scenic">
-          <div class="sample-top"><span class="work-type">Scenic Clip</span><span class="work-price">₹399</span></div>
-          <h4>Sunset Wind Turbines</h4>
-          <p>Golden-hour outdoor framing ready for color grading &amp; reels.</p>
+          <div>
+            <div class="sample-top"><span class="work-type">Scenic Clip</span><span class="work-price">₹399</span></div>
+            <h4>Sunset Wind Turbines</h4>
+            <p>Golden-hour outdoor framing ready for color grading &amp; reels.</p>
+          </div>
           <div class="card-actions">
             <button type="button" class="preview-btn" onclick="openVideoModal('sunset', 'Sunset Wind Turbines')">▶ Preview</button>
             <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
           </div>
         </div>
+
         <div class="sample-card" data-category="promo">
-          <div class="sample-top"><span class="work-type">Promo Reel</span><span class="work-price">₹399</span></div>
-          <h4>Banjara Pilla's Chocolate Bowls</h4>
-          <p>Cafe intro, chocolate pour shots, tasting moments, and final card.</p>
+          <div>
+            <div class="sample-top"><span class="work-type">Promo Reel</span><span class="work-price">₹399</span></div>
+            <h4>Banjara Pilla's Chocolate Bowls</h4>
+            <p>Cafe intro, chocolate pour shots, tasting moments, and final card.</p>
+          </div>
           <div class="card-actions">
-            <button type="button" class="preview-btn" onclick="openVideoModal('banjara', \"Banjara Pilla's Chocolate Bowls\")">▶ Preview</button>
+            <button type="button" class="preview-btn" onclick="openVideoModal('banjara', &quot;Banjara Pilla's Chocolate Bowls&quot;)">▶ Preview</button>
             <a href="#book" class="order-mini" onclick="selectService('Cinematic Promo Reel')">Book Style</a>
           </div>
         </div>
@@ -467,6 +577,11 @@
     </div>
   </footer>
 
+  <div class="mobile-bar">
+    <span>Edits from <strong>₹199</strong></span>
+    <a href="#book">Place Order →</a>
+  </div>
+
   <script>
     // Paste direct MP4 URLs (e.g., GitHub Releases assets) here when ready
     const VIDEO_URLS = {
@@ -478,11 +593,18 @@
       banjara: ""
     };
 
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
     function closeSplash() {
       const splash = document.getElementById('splashScreen');
       if (splash) splash.classList.add('hide');
     }
-    setTimeout(closeSplash, 2200);
+    setTimeout(closeSplash, 2100);
 
     function filterSamples(category, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
