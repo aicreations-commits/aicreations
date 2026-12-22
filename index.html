@@ -30,13 +30,8 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
-      min-height: 100vh;
-      padding-bottom: 94px;
-      position: relative;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+      overflow-x: hidden; min-height: 100vh; padding-bottom: 94px; position: relative;
     }
 
     .ambient {
@@ -64,16 +59,14 @@
 
     #scrollBar {
       position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
-      background: var(--gold-grad); z-index: 10002;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+      background: var(--gold-grad); z-index: 10002; box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
     }
 
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.18), #040405 72%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      text-align: center; padding: 24px; transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .letterbox { position: absolute; left: 0; width: 100%; height: 26px; background: #000; }
@@ -98,7 +91,7 @@
       background: rgba(10, 10, 13, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(212, 175, 55, 0.22); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
     }
-    .brand { font-size: 0.92rem; font-weight: 700; background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand { font-size: 0.92rem; font-weight: 700; background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
     .nav-cta { text-decoration: none; font-size: 0.76rem; font-weight: 700; color: #0b0b0d; background: var(--gold-grad); padding: 9px 18px; border-radius: 999px; }
 
     .hero { text-align: center; padding: 62px 0 36px; }
@@ -178,7 +171,13 @@
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 12px 30px rgba(220, 39, 67, 0.38); }
     .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .helper { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
+    .helper { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.5; }
+    .fallback-actions { display: none; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .fallback-actions.show { display: flex; }
+    .fallback-link {
+      text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid var(--line-gold); color: var(--gold-bright); background: rgba(4, 4, 5, 0.75);
+    }
 
     footer { text-align: center; padding: 24px 0 30px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
     footer a { color: var(--gold-bright); text-decoration: none; font-weight: 700; }
@@ -193,6 +192,14 @@
     .dock span { font-size: 0.8rem; color: #ece9e0; font-weight: 600; }
     .dock strong { color: var(--gold-bright); }
     .dock a { text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #09090b; background: var(--gold-grad); padding: 9px 18px; border-radius: 999px; }
+
+    #toast {
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(12px);
+      background: rgba(15, 15, 20, 0.96); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10005;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -216,7 +223,7 @@
   <nav>
     <div class="container">
       <div class="nav-bar">
-        <div class="brand">@ai_unique_creations_</div>
+        <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="brand">@ai_unique_creations_</a>
         <a href="#book" class="nav-cta">Place Order</a>
       </div>
     </div>
@@ -378,13 +385,17 @@
 
         <button type="submit" class="submit-btn" id="submitBtn">Place Order</button>
         <p class="helper" id="orderStatus"></p>
+        <div class="fallback-actions" id="fallbackActions">
+          <a id="instaDmLink" href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="fallback-link">Open Instagram DM</a>
+          <a id="mailFallbackLink" href="mailto:Bunnygoud0113@gmail.com" class="fallback-link">Email Bunnygoud0113@gmail.com</a>
+        </div>
       </form>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      © 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener">@ai_unique_creations_</a> • Cinematic Studio Edition
+      © 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer">@ai_unique_creations_</a> • Cinematic Studio Edition
     </div>
   </footer>
 
@@ -393,7 +404,12 @@
     <a href="#book">Place Order →</a>
   </div>
 
+  <div id="toast">Copied.</div>
+
   <script>
+    const INSTA_URL = "https://www.instagram.com/ai_unique_creations_/";
+    const OWNER_EMAIL = "Bunnygoud0113@gmail.com";
+
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
@@ -405,6 +421,14 @@
       if (s) s.classList.add('hide');
     }
     setTimeout(closeSplash, 1400);
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
 
     function updatePrice() {
       const sel = document.getElementById('editType');
@@ -420,10 +444,13 @@
     const orderForm = document.getElementById("orderForm");
     const orderStatus = document.getElementById("orderStatus");
     const submitBtn = document.getElementById("submitBtn");
+    const fallbackActions = document.getElementById("fallbackActions");
+    const mailFallbackLink = document.getElementById("mailFallbackLink");
 
     orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
+      fallbackActions.classList.remove("show");
       orderStatus.textContent = "Sending order...";
 
       const formData = new FormData(orderForm);
@@ -435,28 +462,44 @@
         "Details: " + formData.get("message")
       ].join("\n");
 
+      const mailSubject = encodeURIComponent("New Order - @ai_unique_creations_");
+      const mailBody = encodeURIComponent(plainTextBackup);
+      mailFallbackLink.href = `mailto:${OWNER_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          body: formData
+          body: formData,
+          signal: controller.signal
         });
         const data = await res.json();
 
-        if (data.success) {
-          orderStatus.textContent = "Order submitted! Check Bunnygoud0113@gmail.com.";
+        if (res.ok && data.success) {
+          orderStatus.textContent = `Order submitted! Check ${OWNER_EMAIL}.`;
           orderForm.reset();
           updatePrice();
         } else {
           throw new Error(data.message || "Submit failed");
         }
       } catch (err) {
+        let copied = false;
         try {
-          await navigator.clipboard.writeText(plainTextBackup);
-          orderStatus.textContent = "Network issue — order details copied. Paste in DM or email Bunnygoud0113@gmail.com.";
-        } catch (_) {
-          orderStatus.textContent = "Could not send right now. Please email Bunnygoud0113@gmail.com.";
-        }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(plainTextBackup);
+            copied = true;
+            showToast("Copied.");
+          }
+        } catch (_) {}
+
+        orderStatus.textContent = copied
+          ? `Direct submit failed — order details copied. Send via Instagram DM or email ${OWNER_EMAIL}.`
+          : `Direct submit failed — send via Instagram DM or email ${OWNER_EMAIL}.`;
+        fallbackActions.classList.add("show");
       } finally {
+        clearTimeout(timer);
         submitBtn.disabled = false;
       }
     });
