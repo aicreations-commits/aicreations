@@ -160,9 +160,45 @@
     }
     .reel:hover { border-color: var(--line-foil); transform: translateY(-3px); }
     .reel.pick { border-color: var(--foil); background: linear-gradient(180deg, rgba(230,184,92,0.12), var(--panel)); }
-    .reel.web { border-color: var(--flare); background: linear-gradient(180deg, rgba(255,94,58,0.11), var(--panel)); }
+
+    /* Highlighted Newly Added Website Creation Card */
+    .reel.web {
+      border: 1.5px solid var(--flare);
+      background: linear-gradient(165deg, rgba(255, 94, 58, 0.22), rgba(230, 184, 92, 0.08) 45%, var(--panel) 100%);
+      box-shadow: 0 0 0 1px rgba(255, 94, 58, 0.25), 0 14px 36px rgba(255, 94, 58, 0.18);
+      animation: webGlow 2.8s ease-in-out infinite;
+    }
+    .reel.web::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad-flare);
+    }
+    @keyframes webGlow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255, 94, 58, 0.25), 0 12px 30px rgba(255, 94, 58, 0.16); }
+      50% { box-shadow: 0 0 0 1px rgba(255, 240, 189, 0.45), 0 16px 42px rgba(255, 94, 58, 0.3); }
+    }
+    .new-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 0.56rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #060608; background: var(--grad-flare);
+      box-shadow: 0 2px 10px rgba(255, 94, 58, 0.35);
+      animation: newBlink 1.1s ease-in-out infinite;
+    }
+    .new-pill::before {
+      content: ""; width: 4px; height: 4px; border-radius: 50%; background: #060608;
+    }
+    @keyframes newBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+
     .reel-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--dim); }
     .reel-price { font-size: 1.85rem; font-weight: 700; color: var(--foil-hi); margin: 6px 0; }
+    .reel.web .reel-price {
+      background: var(--grad-flare); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 2.05rem;
+    }
     .reel h3 { font-size: 1.12rem; margin-bottom: 6px; }
     .reel p { font-size: 0.84rem; color: var(--dim); }
     .reel-btn {
@@ -170,7 +206,10 @@
       padding: 11px 12px; border: 1px solid var(--line-foil); color: var(--foil-hi); background: var(--panel-2);
     }
     .reel.pick .reel-btn { background: var(--grad-foil); color: #060608; border-color: transparent; }
-    .reel.web .reel-btn { background: var(--grad-flare); color: #060608; border-color: transparent; }
+    .reel.web .reel-btn {
+      background: var(--grad-flare); color: #060608; border-color: transparent;
+      font-family: "Syne", sans-serif; font-weight: 800; letter-spacing: 0.04em;
+    }
 
     /* Workflow */
     .wf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -336,12 +375,12 @@
 
         <article class="reel web">
           <div>
-            <div class="reel-top mono"><span>WEB-05</span><span>NEW</span></div>
+            <div class="reel-top mono"><span>WEB-05</span><span class="new-pill">Newly Added</span></div>
             <div class="reel-price mono">₹1,500</div>
             <h3>Website Creation</h3>
             <p>Custom mobile-friendly business site with product showcase &amp; direct order booking tailored to your shop.</p>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Website Creation (₹1,500)')">Load Website →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Website Creation (₹1,500)')">Build Website →</a>
         </article>
       </div>
     </section>
@@ -395,7 +434,7 @@
               <option value="Insta Reel Edit (₹299)" data-rate="₹299">Insta Reel Edit — ₹299</option>
               <option value="Cinematic Promo Reel (₹399)" data-rate="₹399">Cinematic Promo Reel — ₹399</option>
               <option value="Combo: Logo + Promo + Branding (₹699)" data-rate="₹699">Logo + Promo + Branding Combo — ₹699</option>
-              <option value="Website Creation (₹1,500)" data-rate="₹1,500">Website Creation — ₹1,500</option>
+              <option value="Website Creation (₹1,500)" data-rate="₹1,500">Website Creation — ₹1,500 (Newly Added)</option>
             </select>
           </div>
 
