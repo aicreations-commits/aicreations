@@ -442,8 +442,8 @@
         </div>
 
         <div class="field-box">
-          <label for="driveLink">Google Drive / Media Folder Link (Recommended for 15+ Clips)</label>
-          <input type="url" id="driveLink" name="media_link" placeholder="https://drive.google.com/drive/folders/..." />
+          <label for="driveLink">Google Drive / Media Folder Link (Required for Downloadable Files)</label>
+          <input type="url" id="driveLink" name="media_link" placeholder="https://drive.google.com/drive/folders/..." required />
         </div>
 
         <div class="field-box">
@@ -454,7 +454,7 @@
           </div>
           <input type="file" id="fileInput" multiple accept="image/*,video/*,.pdf,.zip,.rar,.psd,.ai" style="display:none;" onchange="addFiles(this.files)" />
           <div class="file-list" id="fileList"></div>
-          <div class="drive-tip">Email attachments often fail to open for heavy clips; paste the Drive link above so you can open all files in 1 tap.</div>
+          <div class="drive-tip">Free email forms cannot attach 15+ heavy clips directly; share a Drive link set to "Anyone with the link can view".</div>
         </div>
 
         <div class="field-box">
@@ -595,9 +595,9 @@
         return;
       }
 
-      if (selectedFiles.length === 0 && !driveLink) {
+      if (!/^https?:\/\//i.test(driveLink)) {
         status.classList.add('err');
-        status.textContent = 'Attach/list files or paste a Google Drive link so you can open them.';
+        status.textContent = 'Please enter a valid Google Drive or folder link (https://...).';
         return;
       }
 
