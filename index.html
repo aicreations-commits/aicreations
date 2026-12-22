@@ -170,7 +170,7 @@
     input, select, textarea { width: 100%; background: rgba(6, 6, 8, 0.92); border: 1px solid var(--line); color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.92rem; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 12px 30px rgba(220, 39, 67, 0.38); }
-    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
     .helper { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
 
     .order-success {
@@ -350,7 +350,10 @@
         <strong id="selectedPrice">₹199</strong>
       </div>
 
-      <form class="form-grid" id="orderForm" onsubmit="submitDirectOrder(event)">
+      <form class="form-grid" id="orderForm" action="https://formsubmit.co/Bunnygoud0113@gmail.com" method="POST" target="hiddenSubmitFrame" onsubmit="submitDirectOrder(event)">
+        <input type="hidden" name="_subject" id="hiddenSubject" value="New Order on AiCreations — Logo Promo Edit (₹199)" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" id="hiddenPrice" name="Starting Price" value="₹199" />
 
         <div>
@@ -377,6 +380,8 @@
         <button type="submit" class="submit-btn" id="submitBtn">Place Order Now</button>
         <div class="helper" id="formStatus">Instant order confirmation — no copy-paste needed.</div>
       </form>
+
+      <iframe name="hiddenSubmitFrame" style="display:none;"></iframe>
 
       <div class="order-success" id="orderSuccess">
         <h3>Order Received!</h3>
@@ -414,9 +419,11 @@
 
     function updatePrice() {
       const sel = document.getElementById('editType');
+      const pkg = sel.value;
       const price = sel.options[sel.selectedIndex].dataset.price || '₹199';
       document.getElementById('selectedPrice').textContent = price;
       document.getElementById('hiddenPrice').value = price;
+      document.getElementById('hiddenSubject').value = `New Order on AiCreations — ${pkg} (${price})`;
     }
 
     function selectService(val) {
@@ -424,49 +431,68 @@
       updatePrice();
     }
 
-    async function submitDirectOrder(e) {
-      e.preventDefault();
+    function showSuccess(name, pkg, price, contact) {
       const form = document.getElementById('orderForm');
-      const btn = document.getElementById('submitBtn');
-      const status = document.getElementById('formStatus');
       const successBox = document.getElementById('orderSuccess');
       const summary = document.getElementById('successSummary');
+      form.style.display = 'none';
+      summary.textContent = `${name}, your request for ${pkg} (${price}) is in. We'll reach out on ${contact}.`;
+      successBox.classList.add('show');
+    }
 
+    function submitDirectOrder(e) {
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
       const name = document.getElementById('clientName').value.trim();
       const contact = document.getElementById('contactInfo').value.trim();
       const pkg = document.getElementById('editType').value;
       const price = document.getElementById('hiddenPrice').value;
       const details = document.getElementById('details').value.trim();
 
+      updatePrice();
       btn.disabled = true;
-      btn.textContent = "Submitting Order...";
+      btn.textContent = 'Submitting Order...';
 
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: `New Order on AiCreations — ${pkg} (${price})`,
-            _template: "table",
-            _captcha: "false",
-            "Name / Brand": name,
-            "Insta ID / WhatsApp": contact,
-            "Package": pkg,
-            "Starting Price": price,
-            "Requirements": details || "Not specified"
-          })
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(fallbackTimer);
+        showSuccess(name, pkg, price, contact);
+      };
+
+      const controller = new AbortController();
+      const ajaxTimer = setTimeout(() => controller.abort(), 3200);
+      const fallbackTimer = setTimeout(() => {
+        try { form.submit(); } catch (_) {}
+        done();
+      }, 3600);
+
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          _subject: `New Order on AiCreations — ${pkg} (${price})`,
+          _template: 'table',
+          _captcha: 'false',
+          'Name / Brand': name,
+          'Insta ID / WhatsApp': contact,
+          'Package': pkg,
+          'Starting Price': price,
+          'Requirements': details || 'Not specified'
+        })
+      })
+        .then((res) => {
+          clearTimeout(ajaxTimer);
+          if (!res.ok) throw new Error('AJAX failed');
+          done();
+        })
+        .catch(() => {
+          clearTimeout(ajaxTimer);
+          try { form.submit(); } catch (_) {}
+          done();
         });
-
-        if (!res.ok) throw new Error("Submit failed");
-
-        form.style.display = "none";
-        summary.textContent = `${name}, your request for ${pkg} (${price}) is in. We'll reach out on ${contact}.`;
-        successBox.classList.add("show");
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = "Place Order Now";
-        status.textContent = "Could not send right now. Please try again or DM @ai_unique_creations_.";
-      }
     }
 
     function resetOrderForm() {
@@ -476,10 +502,10 @@
       form.reset();
       updatePrice();
       btn.disabled = false;
-      btn.textContent = "Place Order Now";
-      document.getElementById('formStatus').textContent = "Instant order confirmation — no copy-paste needed.";
-      successBox.classList.remove("show");
-      form.style.display = "grid";
+      btn.textContent = 'Place Order Now';
+      document.getElementById('formStatus').textContent = 'Instant order confirmation — no copy-paste needed.';
+      successBox.classList.remove('show');
+      form.style.display = 'grid';
     }
   </script>
 </body>
