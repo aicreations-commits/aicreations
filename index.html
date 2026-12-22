@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ai_unique_creations_ | Kinetic Film-Vault & Reel Studio</title>
-  <meta name="description" content="Kinetic logo promos, high-retention Insta reels, and brand film combos by Ai_unique_creations_. Starting from ₹199." />
+  <meta name="description" content="Kinetic logo promos, high-retention Insta reels, brand film combos, and custom websites by Ai_unique_creations_. Starting from ₹199." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -160,6 +160,7 @@
     }
     .reel:hover { border-color: var(--line-foil); transform: translateY(-3px); }
     .reel.pick { border-color: var(--foil); background: linear-gradient(180deg, rgba(230,184,92,0.12), var(--panel)); }
+    .reel.web { border-color: var(--flare); background: linear-gradient(180deg, rgba(255,94,58,0.11), var(--panel)); }
     .reel-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--dim); }
     .reel-price { font-size: 1.85rem; font-weight: 700; color: var(--foil-hi); margin: 6px 0; }
     .reel h3 { font-size: 1.12rem; margin-bottom: 6px; }
@@ -169,6 +170,7 @@
       padding: 11px 12px; border: 1px solid var(--line-foil); color: var(--foil-hi); background: var(--panel-2);
     }
     .reel.pick .reel-btn { background: var(--grad-foil); color: #060608; border-color: transparent; }
+    .reel.web .reel-btn { background: var(--grad-flare); color: #060608; border-color: transparent; }
 
     /* Workflow */
     .wf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -206,6 +208,15 @@
     }
     .k-field:focus-within::after { width: 100%; }
     .k-field input:focus, .k-field select:focus, .k-field textarea:focus { border-color: rgba(230,184,92,0.5); }
+
+    .web-extra {
+      display: none;
+      gap: 16px;
+      padding: 14px;
+      background: rgba(255, 94, 58, 0.06);
+      border: 1px dashed rgba(255, 94, 58, 0.45);
+    }
+    .web-extra.on { display: grid; }
 
     .go-btn {
       width: 100%; border: none; cursor: pointer; padding: 16px;
@@ -264,7 +275,7 @@
     <section class="hero">
       <div class="slate-tag mono">FRAME 24FPS • REEL VAULT</div>
       <h1>Kinetic Cuts<em>That Stop Thumbs.</em></h1>
-      <p class="hero-copy">Editorial logo reveals, beat-synced reels, and store launch combos crafted for creators and brands.</p>
+      <p class="hero-copy">Editorial logo reveals, beat-synced reels, store launch combos, and custom business websites crafted for creators and brands.</p>
       <div class="hero-cta-row">
         <a href="#order" class="btn-primary">Order From ₹199</a>
         <a href="#reels" class="btn-ghost">Inspect Reels</a>
@@ -322,6 +333,16 @@
           </div>
           <a href="#order" class="reel-btn" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Load Combo →</a>
         </article>
+
+        <article class="reel web">
+          <div>
+            <div class="reel-top mono"><span>WEB-05</span><span>NEW</span></div>
+            <div class="reel-price mono">₹1,500</div>
+            <h3>Website Creation</h3>
+            <p>Custom mobile-friendly business site with product showcase &amp; direct order booking tailored to your shop.</p>
+          </div>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Website Creation (₹1,500)')">Load Website →</a>
+        </article>
       </div>
     </section>
 
@@ -332,8 +353,8 @@
       </div>
       <div class="wf">
         <div class="wf-box"><b class="mono">01 / LOCK</b><h4>Drop Your Handle</h4><p>Share your Insta ID, WhatsApp number, and target vibe.</p></div>
-        <div class="wf-box"><b class="mono">02 / GATHER</b><h4>Direct Clip Intake</h4><p>We ping you directly to collect raw photos &amp; clips cleanly.</p></div>
-        <div class="wf-box"><b class="mono">03 / MASTER</b><h4>HD Export</h4><p>Delivered in vertical 9:16 ready for Reels &amp; Stories.</p></div>
+        <div class="wf-box"><b class="mono">02 / GATHER</b><h4>Direct Clip Intake</h4><p>We ping you directly to collect raw photos, clips, or shop details cleanly.</p></div>
+        <div class="wf-box"><b class="mono">03 / MASTER</b><h4>HD Export / Live Site</h4><p>Delivered in vertical 9:16 for Reels &amp; Stories, or a live hosted website link.</p></div>
       </div>
     </section>
 
@@ -374,10 +395,38 @@
               <option value="Insta Reel Edit (₹299)" data-rate="₹299">Insta Reel Edit — ₹299</option>
               <option value="Cinematic Promo Reel (₹399)" data-rate="₹399">Cinematic Promo Reel — ₹399</option>
               <option value="Combo: Logo + Promo + Branding (₹699)" data-rate="₹699">Logo + Promo + Branding Combo — ₹699</option>
+              <option value="Website Creation (₹1,500)" data-rate="₹1,500">Website Creation — ₹1,500</option>
             </select>
           </div>
+
+          <!-- Extra Business Fields (shown only when Website Creation is selected) -->
+          <div class="web-extra" id="webExtra">
+            <div class="k-field">
+              <label for="bizCat">Business Category</label>
+              <select id="bizCat" name="business_category">
+                <option value="Clothing / Boutique / Jewellery">Clothing / Boutique / Jewellery</option>
+                <option value="Food / Bakery / Cafe">Food / Bakery / Cafe</option>
+                <option value="Creator / Portfolio">Creator / Portfolio</option>
+                <option value="Local Shop / Service">Local Shop / Service</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="k-field">
+              <label for="webGoal">Website Main Goal</label>
+              <select id="webGoal" name="website_goal">
+                <option value="Online Order / Booking Form">Online Order / Booking Form</option>
+                <option value="Products / Menu Showcase">Products / Menu Showcase</option>
+                <option value="Portfolio & Direct Contact">Portfolio &amp; Direct Contact</option>
+              </select>
+            </div>
+            <div class="k-field">
+              <label for="webTheme">Color Theme / Style Preference</label>
+              <input id="webTheme" name="website_theme" type="text" placeholder="e.g., Dark luxury, pastel pink, clean white" />
+            </div>
+          </div>
+
           <div class="k-field">
-            <label for="brief">Creative Brief</label>
+            <label for="brief" id="briefLabel">Creative Brief</label>
             <textarea id="brief" name="message" rows="3" placeholder="Reference style, clip count, deadline..."></textarea>
           </div>
 
@@ -427,9 +476,25 @@
     function syncRate() {
       const sel = document.getElementById("pkg");
       const rate = sel.options[sel.selectedIndex].dataset.rate || "₹199";
+      const isWeb = sel.value.includes("Website Creation");
+
       document.getElementById("activeRate").textContent = rate;
       document.getElementById("dockRate").textContent = rate;
       document.getElementById("mailSubject").value = `Order Received - @ai_unique_creations_ (${sel.value})`;
+
+      const webExtra = document.getElementById("webExtra");
+      const briefLabel = document.getElementById("briefLabel");
+      const brief = document.getElementById("brief");
+
+      if (isWeb) {
+        webExtra.classList.add("on");
+        briefLabel.textContent = "Products / Services & Shop Details";
+        brief.placeholder = "What do you sell, starting prices, pages/sections needed...";
+      } else {
+        webExtra.classList.remove("on");
+        briefLabel.textContent = "Creative Brief";
+        brief.placeholder = "Reference style, clip count, deadline...";
+      }
     }
 
     function pickPkg(val) {
@@ -476,7 +541,7 @@
 
         form.style.display = "none";
         document.getElementById("placedSummary").textContent =
-          `${name} (${insta} • ${wa}) — ${pkg}. We'll reach out shortly for your clips.`;
+          `${name} (${insta} • ${wa}) — ${pkg}. We'll reach out shortly for your ${pkg.includes("Website") ? "business details & photos" : "clips"}.`;
         document.getElementById("placedBox").classList.add("on");
       } catch (_) {
         clearTimeout(timer);
