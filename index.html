@@ -3,50 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ai_unique_creations_ | Kinetic Film-Vault Studio</title>
+  <title>Ai_unique_creations_ | Kinetic Film-Vault & Reel Studio</title>
   <meta name="description" content="Kinetic logo promos, high-retention Insta reels, and brand film combos by Ai_unique_creations_. Starting from ₹199." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050507;
-      --panel: #0c0c10;
-      --panel-2: #121218;
+      --bg: #060608;
+      --panel: #0e0e13;
+      --panel-2: #14141c;
       --ink: #f7f5f0;
-      --dim: #929099;
+      --dim: #8f8d96;
       --foil: #e6b85c;
       --foil-hi: #fff0bd;
       --flare: #ff5e3a;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-foil: rgba(230, 184, 92, 0.42);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-foil: rgba(230, 184, 92, 0.55);
       --ok: #34d399;
       --err: #fb7185;
-      --grad-foil: linear-gradient(120deg, #fff0bd 0%, #e6b85c 52%, #a6721f 100%);
+      --grad-foil: linear-gradient(115deg, #fff0bd 0%, #e6b85c 48%, #b47b22 100%);
       --grad-flare: linear-gradient(115deg, #ff5e3a 0%, #e6b85c 100%);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Plus Jakarta Sans", sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
       overflow-x: hidden;
       padding-bottom: 92px;
       background-image:
-        radial-gradient(ellipse 80% 42% at 50% -8%, rgba(230, 184, 92, 0.14), transparent 68%),
-        radial-gradient(circle at 88% 36%, rgba(255, 94, 58, 0.06), transparent 40%),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 110px);
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(230, 184, 92, 0.14), transparent 70%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 120px);
     }
     .mono { font-family: "JetBrains Mono", monospace; }
-    .serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
 
     #progress {
-      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
       background: var(--grad-flare); z-index: 10000;
     }
 
-    /* EXACT VAULT APERTURE SPLASH (5.5s animation + 2s hold) */
+    /* Pure Black Aperture Splash (5.5s animation + 2s hold) */
     #splash {
       position: fixed; inset: 0; z-index: 99999; background: #000000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -55,7 +54,7 @@
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .aperture {
       width: 124px; height: 124px; position: relative;
-      display: grid; place-items: center; margin-bottom: 24px;
+      display: grid; place-items: center; margin-bottom: 22px;
     }
     .aperture::before {
       content: ""; position: absolute; inset: 0;
@@ -76,160 +75,158 @@
     }
     @keyframes vaultSpin { 0% { transform: rotate(-90deg) scale(0.7); } 60% { transform: rotate(180deg) scale(1.06); } 100% { transform: rotate(180deg) scale(1); } }
     @keyframes vaultPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
-    .splash-tc { font-size: 0.72rem; letter-spacing: 0.28em; color: var(--foil); margin-bottom: 10px; }
-    .splash-brand { font-family: "Syne", sans-serif; font-size: clamp(1.7rem, 7vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+    .splash-tc { font-size: 0.72rem; letter-spacing: 0.28em; color: var(--foil); margin-bottom: 8px; }
+    .splash-brand { font-family: "Syne", sans-serif; font-size: clamp(1.7rem, 7vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; }
     .splash-status { margin-top: 10px; font-size: 0.72rem; color: var(--foil-hi); opacity: 0; transition: opacity 0.35s ease; }
     .splash-status.on { opacity: 0.9; }
-    .splash-skip { margin-top: 24px; font-size: 0.68rem; color: var(--dim); letter-spacing: 0.16em; text-transform: uppercase; }
+    .splash-skip { margin-top: 22px; font-size: 0.68rem; color: var(--dim); letter-spacing: 0.16em; text-transform: uppercase; }
 
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
 
-    /* Fixed Single-Line Header */
+    /* Asymmetric Editorial Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(18px); background: rgba(5, 5, 7, 0.86);
+      backdrop-filter: blur(16px); background: rgba(6, 6, 8, 0.84);
       border-bottom: 1px solid var(--line);
     }
     .hdr-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0;
     }
     .brand-link {
-      text-decoration: none; font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.82rem;
+      text-decoration: none; font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.95rem;
       background: var(--grad-foil); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       white-space: nowrap;
     }
     .hdr-btn {
-      text-decoration: none; font-size: 0.74rem; font-weight: 700; color: #050507;
-      background: var(--grad-foil); padding: 9px 15px; border-radius: 999px;
-      white-space: nowrap; flex-shrink: 0;
+      text-decoration: none; font-size: 0.76rem; font-weight: 700; color: #060608;
+      background: var(--grad-foil); padding: 9px 16px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
 
-    /* Upgraded Luxury Editorial Hero */
-    .hero { padding: 54px 0 36px; text-align: center; }
+    /* Hero Slate */
+    .hero { padding: 54px 0 34px; position: relative; }
     .slate-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem; color: var(--foil-hi);
-      border: 1px solid var(--line-foil); padding: 6px 14px; border-radius: 999px;
-      background: rgba(230, 184, 92, 0.08); margin-bottom: 22px; letter-spacing: 0.18em;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; color: var(--foil-hi);
+      border-left: 3px solid var(--flare); padding: 5px 12px;
+      background: rgba(255, 94, 58, 0.08); margin-bottom: 20px;
     }
     .hero h1 {
       font-family: "Syne", sans-serif; font-weight: 800;
-      font-size: clamp(2.15rem, 8.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em;
+      font-size: clamp(2.5rem, 9.5vw, 4.9rem); line-height: 0.94; letter-spacing: -0.04em;
+      text-transform: uppercase;
     }
-    .hero h1 .serif {
-      font-size: clamp(2.6rem, 9.6vw, 5.2rem);
+    .hero h1 em {
+      font-style: normal; display: block;
       background: var(--grad-foil); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      padding-left: 4px;
     }
     .hero-copy {
-      margin: 18px auto 0; max-width: 500px; color: var(--dim); font-size: 0.96rem;
+      margin-top: 18px; max-width: 540px; color: var(--dim); font-size: 0.96rem;
     }
-    .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
     .btn-primary {
-      text-decoration: none; font-weight: 700; font-size: 0.88rem; color: #050507;
-      background: var(--grad-flare); padding: 14px 26px; border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(255, 94, 58, 0.22);
+      text-decoration: none; font-weight: 700; font-size: 0.88rem; color: #060608;
+      background: var(--grad-flare); padding: 14px 24px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
     }
     .btn-ghost {
       text-decoration: none; font-weight: 600; font-size: 0.88rem; color: var(--ink);
-      border: 1px solid var(--line); padding: 13px 24px; border-radius: 999px; background: var(--panel);
+      border: 1px solid var(--line); padding: 13px 22px; background: var(--panel);
     }
 
-    /* Glass Spec Strip */
+    /* Film Strip Specs */
     .strip {
-      margin: 40px 0 58px; display: grid; grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line-foil); border-radius: 20px; background: var(--panel);
-      overflow: hidden;
+      margin: 34px 0 54px; display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-foil); background: var(--panel);
     }
-    .strip-cell { padding: 18px 10px; text-align: center; border-right: 1px solid var(--line); }
+    .strip-cell { padding: 18px 14px; border-right: 1px solid var(--line); }
     .strip-cell:last-child { border-right: none; }
-    .strip-cell b { display: block; font-size: 1.2rem; color: var(--foil-hi); }
-    .strip-cell small { font-size: 0.66rem; color: var(--dim); letter-spacing: 0.14em; text-transform: uppercase; }
+    .strip-cell b { display: block; font-size: 1.25rem; color: var(--foil-hi); }
+    .strip-cell small { font-size: 0.68rem; color: var(--dim); letter-spacing: 0.14em; text-transform: uppercase; }
 
     /* Sections */
     .sec { margin-bottom: 64px; }
-    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .sec-head h2 { font-family: "Syne", sans-serif; font-size: clamp(1.5rem, 4.5vw, 2.2rem); }
-    .sec-head span { font-size: 0.72rem; color: var(--foil); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .sec-head h2 { font-family: "Syne", sans-serif; font-size: clamp(1.5rem, 4.5vw, 2.2rem); text-transform: uppercase; }
+    .sec-head span { font-size: 0.74rem; color: var(--foil); }
 
-    /* Swipeable Vault Deck on Mobile, Grid on Desktop */
-    .reel-grid {
-      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-bottom: 8px; scrollbar-width: none;
-    }
-    .reel-grid::-webkit-scrollbar { display: none; }
-    @media (min-width: 780px) {
-      .reel-grid { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
-    }
+    /* Cards: Chamfered Film Reels */
+    .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .reel {
-      flex: 0 0 min(82%, 260px); scroll-snap-align: start;
-      background: linear-gradient(170deg, rgba(255,255,255,0.03), var(--panel));
-      border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+      background: var(--panel); border: 1px solid var(--line); padding: 22px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      position: relative; transition: border-color 0.25s ease, transform 0.25s ease;
     }
     .reel:hover { border-color: var(--line-foil); transform: translateY(-3px); }
-    .reel.pick {
-      border-color: var(--foil);
-      background: linear-gradient(165deg, rgba(230,184,92,0.14), var(--panel));
-    }
-    .reel-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: var(--foil); }
-    .reel-price { font-size: 2rem; font-weight: 700; color: var(--foil-hi); margin: 8px 0 4px; }
+    .reel.pick { border-color: var(--foil); background: linear-gradient(180deg, rgba(230,184,92,0.12), var(--panel)); }
+    .reel-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--dim); }
+    .reel-price { font-size: 1.85rem; font-weight: 700; color: var(--foil-hi); margin: 6px 0; }
     .reel h3 { font-size: 1.12rem; margin-bottom: 6px; }
     .reel p { font-size: 0.84rem; color: var(--dim); }
     .reel-btn {
       text-decoration: none; text-align: center; font-size: 0.82rem; font-weight: 700;
-      padding: 11px 12px; border-radius: 999px; border: 1px solid var(--line-foil);
-      color: var(--foil-hi); background: rgba(230,184,92,0.06);
+      padding: 11px 12px; border: 1px solid var(--line-foil); color: var(--foil-hi); background: var(--panel-2);
     }
-    .reel.pick .reel-btn { background: var(--grad-foil); color: #050507; border-color: transparent; }
+    .reel.pick .reel-btn { background: var(--grad-foil); color: #060608; border-color: transparent; }
 
     /* Workflow */
     .wf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .wf-box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-    .wf-box b { font-size: 0.72rem; color: var(--flare); display: block; margin-bottom: 6px; }
+    .wf-box { background: var(--panel); border-top: 2px solid var(--foil); padding: 18px; }
+    .wf-box b { font-size: 0.74rem; color: var(--flare); display: block; margin-bottom: 6px; }
     .wf-box p { font-size: 0.84rem; color: var(--dim); margin-top: 4px; }
 
-    /* Order Console */
+    /* Unique Order Console */
     .console {
-      background: var(--panel); border: 1px solid var(--line-foil); border-radius: 26px;
+      background: var(--panel); border: 1px solid var(--line-foil);
       padding: 28px 20px; position: relative;
+    }
+    .console::before {
+      content: "REC ●"; position: absolute; top: -11px; left: 20px;
+      background: var(--bg); color: var(--flare); padding: 0 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 600;
     }
     .rate-bar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 16px; border-radius: 14px; background: var(--panel-2);
-      border: 1px solid var(--line); margin-bottom: 20px;
+      padding: 14px 16px; background: var(--panel-2); border-left: 3px solid var(--foil);
+      margin-bottom: 20px;
     }
     .rate-bar strong { font-size: 1.35rem; color: var(--foil-hi); }
 
     .form-stack { display: grid; gap: 16px; }
+    .k-field { position: relative; }
     .k-field label { display: block; font-size: 0.72rem; color: var(--foil); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 6px; }
     .k-field input, .k-field select, .k-field textarea {
-      width: 100%; background: #07070a; color: var(--ink);
-      border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; font-size: 0.92rem; outline: none;
+      width: 100%; background: #08080c; color: var(--ink);
+      border: 1px solid var(--line); padding: 13px 14px; font-size: 0.92rem; outline: none;
     }
-    .k-field input:focus, .k-field select:focus, .k-field textarea:focus { border-color: var(--foil); }
+    .k-field::after {
+      content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
+      background: var(--grad-flare); transition: width 0.28s ease;
+    }
+    .k-field:focus-within::after { width: 100%; }
+    .k-field input:focus, .k-field select:focus, .k-field textarea:focus { border-color: rgba(230,184,92,0.5); }
 
     .go-btn {
-      width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 999px;
-      font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #050507; background: var(--grad-foil);
+      width: 100%; border: none; cursor: pointer; padding: 16px;
+      font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #060608; background: var(--grad-foil);
+      clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
     }
     .go-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .status { font-size: 0.8rem; color: var(--dim); text-align: center; }
     .status.err { color: var(--err); }
 
     .placed {
-      display: none; text-align: center; padding: 28px 16px; border-radius: 18px;
-      border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.08);
+      display: none; text-align: center; padding: 28px 16px;
+      border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.07);
     }
     .placed.on { display: block; }
-    .placed h3 { color: var(--ok); font-size: 1.3rem; margin-bottom: 8px; }
+    .placed h3 { color: var(--ok); font-size: 1.35rem; margin-bottom: 8px; }
     .placed p { font-size: 0.92rem; margin-bottom: 16px; }
     .again-btn {
       border: 1px solid var(--line-foil); background: transparent; color: var(--foil-hi);
-      padding: 10px 18px; border-radius: 999px; font-weight: 700; cursor: pointer;
+      padding: 10px 18px; font-weight: 700; cursor: pointer;
     }
 
     footer { text-align: center; padding: 26px 0; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--dim); }
@@ -239,11 +236,10 @@
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 24px); max-width: 440px; z-index: 90;
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(12, 12, 16, 0.95); backdrop-filter: blur(18px);
-      border: 1px solid var(--line-foil); border-radius: 999px; padding: 8px 10px 8px 18px;
+      background: rgba(14, 14, 19, 0.95); border: 1px solid var(--line-foil); padding: 10px 12px 10px 16px;
     }
     .dock strong { color: var(--foil-hi); }
-    .dock a { text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #050507; background: var(--grad-flare); padding: 9px 18px; border-radius: 999px; white-space: nowrap; }
+    .dock a { text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #060608; background: var(--grad-flare); padding: 9px 16px; }
   </style>
 </head>
 <body>
@@ -266,12 +262,12 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="slate-tag mono">● 24FPS • REEL VAULT</div>
-      <h1>Cuts Crafted To <span class="serif">Stop Scrolls.</span></h1>
-      <p class="hero-copy">Luxury logo reveals, beat-synced Instagram reels, and launch combos starting at ₹199.</p>
+      <div class="slate-tag mono">FRAME 24FPS • REEL VAULT</div>
+      <h1>Kinetic Cuts<em>That Stop Thumbs.</em></h1>
+      <p class="hero-copy">Editorial logo reveals, beat-synced reels, and store launch combos crafted for creators and brands.</p>
       <div class="hero-cta-row">
         <a href="#order" class="btn-primary">Order From ₹199</a>
-        <a href="#reels" class="btn-ghost">Swipe Packages</a>
+        <a href="#reels" class="btn-ghost">Inspect Reels</a>
       </div>
 
       <div class="strip">
@@ -283,48 +279,48 @@
 
     <section class="sec" id="reels">
       <div class="sec-head">
-        <h2>Reel Vault</h2>
-        <span class="mono">SWIPE →</span>
+        <h2>Slates &amp; Pricing</h2>
+        <span class="mono">01 / PACKAGES</span>
       </div>
       <div class="reel-grid">
         <article class="reel pick">
           <div>
-            <div class="reel-top mono"><span>01 / POPULAR</span></div>
+            <div class="reel-top mono"><span>REEL-01</span><span>TOP PICK</span></div>
             <div class="reel-price mono">₹199</div>
             <h3>Logo Promo Edit</h3>
             <p>Sharp animated emblem reveal with audio hits and clean end slate.</p>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Logo Promo Edit (₹199)')">Select ₹199 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Logo Promo Edit (₹199)')">Load Slate →</a>
         </article>
 
         <article class="reel">
           <div>
-            <div class="reel-top mono"><span>02 / CREATOR</span></div>
+            <div class="reel-top mono"><span>REEL-02</span><span>CREATOR</span></div>
             <div class="reel-price mono">₹299</div>
             <h3>Insta Reel Edit</h3>
             <p>Paced cuts, kinetic captions, and transition sync for daily reach.</p>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Insta Reel Edit (₹299)')">Select ₹299 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Insta Reel Edit (₹299)')">Load Slate →</a>
         </article>
 
         <article class="reel">
           <div>
-            <div class="reel-top mono"><span>03 / CINEMA</span></div>
+            <div class="reel-top mono"><span>REEL-03</span><span>CINEMA</span></div>
             <div class="reel-price mono">₹399</div>
             <h3>Cinematic Promo Reel</h3>
             <p>Moody grading, speed ramps, and layered sound design for launches.</p>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Cinematic Promo Reel (₹399)')">Select ₹399 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Cinematic Promo Reel (₹399)')">Load Slate →</a>
         </article>
 
         <article class="reel">
           <div>
-            <div class="reel-top mono"><span>04 / COMBO</span></div>
+            <div class="reel-top mono"><span>REEL-04</span><span>FULL PACK</span></div>
             <div class="reel-price mono">₹699</div>
             <h3>Logo + Promo + Branding</h3>
             <p>Complete store identity reel pack with logo intro and brand outro.</p>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Select ₹699 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Load Combo →</a>
         </article>
       </div>
     </section>
