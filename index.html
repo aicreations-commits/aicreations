@@ -353,7 +353,7 @@
       </div>
 
       <form class="form-grid" id="orderForm" onsubmit="submitDirectOrder(event)">
-        <input type="hidden" name="access_key" id="web3Key" value="bcbaaa65-e920-4a4d" />
+        <input type="hidden" name="access_key" id="web3Key" value="bcbaaa65-e920-4a4d-8327-65c2196f8a5a" />
         <input type="hidden" name="subject" id="hiddenSubject" value="New Order - @ai_unique_creations_" />
         <input type="hidden" name="from_name" value="AI Unique Creations Website" />
         <input type="checkbox" name="botcheck" style="display:none;" />
@@ -404,6 +404,7 @@
 
   <script>
     const OWNER_EMAIL = "Bunnygoud0113@gmail.com";
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
@@ -442,11 +443,17 @@
       const status = document.getElementById('formStatus');
       const successBox = document.getElementById('orderSuccess');
       const summary = document.getElementById('successSummary');
+      const key = document.getElementById('web3Key').value.trim();
 
       const name = document.getElementById('clientName').value.trim();
       const contact = document.getElementById('contactInfo').value.trim();
       const pkg = document.getElementById('editType').value;
-      const details = document.getElementById('details').value.trim();
+
+      if (!UUID_RE.test(key)) {
+        status.classList.add('err');
+        status.textContent = 'Paste your full 36-character Web3Forms UUID key first.';
+        return;
+      }
 
       updatePrice();
       status.classList.remove('err');
