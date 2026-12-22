@@ -21,6 +21,7 @@
       --gold-bright: #f7de8c;
       --gold-grad: linear-gradient(125deg, #f9e49e 0%, #d4af37 45%, #8f6b18 100%);
       --insta-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --ok: #22c55e;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -67,7 +68,6 @@
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
     }
 
-    /* Splash Intro (auto-dismisses fast & safe) */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.18), #040405 72%);
@@ -177,7 +177,24 @@
     input, select, textarea { width: 100%; background: rgba(6, 6, 8, 0.92); border: 1px solid var(--line); color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.92rem; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 12px 30px rgba(220, 39, 67, 0.38); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .helper { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
+
+    .order-success {
+      display: none;
+      text-align: center;
+      padding: 26px 18px;
+      border-radius: 18px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .order-success.show { display: block; }
+    .order-success h3 { color: var(--ok); margin-bottom: 8px; font-size: 1.25rem; }
+    .order-success p { color: var(--text); font-size: 0.9rem; margin-bottom: 16px; }
+    .reset-btn {
+      border: 1px solid var(--line-gold); background: transparent; color: var(--gold-bright);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
 
     footer { text-align: center; padding: 24px 0 30px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
     footer a { color: var(--gold-bright); text-decoration: none; font-weight: 700; }
@@ -325,10 +342,10 @@
     <section class="section">
       <div class="kicker">02 / Workflow</div>
       <h2 class="title">How It Works</h2>
-      <p class="sub">From raw clips to ready-to-post Instagram reel in 3 simple steps.</p>
+      <p class="sub">From order submission to ready-to-post Instagram reel in 3 simple steps.</p>
 
       <div class="grid-3">
-        <div class="step"><span class="step-num">STEP 01</span><h4>Choose &amp; DM</h4><p>Select your package below and send your logo or clips via Instagram DM.</p></div>
+        <div class="step"><span class="step-num">STEP 01</span><h4>Submit Order</h4><p>Pick your package below and send your contact + brief directly on the site.</p></div>
         <div class="step"><span class="step-num">STEP 02</span><h4>Edit &amp; Grade</h4><p>Crafted with smooth pacing, sound sync, transitions, and color grading.</p></div>
         <div class="step"><span class="step-num">STEP 03</span><h4>HD Delivery</h4><p>Receive your final 9:16 video ready to post on Reels &amp; Stories.</p></div>
       </div>
@@ -337,21 +354,27 @@
     <section class="order-wrap" id="book">
       <div class="kicker">03 / Place Order</div>
       <h2 class="title">Start Your Edit</h2>
-      <p class="sub">Your message is automatically copied — just paste it in Instagram DM.</p>
+      <p class="sub">Order directly on this page — we get an instant notification and reach out to confirm.</p>
 
       <div class="price-box">
         <span>Selected Starting Price</span>
         <strong id="selectedPrice">₹199</strong>
       </div>
 
-      <form class="form-grid" onsubmit="sendToInsta(event)">
+      <form class="form-grid" id="orderForm" onsubmit="submitDirectOrder(event)">
+        <input type="hidden" id="hiddenPrice" name="Starting Price" value="₹199" />
+
         <div>
           <label for="clientName">Your Name / Brand Name</label>
-          <input type="text" id="clientName" placeholder="e.g., Rahul / My Store" required />
+          <input type="text" id="clientName" name="Name / Brand" placeholder="e.g., Rahul / My Store" required />
+        </div>
+        <div>
+          <label for="contactInfo">Your Instagram ID or WhatsApp Number</label>
+          <input type="text" id="contactInfo" name="Insta ID / WhatsApp" placeholder="e.g., @yourpage or 9876543210" required />
         </div>
         <div>
           <label for="editType">Package</label>
-          <select id="editType" onchange="updatePrice()">
+          <select id="editType" name="Package" onchange="updatePrice()">
             <option value="Logo Promo Edit" data-price="₹199">Logo Promo Edit — ₹199</option>
             <option value="Insta Reel Edit" data-price="₹299">Insta Reel Edit — ₹299</option>
             <option value="Cinematic Promo Reel" data-price="₹399">Cinematic Promo Reel — ₹399</option>
@@ -360,11 +383,17 @@
         </div>
         <div>
           <label for="details">Short Brief / Requirements</label>
-          <textarea id="details" rows="3" placeholder="Tell me about your logo, clips, or preferred style..."></textarea>
+          <textarea id="details" name="Requirements" rows="3" placeholder="Tell me about your logo, clips, or preferred style..."></textarea>
         </div>
-        <button type="submit" class="submit-btn">Copy Message &amp; Open Instagram DM</button>
-        <div class="helper" id="copyStatus">Opens @ai_unique_creations_ directly on Instagram.</div>
+        <button type="submit" class="submit-btn" id="submitBtn">Place Order Now</button>
+        <div class="helper" id="formStatus">Instant order confirmation — no copy-paste needed.</div>
       </form>
+
+      <div class="order-success" id="orderSuccess">
+        <h3>Order Received!</h3>
+        <p id="successSummary">We have received your order request and will contact you shortly.</p>
+        <button type="button" class="reset-btn" onclick="resetOrderForm()">Place Another Order</button>
+      </div>
     </section>
   </main>
 
@@ -380,6 +409,8 @@
   </div>
 
   <script>
+    const ORDER_EMAIL = "Bunnygoud0113@gmail.com";
+
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
@@ -394,7 +425,9 @@
 
     function updatePrice() {
       const sel = document.getElementById('editType');
-      document.getElementById('selectedPrice').textContent = sel.options[sel.selectedIndex].dataset.price || '₹199';
+      const price = sel.options[sel.selectedIndex].dataset.price || '₹199';
+      document.getElementById('selectedPrice').textContent = price;
+      document.getElementById('hiddenPrice').value = price;
     }
 
     function selectService(val) {
@@ -402,21 +435,61 @@
       updatePrice();
     }
 
-    function sendToInsta(e) {
+    async function submitDirectOrder(e) {
       e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const sel = document.getElementById('editType');
-      const type = sel.value;
-      const price = sel.options[sel.selectedIndex].dataset.price || '₹199';
-      const details = document.getElementById('details').value.trim();
-      const msg = `Hi @ai_unique_creations_!\nName/Brand: ${name}\nNeed: ${type} (${price})\nDetails: ${details || 'Let us discuss!'}`;
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('formStatus');
+      const successBox = document.getElementById('orderSuccess');
+      const summary = document.getElementById('successSummary');
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(() => {
-          document.getElementById('copyStatus').textContent = 'Message copied! Opening Instagram DM...';
-        }).catch(() => {});
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const pkg = document.getElementById('editType').value;
+      const price = document.getElementById('hiddenPrice').value;
+      const details = document.getElementById('details').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "Submitting Order...";
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `New Order on AiCreations — ${pkg} (${price})`,
+            _template: "table",
+            "Name / Brand": name,
+            "Insta ID / WhatsApp": contact,
+            "Package": pkg,
+            "Starting Price": price,
+            "Requirements": details || "Not specified"
+          })
+        });
+
+        if (!res.ok) throw new Error("Submit failed");
+
+        form.style.display = "none";
+        summary.textContent = `${name}, your request for ${pkg} (${price}) is in. We'll reach out on ${contact}.`;
+        successBox.classList.add("show");
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Place Order Now";
+        status.textContent = "Could not send right now. Please try again or DM @ai_unique_creations_.";
       }
-      window.open('https://www.instagram.com/ai_unique_creations_/', '_blank');
+    }
+
+    function resetOrderForm() {
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
+      const successBox = document.getElementById('orderSuccess');
+      form.reset();
+      updatePrice();
+      btn.disabled = false;
+      btn.textContent = "Place Order Now";
+      document.getElementById('formStatus').textContent = "Instant order confirmation — no copy-paste needed.";
+      successBox.classList.remove("show");
+      form.style.display = "grid";
     }
   </script>
 </body>
