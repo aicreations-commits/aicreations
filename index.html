@@ -400,7 +400,7 @@
       <p class="sub">From order submission to ready-to-post Instagram reel in 3 simple steps.</p>
 
       <div class="grid-3">
-        <div class="step"><span class="step-num">STEP 01</span><h4>Submit Order</h4><p>Pick your package below and add your Drive link + file checklist.</p></div>
+        <div class="step"><span class="step-num">STEP 01</span><h4>Submit Order</h4><p>Pick your package below and attach 15+ pics/clips directly.</p></div>
         <div class="step"><span class="step-num">STEP 02</span><h4>Edit &amp; Grade</h4><p>Crafted with smooth pacing, sound sync, transitions, and color grading.</p></div>
         <div class="step"><span class="step-num">STEP 03</span><h4>HD Delivery</h4><p>Receive your final 9:16 video ready to post on Reels &amp; Stories.</p></div>
       </div>
@@ -420,7 +420,7 @@
         <input type="hidden" name="access_key" id="web3Key" value="bcbaaa65-e920-4a4d-8327-65c2196f8a5a" />
         <input type="hidden" name="subject" id="hiddenSubject" value="Order Received - @ai_unique_creations_" />
         <input type="hidden" name="from_name" value="AI Unique Creations Website" />
-        <input type="hidden" name="files_checklist" id="filesChecklist" value="None" />
+        <input type="hidden" name="uploaded_files" id="uploadedFilesField" value="None" />
         <input type="checkbox" name="botcheck" style="display:none;" />
 
         <div class="field-box">
@@ -442,19 +442,14 @@
         </div>
 
         <div class="field-box">
-          <label for="driveLink">Google Drive / Media Folder Link (Required for Downloadable Files)</label>
-          <input type="url" id="driveLink" name="media_link" placeholder="https://drive.google.com/drive/folders/..." required />
-        </div>
-
-        <div class="field-box">
-          <label>File Checklist (Select 15+ Files to Log Names in Order)</label>
+          <label>Attach Pics / Clips (15+ Files — Auto Link on Upload)</label>
           <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
             <strong>Tap or Drag &amp; Drop Files (15+ supported)</strong>
-            <span id="fileCountText">0 / 25 files listed • Logos, clips, photos, PDFs</span>
+            <span id="fileCountText">0 / 25 files selected • Photos, clips, logos</span>
           </div>
-          <input type="file" id="fileInput" multiple accept="image/*,video/*,.pdf,.zip,.rar,.psd,.ai" style="display:none;" onchange="addFiles(this.files)" />
+          <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display:none;" onchange="addFiles(this.files)" />
           <div class="file-list" id="fileList"></div>
-          <div class="drive-tip">Free email forms cannot attach 15+ heavy clips directly; share a Drive link set to "Anyone with the link can view".</div>
+          <div class="drive-tip">Auto-download links require Cloudinary cloud name + unsigned upload preset; if not configured, file checklist still sends with your order.</div>
         </div>
 
         <div class="field-box">
@@ -486,6 +481,8 @@
 
   <script>
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const CLOUD_NAME = 'YOUR_CLOUDINARY_CLOUD_NAME';
+    const UPLOAD_PRESET = 'YOUR_UNSIGNED_PRESET';
     const MAX_FILES = 25;
     let selectedFiles = [];
 
@@ -542,11 +539,7 @@
     function renderFiles() {
       const list = document.getElementById('fileList');
       const countText = document.getElementById('fileCountText');
-      const checklistField = document.getElementById('filesChecklist');
-      countText.textContent = `${selectedFiles.length} / ${MAX_FILES} files listed • Logos, clips, photos, PDFs`;
-      checklistField.value = selectedFiles.length
-        ? selectedFiles.map((f, i) => `${i + 1}. ${f.name} (${formatSize(f.size)})`).join(' | ')
-        : 'None';
+      countText.textContent = `${selectedFiles.length} / ${MAX_FILES} files selected • Photos, clips, logos`;
 
       list.innerHTML = '';
       selectedFiles.forEach((f, idx) => {
@@ -575,6 +568,36 @@
       renderFiles();
     }
 
+    async function uploadAllToCloudinary(files, statusEl) {
+      const canUpload =
+        CLOUD_NAME && !CLOUD_NAME.includes('YOUR_CLOUDINARY_CLOUD_NAME') &&
+        UPLOAD_PRESET && !UPLOAD_PRESET.includes('YOUR_UNSIGNED_PRESET');
+
+      if (!canUpload) {
+        return files.map((f, i) => `${i + 1}. ${f.name} (${formatSize(f.size)}) [no cloud link]`).join('\n');
+      }
+
+      const links = [];
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        statusEl.textContent = `Uploading file ${i + 1} of ${files.length}...`;
+        const fd = new FormData();
+        fd.append('file', f);
+        fd.append('upload_preset', UPLOAD_PRESET);
+
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUD_NAME)}/auto/upload`, {
+          method: 'POST',
+          body: fd
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.secure_url) {
+          throw new Error(`Upload failed for ${f.name}`);
+        }
+        links.push(`${i + 1}. ${f.name} -> ${data.secure_url}`);
+      }
+      return links.join('\n');
+    }
+
     async function submitDirectOrder(e) {
       e.preventDefault();
       const form = document.getElementById('orderForm');
@@ -587,7 +610,6 @@
       const name = document.getElementById('clientName').value.trim();
       const contact = document.getElementById('contactInfo').value.trim();
       const pkg = document.getElementById('editType').value;
-      const driveLink = document.getElementById('driveLink').value.trim();
 
       if (!UUID_RE.test(key)) {
         status.classList.add('err');
@@ -595,22 +617,22 @@
         return;
       }
 
-      if (!/^https?:\/\//i.test(driveLink)) {
-        status.classList.add('err');
-        status.textContent = 'Please enter a valid Google Drive or folder link (https://...).';
-        return;
-      }
-
       updatePrice();
       status.classList.remove('err');
-      status.textContent = 'Submitting Order...';
+      status.textContent = 'Preparing order...';
       btn.disabled = true;
       btn.textContent = 'Submitting Order...';
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
+      const timer = setTimeout(() => controller.abort(), 20000);
 
       try {
+        const uploadedText = selectedFiles.length
+          ? await uploadAllToCloudinary(selectedFiles, status)
+          : 'None';
+        document.getElementById('uploadedFilesField').value = uploadedText;
+
+        status.textContent = 'Submitting Order...';
         const fd = new FormData(form);
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -625,7 +647,7 @@
         }
 
         form.style.display = 'none';
-        const fileNote = selectedFiles.length ? ` (${selectedFiles.length} files listed)` : '';
+        const fileNote = selectedFiles.length ? ` (${selectedFiles.length} files)` : '';
         summary.textContent = `${name} (${contact}) — ${pkg}${fileNote}. We will reach out shortly.`;
         successBox.classList.add('show');
       } catch (err) {
