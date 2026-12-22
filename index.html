@@ -171,12 +171,18 @@
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 12px 30px rgba(220, 39, 67, 0.38); }
     .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .helper { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.5; }
-    .fallback-actions { display: none; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .fallback-actions.show { display: flex; }
-    .fallback-link {
-      text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 9px 14px; border-radius: 10px;
-      border: 1px solid var(--line-gold); color: var(--gold-bright); background: rgba(4, 4, 5, 0.75);
+    .helper { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
+
+    .order-success {
+      display: none; text-align: center; padding: 26px 18px; border-radius: 18px;
+      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .order-success.show { display: block; }
+    .order-success h3 { color: var(--ok); margin-bottom: 8px; font-size: 1.25rem; }
+    .order-success p { color: var(--text); font-size: 0.9rem; margin-bottom: 16px; }
+    .reset-btn {
+      border: 1px solid var(--line-gold); background: transparent; color: var(--gold-bright);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
 
     footer { text-align: center; padding: 24px 0 30px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
@@ -192,14 +198,6 @@
     .dock span { font-size: 0.8rem; color: #ece9e0; font-weight: 600; }
     .dock strong { color: var(--gold-bright); }
     .dock a { text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #09090b; background: var(--gold-grad); padding: 9px 18px; border-radius: 999px; }
-
-    #toast {
-      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(12px);
-      background: rgba(15, 15, 20, 0.96); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 8px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10005;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -252,11 +250,11 @@
       <span>Logo Promo Edit ₹199</span>
       <span>Insta Reel Edit ₹299</span>
       <span>Cinematic Promo Reel ₹399</span>
-      <span>Combo: Logo + Promo + Branding ₹699</span>
+      <span>Business Logo + Promo + Branding Combo ₹699</span>
       <span>Logo Promo Edit ₹199</span>
       <span>Insta Reel Edit ₹299</span>
       <span>Cinematic Promo Reel ₹399</span>
-      <span>Combo: Logo + Promo + Branding ₹699</span>
+      <span>Business Logo + Promo + Branding Combo ₹699</span>
     </div>
   </div>
 
@@ -280,7 +278,7 @@
               <li>Ready-to-post HD export</li>
             </ul>
           </div>
-          <a href="#book" class="pkg-btn" onclick="selectService('Logo Promo Edit (₹199)')">Select Logo Promo Edit →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Logo Promo Edit')">Select Logo Promo Edit →</a>
         </div>
 
         <div class="pkg">
@@ -295,7 +293,7 @@
               <li>Quick delivery for regular posting</li>
             </ul>
           </div>
-          <a href="#book" class="pkg-btn" onclick="selectService('Insta Reel Edit (₹299)')">Select Insta Reel Edit →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Insta Reel Edit')">Select Insta Reel Edit →</a>
         </div>
 
         <div class="pkg">
@@ -310,14 +308,14 @@
               <li>Built for product &amp; store launches</li>
             </ul>
           </div>
-          <a href="#book" class="pkg-btn" onclick="selectService('Cinematic Promo Reel (₹399)')">Select Cinematic Reel →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Cinematic Promo Reel')">Select Cinematic Reel →</a>
         </div>
 
         <div class="pkg">
           <div>
             <div class="pkg-price">₹699</div>
             <div class="pkg-label">Complete Pack</div>
-            <h3>Combo: Logo + Promo + Branding</h3>
+            <h3>Business Logo + Promo + Branding Video Combo</h3>
             <p>Everything a growing business needs in one pack — logo reveal, promo edit, and branding reel.</p>
             <ul class="perks">
               <li>Custom logo promo intro</li>
@@ -325,7 +323,7 @@
               <li>Cohesive end card &amp; store details</li>
             </ul>
           </div>
-          <a href="#book" class="pkg-btn" onclick="selectService('Combo: Logo + Promo + Branding (₹699)')">Select ₹699 Combo →</a>
+          <a href="#book" class="pkg-btn" onclick="selectService('Business Logo + Promo + Branding Video Combo')">Select ₹699 Combo →</a>
         </div>
       </div>
     </section>
@@ -345,51 +343,46 @@
     <section class="order-wrap" id="book">
       <div class="kicker">03 / Place Order</div>
       <h2 class="title">Start Your Edit</h2>
-      <p class="sub">Direct order submission — notifications go to Bunnygoud0113@gmail.com.</p>
+      <p class="sub">Order directly on this page — we get an instant notification and reach out to confirm.</p>
 
       <div class="price-box">
         <span>Selected Starting Price</span>
         <strong id="selectedPrice">₹199</strong>
       </div>
 
-      <form class="form-grid" id="orderForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="bcbaaa65-e920-4a4d">
-        <input type="hidden" name="subject" value="New Order - @ai_unique_creations_">
-        <input type="hidden" name="from_name" value="AI Unique Creations Website">
-        <input type="checkbox" name="botcheck" style="display:none;">
+      <form class="form-grid" id="orderForm" onsubmit="submitDirectOrder(event)">
+        <input type="hidden" id="hiddenPrice" name="Starting Price" value="₹199" />
 
         <div>
-          <label for="clientName">Name / Instagram Handle</label>
-          <input type="text" id="clientName" name="name" required placeholder="e.g. @client_page">
+          <label for="clientName">Your Name / Brand Name</label>
+          <input type="text" id="clientName" name="Name / Brand" placeholder="e.g., Rahul / My Store" required />
         </div>
-
         <div>
-          <label for="clientEmail">Email (for updates)</label>
-          <input type="email" id="clientEmail" name="email" required placeholder="client@example.com">
+          <label for="contactInfo">Your Instagram ID or WhatsApp Number</label>
+          <input type="text" id="contactInfo" name="Insta ID / WhatsApp" placeholder="e.g., @yourpage or 9876543210" required />
         </div>
-
         <div>
           <label for="editType">Package</label>
-          <select id="editType" name="package" required onchange="updatePrice()">
-            <option value="Logo Promo Edit (₹199)" data-price="₹199">Logo Promo Edit (₹199)</option>
-            <option value="Insta Reel Edit (₹299)" data-price="₹299">Insta Reel Edit (₹299)</option>
-            <option value="Cinematic Promo Reel (₹399)" data-price="₹399">Cinematic Promo Reel (₹399)</option>
-            <option value="Combo: Logo + Promo + Branding (₹699)" data-price="₹699">Combo: Logo + Promo + Branding (₹699)</option>
+          <select id="editType" name="Package" onchange="updatePrice()">
+            <option value="Logo Promo Edit" data-price="₹199">Logo Promo Edit — ₹199</option>
+            <option value="Insta Reel Edit" data-price="₹299">Insta Reel Edit — ₹299</option>
+            <option value="Cinematic Promo Reel" data-price="₹399">Cinematic Promo Reel — ₹399</option>
+            <option value="Business Logo + Promo + Branding Video Combo" data-price="₹699">Business Logo + Promo + Branding Video Combo — ₹699</option>
           </select>
         </div>
-
         <div>
-          <label for="details">Order Details / Reference Links</label>
-          <textarea id="details" name="message" rows="3" required placeholder="Style, duration, drive link, deadlines..."></textarea>
+          <label for="details">Short Brief / Requirements</label>
+          <textarea id="details" name="Requirements" rows="3" placeholder="Tell me about your logo, clips, or preferred style..."></textarea>
         </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">Place Order</button>
-        <p class="helper" id="orderStatus"></p>
-        <div class="fallback-actions" id="fallbackActions">
-          <a id="instaDmLink" href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="fallback-link">Open Instagram DM</a>
-          <a id="mailFallbackLink" href="mailto:Bunnygoud0113@gmail.com" class="fallback-link">Email Bunnygoud0113@gmail.com</a>
-        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Place Order Now</button>
+        <div class="helper" id="formStatus">Instant order confirmation — no copy-paste needed.</div>
       </form>
+
+      <div class="order-success" id="orderSuccess">
+        <h3>Order Received!</h3>
+        <p id="successSummary">We have received your order request and will contact you shortly.</p>
+        <button type="button" class="reset-btn" onclick="resetOrderForm()">Place Another Order</button>
+      </div>
     </section>
   </main>
 
@@ -404,11 +397,8 @@
     <a href="#book">Place Order →</a>
   </div>
 
-  <div id="toast">Copied.</div>
-
   <script>
-    const INSTA_URL = "https://www.instagram.com/ai_unique_creations_/";
-    const OWNER_EMAIL = "Bunnygoud0113@gmail.com";
+    const ORDER_EMAIL = "Bunnygoud0113@gmail.com";
 
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
@@ -422,18 +412,11 @@
     }
     setTimeout(closeSplash, 1400);
 
-    function showToast(text) {
-      const t = document.getElementById('toast');
-      t.textContent = text;
-      t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
-    }
-
     function updatePrice() {
       const sel = document.getElementById('editType');
       const price = sel.options[sel.selectedIndex].dataset.price || '₹199';
       document.getElementById('selectedPrice').textContent = price;
+      document.getElementById('hiddenPrice').value = price;
     }
 
     function selectService(val) {
@@ -441,68 +424,63 @@
       updatePrice();
     }
 
-    const orderForm = document.getElementById("orderForm");
-    const orderStatus = document.getElementById("orderStatus");
-    const submitBtn = document.getElementById("submitBtn");
-    const fallbackActions = document.getElementById("fallbackActions");
-    const mailFallbackLink = document.getElementById("mailFallbackLink");
-
-    orderForm.addEventListener("submit", async (e) => {
+    async function submitDirectOrder(e) {
       e.preventDefault();
-      submitBtn.disabled = true;
-      fallbackActions.classList.remove("show");
-      orderStatus.textContent = "Sending order...";
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('formStatus');
+      const successBox = document.getElementById('orderSuccess');
+      const summary = document.getElementById('successSummary');
 
-      const formData = new FormData(orderForm);
-      const plainTextBackup = [
-        "Order - @ai_unique_creations_",
-        "Name: " + formData.get("name"),
-        "Email: " + formData.get("email"),
-        "Package: " + formData.get("package"),
-        "Details: " + formData.get("message")
-      ].join("\n");
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const pkg = document.getElementById('editType').value;
+      const price = document.getElementById('hiddenPrice').value;
+      const details = document.getElementById('details').value.trim();
 
-      const mailSubject = encodeURIComponent("New Order - @ai_unique_creations_");
-      const mailBody = encodeURIComponent(plainTextBackup);
-      mailFallbackLink.href = `mailto:${OWNER_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 9000);
+      btn.disabled = true;
+      btn.textContent = "Submitting Order...";
 
       try {
-        const res = await fetch("https://api.web3forms.com/submit", {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
           method: "POST",
-          body: formData,
-          signal: controller.signal
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `New Order on AiCreations — ${pkg} (${price})`,
+            _template: "table",
+            _captcha: "false",
+            "Name / Brand": name,
+            "Insta ID / WhatsApp": contact,
+            "Package": pkg,
+            "Starting Price": price,
+            "Requirements": details || "Not specified"
+          })
         });
-        const data = await res.json();
 
-        if (res.ok && data.success) {
-          orderStatus.textContent = `Order submitted! Check ${OWNER_EMAIL}.`;
-          orderForm.reset();
-          updatePrice();
-        } else {
-          throw new Error(data.message || "Submit failed");
-        }
+        if (!res.ok) throw new Error("Submit failed");
+
+        form.style.display = "none";
+        summary.textContent = `${name}, your request for ${pkg} (${price}) is in. We'll reach out on ${contact}.`;
+        successBox.classList.add("show");
       } catch (err) {
-        let copied = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(plainTextBackup);
-            copied = true;
-            showToast("Copied.");
-          }
-        } catch (_) {}
-
-        orderStatus.textContent = copied
-          ? `Direct submit failed — order details copied. Send via Instagram DM or email ${OWNER_EMAIL}.`
-          : `Direct submit failed — send via Instagram DM or email ${OWNER_EMAIL}.`;
-        fallbackActions.classList.add("show");
-      } finally {
-        clearTimeout(timer);
-        submitBtn.disabled = false;
+        btn.disabled = false;
+        btn.textContent = "Place Order Now";
+        status.textContent = "Could not send right now. Please try again or DM @ai_unique_creations_.";
       }
-    });
+    }
+
+    function resetOrderForm() {
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
+      const successBox = document.getElementById('orderSuccess');
+      form.reset();
+      updatePrice();
+      btn.disabled = false;
+      btn.textContent = "Place Order Now";
+      document.getElementById('formStatus').textContent = "Instant order confirmation — no copy-paste needed.";
+      successBox.classList.remove("show");
+      form.style.display = "grid";
+    }
   </script>
 </body>
 </html>
