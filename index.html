@@ -63,7 +63,6 @@
       background: var(--gold-grad); z-index: 10002; box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
     }
 
-    /* Splash: ~5.5s kinetic logo animation + ~2s hold/gap before opening */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.2), #040405 72%);
@@ -189,7 +188,6 @@
     .form-grid { display: grid; gap: 16px; }
     label { font-size: 0.78rem; font-weight: 600; color: #e8e5dc; display: block; margin-bottom: 7px; letter-spacing: 0.04em; }
 
-    /* Unique Kinetic Underline Input Design */
     .field-box { position: relative; }
     .field-box input,
     .field-box select,
@@ -213,7 +211,6 @@
       transform: translateY(-1px);
     }
 
-    /* 15+ Files Attachment Dropzone */
     .dropzone {
       position: relative;
       border: 1.5px dashed rgba(212, 175, 55, 0.55);
@@ -227,17 +224,14 @@
     .dropzone.drag { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); }
     .dropzone strong { display: block; font-size: 0.9rem; color: var(--gold-bright); margin-bottom: 4px; }
     .dropzone span { font-size: 0.78rem; color: var(--muted); }
-    .file-list {
-      margin-top: 10px; display: grid; gap: 6px; max-height: 210px; overflow-y: auto;
-    }
+    .file-list { margin-top: 10px; display: grid; gap: 6px; max-height: 210px; overflow-y: auto; }
     .file-chip {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       font-size: 0.78rem; color: #ece9e0; background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 10px; padding: 8px 12px;
     }
-    .file-chip button {
-      border: none; background: transparent; color: var(--gold-bright); font-weight: 700; cursor: pointer;
-    }
+    .file-chip button { border: none; background: transparent; color: var(--gold-bright); font-weight: 700; cursor: pointer; }
+    .drive-tip { margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
 
     .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 12px 30px rgba(220, 39, 67, 0.38); }
     .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
@@ -406,7 +400,7 @@
       <p class="sub">From order submission to ready-to-post Instagram reel in 3 simple steps.</p>
 
       <div class="grid-3">
-        <div class="step"><span class="step-num">STEP 01</span><h4>Submit Order</h4><p>Pick your package below and attach your files + brief directly on the site.</p></div>
+        <div class="step"><span class="step-num">STEP 01</span><h4>Submit Order</h4><p>Pick your package below and add your Drive link + file checklist.</p></div>
         <div class="step"><span class="step-num">STEP 02</span><h4>Edit &amp; Grade</h4><p>Crafted with smooth pacing, sound sync, transitions, and color grading.</p></div>
         <div class="step"><span class="step-num">STEP 03</span><h4>HD Delivery</h4><p>Receive your final 9:16 video ready to post on Reels &amp; Stories.</p></div>
       </div>
@@ -426,7 +420,7 @@
         <input type="hidden" name="access_key" id="web3Key" value="bcbaaa65-e920-4a4d-8327-65c2196f8a5a" />
         <input type="hidden" name="subject" id="hiddenSubject" value="Order Received - @ai_unique_creations_" />
         <input type="hidden" name="from_name" value="AI Unique Creations Website" />
-        <input type="hidden" name="attachments_summary" id="attachmentsSummary" value="None" />
+        <input type="hidden" name="files_checklist" id="filesChecklist" value="None" />
         <input type="checkbox" name="botcheck" style="display:none;" />
 
         <div class="field-box">
@@ -448,18 +442,24 @@
         </div>
 
         <div class="field-box">
-          <label>Attach Files (Min 15+ Files Supported)</label>
-          <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
-            <strong>Tap or Drag &amp; Drop Files (15+ supported)</strong>
-            <span id="fileCountText">0 / 25 files selected • Logos, clips, photos, PDFs</span>
-          </div>
-          <input type="file" id="fileInput" multiple accept="image/*,video/*,.pdf,.zip,.rar,.psd,.ai" style="display:none;" onchange="addFiles(this.files)" />
-          <div class="file-list" id="fileList"></div>
+          <label for="driveLink">Google Drive / Media Folder Link (Recommended for 15+ Clips)</label>
+          <input type="url" id="driveLink" name="media_link" placeholder="https://drive.google.com/drive/folders/..." />
         </div>
 
         <div class="field-box">
-          <label for="details">Short Brief / Reference Links</label>
-          <textarea id="details" name="message" rows="3" placeholder="Tell me about your logo, clips, Drive link, or preferred style..."></textarea>
+          <label>File Checklist (Select 15+ Files to Log Names in Order)</label>
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <strong>Tap or Drag &amp; Drop Files (15+ supported)</strong>
+            <span id="fileCountText">0 / 25 files listed • Logos, clips, photos, PDFs</span>
+          </div>
+          <input type="file" id="fileInput" multiple accept="image/*,video/*,.pdf,.zip,.rar,.psd,.ai" style="display:none;" onchange="addFiles(this.files)" />
+          <div class="file-list" id="fileList"></div>
+          <div class="drive-tip">Email attachments often fail to open for heavy clips; paste the Drive link above so you can open all files in 1 tap.</div>
+        </div>
+
+        <div class="field-box">
+          <label for="details">Short Brief / Requirements</label>
+          <textarea id="details" name="message" rows="3" placeholder="Tell me about your logo, clips, style, or deadline..."></textarea>
         </div>
         <button type="submit" class="submit-btn" id="submitBtn">Place Order Now</button>
         <div class="helper" id="formStatus">Instant order confirmation — no copy-paste needed.</div>
@@ -499,7 +499,6 @@
       const s = document.getElementById('splash');
       if (s) s.classList.add('hide');
     }
-    // ~5.5s logo animation + ~2s gap = ~7.5s total
     setTimeout(() => {
       const note = document.getElementById('splashGapNote');
       if (note) note.classList.add('show');
@@ -543,9 +542,9 @@
     function renderFiles() {
       const list = document.getElementById('fileList');
       const countText = document.getElementById('fileCountText');
-      const summaryField = document.getElementById('attachmentsSummary');
-      countText.textContent = `${selectedFiles.length} / ${MAX_FILES} files selected • Logos, clips, photos, PDFs`;
-      summaryField.value = selectedFiles.length
+      const checklistField = document.getElementById('filesChecklist');
+      countText.textContent = `${selectedFiles.length} / ${MAX_FILES} files listed • Logos, clips, photos, PDFs`;
+      checklistField.value = selectedFiles.length
         ? selectedFiles.map((f, i) => `${i + 1}. ${f.name} (${formatSize(f.size)})`).join(' | ')
         : 'None';
 
@@ -588,10 +587,17 @@
       const name = document.getElementById('clientName').value.trim();
       const contact = document.getElementById('contactInfo').value.trim();
       const pkg = document.getElementById('editType').value;
+      const driveLink = document.getElementById('driveLink').value.trim();
 
       if (!UUID_RE.test(key)) {
         status.classList.add('err');
         status.textContent = 'Order service is not configured yet. Please DM @ai_unique_creations_.';
+        return;
+      }
+
+      if (selectedFiles.length === 0 && !driveLink) {
+        status.classList.add('err');
+        status.textContent = 'Attach/list files or paste a Google Drive link so you can open them.';
         return;
       }
 
@@ -606,11 +612,6 @@
 
       try {
         const fd = new FormData(form);
-        const totalBytes = selectedFiles.reduce((acc, f) => acc + f.size, 0);
-        if (selectedFiles.length > 0 && totalBytes <= 5 * 1024 * 1024) {
-          selectedFiles.forEach((f, i) => fd.append(`attachment_${i + 1}`, f, f.name));
-        }
-
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: fd,
@@ -624,7 +625,7 @@
         }
 
         form.style.display = 'none';
-        const fileNote = selectedFiles.length ? ` (${selectedFiles.length} files noted)` : '';
+        const fileNote = selectedFiles.length ? ` (${selectedFiles.length} files listed)` : '';
         summary.textContent = `${name} (${contact}) — ${pkg}${fileNote}. We will reach out shortly.`;
         successBox.classList.add('show');
       } catch (err) {
