@@ -345,7 +345,7 @@
     <section class="order-wrap" id="book">
       <div class="kicker">03 / Place Order</div>
       <h2 class="title">Start Your Edit</h2>
-      <p class="sub">Order directly on this page — confirmation shows only after email delivery succeeds.</p>
+      <p class="sub">Order directly on this page — we'll confirm your edit shortly.</p>
 
       <div class="price-box">
         <span>Selected Starting Price</span>
@@ -354,7 +354,7 @@
 
       <form class="form-grid" id="orderForm" onsubmit="submitDirectOrder(event)">
         <input type="hidden" name="access_key" id="web3Key" value="bcbaaa65-e920-4a4d-8327-65c2196f8a5a" />
-        <input type="hidden" name="subject" id="hiddenSubject" value="New Order - @ai_unique_creations_" />
+        <input type="hidden" name="subject" id="hiddenSubject" value="Order Received - @ai_unique_creations_" />
         <input type="hidden" name="from_name" value="AI Unique Creations Website" />
         <input type="checkbox" name="botcheck" style="display:none;" />
 
@@ -380,12 +380,12 @@
           <textarea id="details" name="message" rows="3" placeholder="Tell me about your logo, clips, or preferred style..."></textarea>
         </div>
         <button type="submit" class="submit-btn" id="submitBtn">Place Order Now</button>
-        <div class="helper" id="formStatus">Sends directly to Bunnygoud0113@gmail.com.</div>
+        <div class="helper" id="formStatus">Instant order confirmation — no copy-paste needed.</div>
       </form>
 
       <div class="order-success" id="orderSuccess">
-        <h3>You received order!</h3>
-        <p id="successSummary">Order delivered to Bunnygoud0113@gmail.com.</p>
+        <h3>Your order has placed!</h3>
+        <p id="successSummary">We have received your order and will contact you shortly.</p>
         <button type="button" class="reset-btn" onclick="resetOrderForm()">Place Another Order</button>
       </div>
     </section>
@@ -403,7 +403,6 @@
   </div>
 
   <script>
-    const OWNER_EMAIL = "Bunnygoud0113@gmail.com";
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
     window.addEventListener('scroll', () => {
@@ -422,7 +421,7 @@
       const sel = document.getElementById('editType');
       const price = sel.options[sel.selectedIndex].dataset.price || '₹199';
       document.getElementById('selectedPrice').textContent = price;
-      document.getElementById('hiddenSubject').value = `New Order - @ai_unique_creations_ (${sel.value})`;
+      document.getElementById('hiddenSubject').value = `Order Received - @ai_unique_creations_ (${sel.value})`;
     }
 
     function selectService(val) {
@@ -451,7 +450,7 @@
 
       if (!UUID_RE.test(key)) {
         status.classList.add('err');
-        status.textContent = 'Paste your full 36-character Web3Forms UUID key first.';
+        status.textContent = 'Order service is not configured yet. Please DM @ai_unique_creations_.';
         return;
       }
 
@@ -479,14 +478,14 @@
         }
 
         form.style.display = 'none';
-        summary.textContent = `${name} (${contact}) ordered ${pkg}. Notification sent to ${OWNER_EMAIL}.`;
+        summary.textContent = `${name} (${contact}) — ${pkg}. We will reach out shortly.`;
         successBox.classList.add('show');
       } catch (err) {
         clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = 'Place Order Now';
         status.classList.add('err');
-        status.textContent = `Order NOT delivered (${err.message || 'check Web3Forms key for ' + OWNER_EMAIL}).`;
+        status.textContent = 'Could not place order right now. Please try again or DM @ai_unique_creations_.';
       }
     }
 
@@ -500,7 +499,7 @@
       btn.textContent = 'Place Order Now';
       const status = document.getElementById('formStatus');
       status.classList.remove('err');
-      status.textContent = 'Sends directly to Bunnygoud0113@gmail.com.';
+      status.textContent = 'Instant order confirmation — no copy-paste needed.';
       successBox.classList.remove('show');
       form.style.display = 'grid';
     }
