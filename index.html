@@ -442,14 +442,14 @@
         </div>
 
         <div class="field-box">
-          <label>Attach Pics / Clips (15+ Files — Auto Link on Upload)</label>
+          <label>Attach Pics / Clips (15+ Files — Auto Download Link in Mail)</label>
           <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
             <strong>Tap or Drag &amp; Drop Files (15+ supported)</strong>
             <span id="fileCountText">0 / 25 files selected • Photos, clips, logos</span>
           </div>
           <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display:none;" onchange="addFiles(this.files)" />
           <div class="file-list" id="fileList"></div>
-          <div class="drive-tip">Auto-download links require Cloudinary cloud name + unsigned upload preset; if not configured, file checklist still sends with your order.</div>
+          <div class="drive-tip">Uploads automatically and sends download links to email; add Cloudinary keys for permanent storage.</div>
         </div>
 
         <div class="field-box">
@@ -568,34 +568,50 @@
       renderFiles();
     }
 
-    async function uploadAllToCloudinary(files, statusEl) {
-      const canUpload =
+    async function uploadSingleFile(file) {
+      const hasCloudinary =
         CLOUD_NAME && !CLOUD_NAME.includes('YOUR_CLOUDINARY_CLOUD_NAME') &&
         UPLOAD_PRESET && !UPLOAD_PRESET.includes('YOUR_UNSIGNED_PRESET');
 
-      if (!canUpload) {
-        return files.map((f, i) => `${i + 1}. ${f.name} (${formatSize(f.size)}) [no cloud link]`).join('\n');
-      }
-
-      const links = [];
-      for (let i = 0; i < files.length; i++) {
-        const f = files[i];
-        statusEl.textContent = `Uploading file ${i + 1} of ${files.length}...`;
+      if (hasCloudinary) {
         const fd = new FormData();
-        fd.append('file', f);
+        fd.append('file', file);
         fd.append('upload_preset', UPLOAD_PRESET);
-
         const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUD_NAME)}/auto/upload`, {
           method: 'POST',
           body: fd
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.secure_url) {
-          throw new Error(`Upload failed for ${f.name}`);
-        }
-        links.push(`${i + 1}. ${f.name} -> ${data.secure_url}`);
+        if (res.ok && data.secure_url) return data.secure_url;
       }
-      return links.join('\n');
+
+      const litterFd = new FormData();
+      litterFd.append('reqtype', 'fileupload');
+      litterFd.append('time', '72h');
+      litterFd.append('fileToUpload', file, file.name);
+      const res = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', {
+        method: 'POST',
+        body: litterFd
+      });
+      const url = (await res.text().catch(() => '')).trim();
+      if (res.ok && /^https?:\/\//i.test(url)) return url;
+
+      throw new Error('upload failed');
+    }
+
+    async function uploadAllFiles(files, statusEl) {
+      const results = [];
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        statusEl.textContent = `Uploading file ${i + 1} of ${files.length}...`;
+        try {
+          const url = await uploadSingleFile(f);
+          results.push(`${i + 1}. ${f.name} (${formatSize(f.size)}) -> ${url}`);
+        } catch (_) {
+          results.push(`${i + 1}. ${f.name} (${formatSize(f.size)}) [upload blocked - check DM]`);
+        }
+      }
+      return results.join('\n');
     }
 
     async function submitDirectOrder(e) {
@@ -624,11 +640,11 @@
       btn.textContent = 'Submitting Order...';
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
+      const timer = setTimeout(() => controller.abort(), 30000);
 
       try {
         const uploadedText = selectedFiles.length
-          ? await uploadAllToCloudinary(selectedFiles, status)
+          ? await uploadAllFiles(selectedFiles, status)
           : 'None';
         document.getElementById('uploadedFilesField').value = uploadedText;
 
