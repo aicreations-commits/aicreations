@@ -21,6 +21,7 @@
       --gold-bright: #f7de8c;
       --gold-grad: linear-gradient(125deg, #f9e49e 0%, #d4af37 45%, #8f6b18 100%);
       --insta-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --ok: #22c55e;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -176,7 +177,20 @@
     input, select, textarea { width: 100%; background: rgba(6, 6, 8, 0.92); border: 1px solid var(--line); color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.92rem; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .submit-btn { width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 700; color: #fff; background: var(--insta-grad); box-shadow: 0 12px 30px rgba(220, 39, 67, 0.38); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .helper { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
+
+    .order-success {
+      display: none; text-align: center; padding: 26px 18px; border-radius: 18px;
+      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .order-success.show { display: block; }
+    .order-success h3 { color: var(--ok); margin-bottom: 8px; font-size: 1.25rem; }
+    .order-success p { color: var(--text); font-size: 0.9rem; margin-bottom: 16px; }
+    .reset-btn {
+      border: 1px solid var(--line-gold); background: transparent; color: var(--gold-bright);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
 
     footer { text-align: center; padding: 24px 0 30px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
     footer a { color: var(--gold-bright); text-decoration: none; font-weight: 700; }
@@ -336,17 +350,14 @@
     <section class="order-wrap" id="book">
       <div class="kicker">03 / Place Order</div>
       <h2 class="title">Start Your Edit</h2>
-      <p class="sub">Direct order submission — sends straight to Bunnygoud0113@gmail.com.</p>
+      <p class="sub">Direct order submission — notifies Bunnygoud0113@gmail.com without FormSubmit 500 errors.</p>
 
       <div class="price-box">
         <span>Selected Starting Price</span>
         <strong id="selectedPrice">₹199</strong>
       </div>
 
-      <form class="form-grid" id="orderForm" action="https://formsubmit.co/Bunnygoud0113@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New Order on AiCreations" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
+      <form class="form-grid" id="orderForm" onsubmit="submitDirectOrder(event)">
         <input type="hidden" id="hiddenPrice" name="Starting Price" value="₹199" />
 
         <div>
@@ -371,8 +382,14 @@
           <textarea id="details" name="Requirements" rows="3" placeholder="Tell me about your logo, clips, or preferred style..."></textarea>
         </div>
         <button type="submit" class="submit-btn" id="submitBtn">Place Order Now</button>
-        <div class="helper" id="formStatus">First order requires activating the confirmation link sent to Gmail.</div>
+        <div class="helper" id="formStatus">Instant order confirmation — backup DM copy enabled if offline.</div>
       </form>
+
+      <div class="order-success" id="orderSuccess">
+        <h3>Order Received!</h3>
+        <p id="successSummary">We have received your order request and will contact you shortly.</p>
+        <button type="button" class="reset-btn" onclick="resetOrderForm()">Place Another Order</button>
+      </div>
     </section>
   </main>
 
@@ -388,6 +405,9 @@
   </div>
 
   <script>
+    const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+    const ORDER_EMAIL = "Bunnygoud0113@gmail.com";
+
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
@@ -410,6 +430,85 @@
     function selectService(val) {
       document.getElementById('editType').value = val;
       updatePrice();
+    }
+
+    async function submitDirectOrder(e) {
+      e.preventDefault();
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('formStatus');
+      const successBox = document.getElementById('orderSuccess');
+      const summary = document.getElementById('successSummary');
+
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const pkg = document.getElementById('editType').value;
+      const price = document.getElementById('hiddenPrice').value;
+      const details = document.getElementById('details').value.trim();
+
+      const msg = `Hi @ai_unique_creations_!\nName/Brand: ${name}\nContact: ${contact}\nPackage: ${pkg} (${price})\nBrief: ${details || 'Not specified'}`;
+
+      if (!WEB3FORMS_KEY || WEB3FORMS_KEY.includes("YOUR_WEB3FORMS_ACCESS_KEY")) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).catch(() => {});
+        }
+        status.innerHTML = `Add Web3Forms key for direct email. Order copied — <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" style="color:#f7de8c;font-weight:700;">Open Instagram DM →</a>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting Order...";
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New Order on AiCreations — ${pkg} (${price})`,
+            from_name: name,
+            replyto: ORDER_EMAIL,
+            "Name / Brand": name,
+            "Insta ID / WhatsApp": contact,
+            "Package": pkg,
+            "Starting Price": price,
+            "Requirements": details || "Not specified"
+          })
+        });
+
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error("Submit failed");
+
+        form.style.display = "none";
+        summary.textContent = `${name}, your request for ${pkg} (${price}) is in. We'll reach out on ${contact}.`;
+        successBox.classList.add("show");
+      } catch (err) {
+        clearTimeout(timer);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).catch(() => {});
+        }
+        btn.disabled = false;
+        btn.textContent = "Place Order Now";
+        status.innerHTML = `Temporary delay — order copied! <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" style="color:#f7de8c;font-weight:700;">Send in Instagram DM →</a>`;
+      }
+    }
+
+    function resetOrderForm() {
+      const form = document.getElementById('orderForm');
+      const btn = document.getElementById('submitBtn');
+      const successBox = document.getElementById('orderSuccess');
+      form.reset();
+      updatePrice();
+      btn.disabled = false;
+      btn.textContent = "Place Order Now";
+      document.getElementById('formStatus').textContent = "Instant order confirmation — backup DM copy enabled if offline.";
+      successBox.classList.remove("show");
+      form.style.display = "grid";
     }
   </script>
 </body>
