@@ -3,322 +3,371 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ai_unique_creations_ | Editorial Reel Studio</title>
-  <meta name="description" content="Editorial logo promo edits, Insta reels, and brand launch combos by Ai_unique_creations_. Starting from ₹199." />
+  <title>Ai_unique_creations_ | Kinetic Film-Vault & Reel Studio</title>
+  <meta name="description" content="Kinetic logo promos, high-retention Insta reels, and brand film combos by Ai_unique_creations_. Starting from ₹199." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f4f1ea;
-      --paper-2: #ebe6db;
-      --ink: #141416;
-      --muted: #5a5853;
-      --vermilion: #e63928;
-      --line: rgba(20, 20, 22, 0.16);
-      --ok: #15803d;
-      --err: #b91c1c;
+      --bg: #060608;
+      --panel: #0e0e13;
+      --panel-2: #14141c;
+      --ink: #f7f5f0;
+      --dim: #8f8d96;
+      --foil: #e6b85c;
+      --foil-hi: #fff0bd;
+      --flare: #ff5e3a;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-foil: rgba(230, 184, 92, 0.55);
+      --ok: #34d399;
+      --err: #fb7185;
+      --grad-foil: linear-gradient(115deg, #fff0bd 0%, #e6b85c 48%, #b47b22 100%);
+      --grad-flare: linear-gradient(115deg, #ff5e3a 0%, #e6b85c 100%);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Plus Jakarta Sans", sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--paper);
+      background: var(--bg);
       color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
       overflow-x: hidden;
       padding-bottom: 92px;
-      background-image: linear-gradient(rgba(20, 20, 22, 0.03) 1px, transparent 1px);
-      background-size: 100% 36px;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(230, 184, 92, 0.14), transparent 70%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 120px);
     }
     .mono { font-family: "JetBrains Mono", monospace; }
-    .serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
 
-    #bar {
+    #progress {
       position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--vermilion); z-index: 10001;
+      background: var(--grad-flare); z-index: 10000;
     }
 
-    /* Pure Black Splash (5.5s animation + 2s hold) */
+    /* Pure Black Aperture Splash (5.5s animation + 2s hold) */
     #splash {
       position: fixed; inset: 0; z-index: 99999; background: #000000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .mark {
-      width: 116px; height: 116px; border: 1.5px solid #f4f1ea;
-      display: grid; place-items: center; margin-bottom: 22px; position: relative;
-      animation: markCut 5.5s ease-in-out forwards;
+    .aperture {
+      width: 124px; height: 124px; position: relative;
+      display: grid; place-items: center; margin-bottom: 22px;
     }
-    .mark::after {
-      content: ""; position: absolute; width: 32px; height: 2px; background: var(--vermilion);
-      bottom: -14px; animation: cutSlide 5.5s ease-in-out forwards;
+    .aperture::before {
+      content: ""; position: absolute; inset: 0;
+      border: 2px solid var(--foil);
+      clip-path: polygon(20% 0, 80% 0, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0 80%, 0 20%);
+      animation: vaultSpin 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .mark span {
-      font-family: "Syne", sans-serif; font-weight: 800; font-size: 2.2rem; color: #f4f1ea;
+    .aperture::after {
+      content: ""; position: absolute; inset: 10px;
+      border: 1px solid rgba(255, 94, 58, 0.65);
+      transform: rotate(45deg);
+      animation: vaultPulse 5.5s ease-in-out forwards;
     }
-    @keyframes markCut { 0% { transform: scale(0.8); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
-    @keyframes cutSlide { 0% { width: 12px; } 50% { width: 88px; } 100% { width: 32px; } }
-    .splash-kicker { font-size: 0.7rem; letter-spacing: 0.3em; color: var(--vermilion); margin-bottom: 8px; }
-    .splash-title { font-family: "Syne", sans-serif; font-size: clamp(1.7rem, 6.8vw, 2.6rem); font-weight: 800; color: #f4f1ea; }
-    .splash-gap { margin-top: 10px; font-size: 0.72rem; color: #d6d3c9; opacity: 0; transition: opacity 0.35s ease; }
-    .splash-gap.show { opacity: 0.9; }
-    .splash-skip { margin-top: 22px; font-size: 0.68rem; color: #8b8880; letter-spacing: 0.16em; text-transform: uppercase; }
+    .aperture span {
+      font-family: "Syne", sans-serif; font-weight: 800; font-size: 2.3rem;
+      background: var(--grad-foil); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      z-index: 1;
+    }
+    @keyframes vaultSpin { 0% { transform: rotate(-90deg) scale(0.7); } 60% { transform: rotate(180deg) scale(1.06); } 100% { transform: rotate(180deg) scale(1); } }
+    @keyframes vaultPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+    .splash-tc { font-size: 0.72rem; letter-spacing: 0.28em; color: var(--foil); margin-bottom: 8px; }
+    .splash-brand { font-family: "Syne", sans-serif; font-size: clamp(1.7rem, 7vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; }
+    .splash-status { margin-top: 10px; font-size: 0.72rem; color: var(--foil-hi); opacity: 0; transition: opacity 0.35s ease; }
+    .splash-status.on { opacity: 0.9; }
+    .splash-skip { margin-top: 22px; font-size: 0.68rem; color: var(--dim); letter-spacing: 0.16em; text-transform: uppercase; }
 
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
 
+    /* Asymmetric Editorial Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(244, 241, 234, 0.92); backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px); background: rgba(6, 6, 8, 0.84);
       border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
-    .brand {
-      text-decoration: none; font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.92rem;
-      color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .hdr-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0;
     }
-    .brand span { color: var(--vermilion); }
-    .nav-btn {
-      text-decoration: none; background: var(--ink); color: var(--paper);
-      font-weight: 700; font-size: 0.76rem; padding: 9px 16px; border-radius: 999px;
-      white-space: nowrap; flex-shrink: 0;
+    .brand-link {
+      text-decoration: none; font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.95rem;
+      background: var(--grad-foil); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .hdr-btn {
+      text-decoration: none; font-size: 0.76rem; font-weight: 700; color: #060608;
+      background: var(--grad-foil); padding: 9px 16px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
 
-    /* Editorial Hero */
-    .hero { padding: 52px 0 34px; border-bottom: 1px solid var(--line); }
-    .kicker { font-size: 0.72rem; color: var(--vermilion); letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 14px; }
+    /* Hero Slate */
+    .hero { padding: 54px 0 34px; position: relative; }
+    .slate-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; color: var(--foil-hi);
+      border-left: 3px solid var(--flare); padding: 5px 12px;
+      background: rgba(255, 94, 58, 0.08); margin-bottom: 20px;
+    }
     .hero h1 {
       font-family: "Syne", sans-serif; font-weight: 800;
-      font-size: clamp(2.4rem, 9vw, 4.9rem); line-height: 0.96; letter-spacing: -0.035em;
+      font-size: clamp(2.5rem, 9.5vw, 4.9rem); line-height: 0.94; letter-spacing: -0.04em;
+      text-transform: uppercase;
     }
-    .hero h1 .serif { font-size: clamp(2.9rem, 10.5vw, 5.6rem); color: var(--vermilion); }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: end; margin-top: 24px;
+    .hero h1 em {
+      font-style: normal; display: block;
+      background: var(--grad-foil); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
-    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 500px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-ink {
-      text-decoration: none; background: var(--ink); color: var(--paper);
-      font-weight: 700; font-size: 0.88rem; padding: 13px 24px; border-radius: 999px;
+    .hero-copy {
+      margin-top: 18px; max-width: 540px; color: var(--dim); font-size: 0.96rem;
     }
-    .btn-vermilion {
-      text-decoration: none; background: var(--vermilion); color: #fff;
-      font-weight: 700; font-size: 0.88rem; padding: 13px 24px; border-radius: 999px;
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn-primary {
+      text-decoration: none; font-weight: 700; font-size: 0.88rem; color: #060608;
+      background: var(--grad-flare); padding: 14px 24px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    .btn-ghost {
+      text-decoration: none; font-weight: 600; font-size: 0.88rem; color: var(--ink);
+      border: 1px solid var(--line); padding: 13px 22px; background: var(--panel);
     }
 
-    /* Swipeable Reel Deck */
-    .sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
-    .sec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-    .sec-top h2 { font-family: "Syne", sans-serif; font-size: clamp(1.65rem, 4.8vw, 2.3rem); }
-    .sec-top span { font-size: 0.72rem; color: var(--muted); }
+    /* Film Strip Specs */
+    .strip {
+      margin: 34px 0 54px; display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-foil); background: var(--panel);
+    }
+    .strip-cell { padding: 18px 14px; border-right: 1px solid var(--line); }
+    .strip-cell:last-child { border-right: none; }
+    .strip-cell b { display: block; font-size: 1.25rem; color: var(--foil-hi); }
+    .strip-cell small { font-size: 0.68rem; color: var(--dim); letter-spacing: 0.14em; text-transform: uppercase; }
 
-    .deck-rail {
-      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-bottom: 10px; scrollbar-width: none;
+    /* Sections */
+    .sec { margin-bottom: 64px; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .sec-head h2 { font-family: "Syne", sans-serif; font-size: clamp(1.5rem, 4.5vw, 2.2rem); text-transform: uppercase; }
+    .sec-head span { font-size: 0.74rem; color: var(--foil); }
+
+    /* Cards: Chamfered Film Reels */
+    .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .reel {
+      background: var(--panel); border: 1px solid var(--line); padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      position: relative; transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .deck-rail::-webkit-scrollbar { display: none; }
-    .sheet {
-      flex: 0 0 min(82%, 275px); scroll-snap-align: start;
-      background: var(--paper-2); border: 1px solid var(--line); border-radius: 20px;
-      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-    }
-    .sheet.lead { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .sheet-num { font-size: 0.7rem; letter-spacing: 0.16em; color: var(--vermilion); }
-    .sheet-price { font-size: 2.1rem; font-weight: 700; margin: 8px 0 4px; }
-    .sheet h3 { font-size: 1.15rem; margin-bottom: 6px; }
-    .sheet p { font-size: 0.85rem; opacity: 0.78; }
-    .sheet-btn {
+    .reel:hover { border-color: var(--line-foil); transform: translateY(-3px); }
+    .reel.pick { border-color: var(--foil); background: linear-gradient(180deg, rgba(230,184,92,0.12), var(--panel)); }
+    .reel-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--dim); }
+    .reel-price { font-size: 1.85rem; font-weight: 700; color: var(--foil-hi); margin: 6px 0; }
+    .reel h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .reel p { font-size: 0.84rem; color: var(--dim); }
+    .reel-btn {
       text-decoration: none; text-align: center; font-size: 0.82rem; font-weight: 700;
-      padding: 11px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink);
+      padding: 11px 12px; border: 1px solid var(--line-foil); color: var(--foil-hi); background: var(--panel-2);
     }
-    .sheet.lead .sheet-btn { background: var(--vermilion); color: #fff; border-color: var(--vermilion); }
+    .reel.pick .reel-btn { background: var(--grad-foil); color: #060608; border-color: transparent; }
 
-    /* Process */
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .step { background: var(--paper-2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-    .step b { display: block; font-size: 0.7rem; color: var(--vermilion); margin-bottom: 6px; }
-    .step h4 { font-size: 1.04rem; margin-bottom: 4px; }
-    .step p { font-size: 0.84rem; color: var(--muted); }
+    /* Workflow */
+    .wf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .wf-box { background: var(--panel); border-top: 2px solid var(--foil); padding: 18px; }
+    .wf-box b { font-size: 0.74rem; color: var(--flare); display: block; margin-bottom: 6px; }
+    .wf-box p { font-size: 0.84rem; color: var(--dim); margin-top: 4px; }
 
-    /* Order Sheet */
-    .sheet-form {
-      background: var(--paper-2); border: 1px solid var(--ink); border-radius: 24px;
-      padding: 28px 20px;
+    /* Unique Order Console */
+    .console {
+      background: var(--panel); border: 1px solid var(--line-foil);
+      padding: 28px 20px; position: relative;
     }
-    .rate-line {
+    .console::before {
+      content: "REC ●"; position: absolute; top: -11px; left: 20px;
+      background: var(--bg); color: var(--flare); padding: 0 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 600;
+    }
+    .rate-bar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 16px; border-radius: 14px; background: var(--paper);
-      border: 1px solid var(--line); margin-bottom: 18px;
+      padding: 14px 16px; background: var(--panel-2); border-left: 3px solid var(--foil);
+      margin-bottom: 20px;
     }
-    .rate-line strong { font-size: 1.35rem; color: var(--vermilion); }
-    .fields { display: grid; gap: 14px; }
-    .field label {
-      display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; margin-bottom: 5px;
-    }
-    .field input, .field select, .field textarea {
-      width: 100%; background: var(--paper); color: var(--ink);
-      border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
-      font-size: 0.94rem; outline: none;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--vermilion); }
+    .rate-bar strong { font-size: 1.35rem; color: var(--foil-hi); }
 
-    .submit {
-      width: 100%; border: none; cursor: pointer; padding: 15px; border-radius: 999px;
-      background: var(--vermilion); color: #fff; font-family: "Syne", sans-serif;
-      font-weight: 800; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase;
+    .form-stack { display: grid; gap: 16px; }
+    .k-field { position: relative; }
+    .k-field label { display: block; font-size: 0.72rem; color: var(--foil); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 6px; }
+    .k-field input, .k-field select, .k-field textarea {
+      width: 100%; background: #08080c; color: var(--ink);
+      border: 1px solid var(--line); padding: 13px 14px; font-size: 0.92rem; outline: none;
     }
-    .submit:disabled { opacity: 0.65; cursor: not-allowed; }
-    .status { font-size: 0.8rem; color: var(--muted); text-align: center; }
+    .k-field::after {
+      content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
+      background: var(--grad-flare); transition: width 0.28s ease;
+    }
+    .k-field:focus-within::after { width: 100%; }
+    .k-field input:focus, .k-field select:focus, .k-field textarea:focus { border-color: rgba(230,184,92,0.5); }
+
+    .go-btn {
+      width: 100%; border: none; cursor: pointer; padding: 16px;
+      font-family: "Syne", sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #060608; background: var(--grad-foil);
+      clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    }
+    .go-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .status { font-size: 0.8rem; color: var(--dim); text-align: center; }
     .status.err { color: var(--err); }
 
-    .done {
-      display: none; text-align: center; padding: 26px 16px; border-radius: 18px;
-      background: rgba(21, 128, 61, 0.09); border: 1px solid rgba(21, 128, 61, 0.45);
+    .placed {
+      display: none; text-align: center; padding: 28px 16px;
+      border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.07);
     }
-    .done.show { display: block; }
-    .done h3 { color: var(--ok); font-size: 1.3rem; margin-bottom: 8px; }
-    .done p { margin-bottom: 16px; font-size: 0.92rem; }
-    .again {
-      border: 1px solid var(--ink); background: transparent; color: var(--ink);
-      padding: 10px 18px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    .placed.on { display: block; }
+    .placed h3 { color: var(--ok); font-size: 1.35rem; margin-bottom: 8px; }
+    .placed p { font-size: 0.92rem; margin-bottom: 16px; }
+    .again-btn {
+      border: 1px solid var(--line-foil); background: transparent; color: var(--foil-hi);
+      padding: 10px 18px; font-weight: 700; cursor: pointer;
     }
 
-    footer { text-align: center; padding: 26px 0; color: var(--muted); font-size: 0.82rem; }
-    footer a { color: var(--ink); text-decoration: none; font-weight: 700; }
+    footer { text-align: center; padding: 26px 0; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--dim); }
+    footer a { color: var(--foil-hi); text-decoration: none; }
 
     .dock {
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 440px; z-index: 95;
+      width: calc(100% - 24px); max-width: 440px; z-index: 90;
       display: flex; justify-content: space-between; align-items: center;
-      background: var(--ink); color: var(--paper); border-radius: 999px; padding: 8px 10px 8px 18px;
+      background: rgba(14, 14, 19, 0.95); border: 1px solid var(--line-foil); padding: 10px 12px 10px 16px;
     }
-    .dock strong { color: var(--vermilion); }
-    .dock a {
-      text-decoration: none; background: var(--vermilion); color: #fff;
-      font-weight: 700; font-size: 0.78rem; padding: 9px 18px; border-radius: 999px; white-space: nowrap;
-    }
+    .dock strong { color: var(--foil-hi); }
+    .dock a { text-decoration: none; font-size: 0.78rem; font-weight: 700; color: #060608; background: var(--grad-flare); padding: 9px 16px; }
   </style>
 </head>
 <body>
-  <div id="bar"></div>
+  <div id="progress"></div>
 
   <div id="splash" onclick="hideSplash()">
-    <div class="splash-kicker mono">CUT 01 // STUDIO</div>
-    <div class="mark"><span>AC</span></div>
-    <div class="splash-title">AI UNIQUE CREATIONS</div>
-    <div class="splash-gap mono" id="splashGap">OPENING EDITION...</div>
-    <div class="splash-skip">Tap anywhere to enter</div>
+    <div class="splash-tc mono">00:00:05:12 // VAULT</div>
+    <div class="aperture"><span>AC</span></div>
+    <div class="splash-brand">AI UNIQUE CREATIONS</div>
+    <div class="splash-status mono" id="splashStatus">OPENING FILM DESK...</div>
+    <div class="splash-skip">Tap anywhere to skip</div>
   </div>
 
   <header>
-    <div class="wrap nav">
-      <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="brand">@ai_unique_creations_<span>.</span></a>
-      <a href="#order" class="nav-btn">Place Order</a>
+    <div class="wrap hdr-inner">
+      <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="brand-link">@ai_unique_creations_</a>
+      <a href="#order" class="hdr-btn">Book Edit</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="kicker mono">Editorial Reel Desk • 9:16 HD</div>
-      <h1>Cuts That <span class="serif">Stay.</span></h1>
-      <div class="hero-grid">
-        <p>Logo reveals, beat-synced Instagram reels, and launch promos built for creators and stores starting at ₹199.</p>
-        <div class="cta-row">
-          <a href="#order" class="btn-vermilion">Start Order — ₹199+</a>
-          <a href="#deck" class="btn-ink">Swipe Packages</a>
-        </div>
+      <div class="slate-tag mono">FRAME 24FPS • REEL VAULT</div>
+      <h1>Kinetic Cuts<em>That Stop Thumbs.</em></h1>
+      <p class="hero-copy">Editorial logo reveals, beat-synced reels, and store launch combos crafted for creators and brands.</p>
+      <div class="hero-cta-row">
+        <a href="#order" class="btn-primary">Order From ₹199</a>
+        <a href="#reels" class="btn-ghost">Inspect Reels</a>
+      </div>
+
+      <div class="strip">
+        <div class="strip-cell"><b class="mono">₹199+</b><small>Base Rate</small></div>
+        <div class="strip-cell"><b class="mono">9:16</b><small>Reel Master</small></div>
+        <div class="strip-cell"><b class="mono">24-48H</b><small>Turnaround</small></div>
       </div>
     </section>
 
-    <section class="sec" id="deck">
-      <div class="sec-top">
-        <h2>Reel Deck</h2>
-        <span class="mono">SWIPE →</span>
+    <section class="sec" id="reels">
+      <div class="sec-head">
+        <h2>Slates &amp; Pricing</h2>
+        <span class="mono">01 / PACKAGES</span>
       </div>
-      <div class="deck-rail">
-        <article class="sheet lead">
+      <div class="reel-grid">
+        <article class="reel pick">
           <div>
-            <div class="sheet-num mono">01 / POPULAR</div>
-            <div class="sheet-price mono">₹199</div>
+            <div class="reel-top mono"><span>REEL-01</span><span>TOP PICK</span></div>
+            <div class="reel-price mono">₹199</div>
             <h3>Logo Promo Edit</h3>
-            <p>Animated emblem reveal with punchy audio hits and clean end slate.</p>
+            <p>Sharp animated emblem reveal with audio hits and clean end slate.</p>
           </div>
-          <a href="#order" class="sheet-btn" onclick="pickPkg('Logo Promo Edit (₹199)')">Select ₹199 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Logo Promo Edit (₹199)')">Load Slate →</a>
         </article>
-        <article class="sheet">
+
+        <article class="reel">
           <div>
-            <div class="sheet-num mono">02 / REEL</div>
-            <div class="sheet-price mono">₹299</div>
+            <div class="reel-top mono"><span>REEL-02</span><span>CREATOR</span></div>
+            <div class="reel-price mono">₹299</div>
             <h3>Insta Reel Edit</h3>
-            <p>High-retention cuts, kinetic captions, and fluid transitions.</p>
+            <p>Paced cuts, kinetic captions, and transition sync for daily reach.</p>
           </div>
-          <a href="#order" class="sheet-btn" onclick="pickPkg('Insta Reel Edit (₹299)')">Select ₹299 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Insta Reel Edit (₹299)')">Load Slate →</a>
         </article>
-        <article class="sheet">
+
+        <article class="reel">
           <div>
-            <div class="sheet-num mono">03 / CINEMA</div>
-            <div class="sheet-price mono">₹399</div>
+            <div class="reel-top mono"><span>REEL-03</span><span>CINEMA</span></div>
+            <div class="reel-price mono">₹399</div>
             <h3>Cinematic Promo Reel</h3>
-            <p>Color grading, speed ramps, and layered sound design.</p>
+            <p>Moody grading, speed ramps, and layered sound design for launches.</p>
           </div>
-          <a href="#order" class="sheet-btn" onclick="pickPkg('Cinematic Promo Reel (₹399)')">Select ₹399 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Cinematic Promo Reel (₹399)')">Load Slate →</a>
         </article>
-        <article class="sheet">
+
+        <article class="reel">
           <div>
-            <div class="sheet-num mono">04 / COMBO</div>
-            <div class="sheet-price mono">₹699</div>
+            <div class="reel-top mono"><span>REEL-04</span><span>FULL PACK</span></div>
+            <div class="reel-price mono">₹699</div>
             <h3>Logo + Promo + Branding</h3>
-            <p>Complete brand reel pack with logo intro and store outro.</p>
+            <p>Complete store identity reel pack with logo intro and brand outro.</p>
           </div>
-          <a href="#order" class="sheet-btn" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Select ₹699 →</a>
+          <a href="#order" class="reel-btn" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Load Combo →</a>
         </article>
       </div>
     </section>
 
     <section class="sec">
-      <div class="sec-top">
-        <h2>Workflow</h2>
-        <span class="mono">03 STEPS</span>
+      <div class="sec-head">
+        <h2>Pipeline</h2>
+        <span class="mono">02 / WORKFLOW</span>
       </div>
-      <div class="steps">
-        <div class="step"><b class="mono">01 / SUBMIT</b><h4>Share Details</h4><p>Name, Instagram ID, WhatsApp number, and package.</p></div>
-        <div class="step"><b class="mono">02 / COLLECT</b><h4>Direct Intake</h4><p>We message you directly to gather raw clips &amp; photos.</p></div>
-        <div class="step"><b class="mono">03 / EXPORT</b><h4>9:16 Delivery</h4><p>Final reel ready for Instagram Reels &amp; Stories.</p></div>
+      <div class="wf">
+        <div class="wf-box"><b class="mono">01 / LOCK</b><h4>Drop Your Handle</h4><p>Share your Insta ID, WhatsApp number, and target vibe.</p></div>
+        <div class="wf-box"><b class="mono">02 / GATHER</b><h4>Direct Clip Intake</h4><p>We ping you directly to collect raw photos &amp; clips cleanly.</p></div>
+        <div class="wf-box"><b class="mono">03 / MASTER</b><h4>HD Export</h4><p>Delivered in vertical 9:16 ready for Reels &amp; Stories.</p></div>
       </div>
     </section>
 
     <section class="sec" id="order">
-      <div class="sec-top">
-        <h2>Order Sheet</h2>
-        <span class="mono">DIRECT</span>
+      <div class="sec-head">
+        <h2>Order Console</h2>
+        <span class="mono">03 / BOOKING</span>
       </div>
-      <div class="sheet-form">
-        <div class="rate-line">
-          <span class="mono" style="font-size:0.78rem;color:var(--muted);">SELECTED RATE</span>
-          <strong class="mono" id="rateView">₹199</strong>
+
+      <div class="console">
+        <div class="rate-bar">
+          <span class="mono" style="font-size:0.78rem;color:var(--dim);">ACTIVE SLATE</span>
+          <strong class="mono" id="activeRate">₹199</strong>
         </div>
 
-        <form class="fields" id="orderForm" onsubmit="submitOrder(event)">
+        <form class="form-stack" id="orderForm" onsubmit="sendOrder(event)">
           <input type="hidden" name="access_key" id="web3Key" value="bcbaaa65-e920-4a4d-8327-65c2196f8a5a" />
-          <input type="hidden" name="subject" id="subjectField" value="Order Received - @ai_unique_creations_" />
-          <input type="hidden" name="from_name" value="AI Unique Creations Editorial" />
+          <input type="hidden" name="subject" id="mailSubject" value="Order Received - @ai_unique_creations_" />
+          <input type="hidden" name="from_name" value="AI Unique Creations Film-Vault" />
           <input type="checkbox" name="botcheck" style="display:none;" />
 
-          <div class="field">
-            <label for="name">Name / Brand Name</label>
-            <input id="name" name="name" type="text" required placeholder="e.g., Rahul / My Store" />
+          <div class="k-field">
+            <label for="name">Name / Brand</label>
+            <input id="name" name="name" type="text" required placeholder="e.g., SBG Collections" />
           </div>
-          <div class="field">
+          <div class="k-field">
             <label for="insta">Instagram ID</label>
-            <input id="insta" name="instagram_id" type="text" required placeholder="@yourpage" />
+            <input id="insta" name="instagram_id" type="text" required placeholder="@yourhandle" />
           </div>
-          <div class="field">
+          <div class="k-field">
             <label for="wa">WhatsApp Number</label>
             <input id="wa" name="whatsapp_number" type="tel" required placeholder="9876543210" />
           </div>
-          <div class="field">
+          <div class="k-field">
             <label for="pkg">Package</label>
             <select id="pkg" name="package" onchange="syncRate()">
               <option value="Logo Promo Edit (₹199)" data-rate="₹199">Logo Promo Edit — ₹199</option>
@@ -327,19 +376,19 @@
               <option value="Combo: Logo + Promo + Branding (₹699)" data-rate="₹699">Logo + Promo + Branding Combo — ₹699</option>
             </select>
           </div>
-          <div class="field">
-            <label for="brief">Short Brief / Requirements</label>
-            <textarea id="brief" name="message" rows="3" placeholder="Reference style, clip count, or deadline..."></textarea>
+          <div class="k-field">
+            <label for="brief">Creative Brief</label>
+            <textarea id="brief" name="message" rows="3" placeholder="Reference style, clip count, deadline..."></textarea>
           </div>
 
-          <button class="submit" id="submitBtn" type="submit">Place Order Now</button>
-          <div class="status mono" id="statusMsg">Instant confirmation — we'll reach out for media.</div>
+          <button class="go-btn" id="goBtn" type="submit">Place Order Now</button>
+          <div class="status mono" id="statusText">Direct desk intake — we'll reach out for media.</div>
         </form>
 
-        <div class="done" id="doneBox">
+        <div class="placed" id="placedBox">
           <h3>Your order has placed!</h3>
-          <p id="doneText"></p>
-          <button class="again" type="button" onclick="resetForm()">Place Another Order</button>
+          <p id="placedSummary"></p>
+          <button class="again-btn" type="button" onclick="resetForm()">New Order</button>
         </div>
       </div>
     </section>
@@ -347,12 +396,12 @@
 
   <footer>
     <div class="wrap">
-      © 2026 <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer">@ai_unique_creations_</a> • Editorial Edition
+      <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer">@ai_unique_creations_</a> • Film-Vault Edition
     </div>
   </footer>
 
   <div class="dock">
-    <span class="mono">FROM <strong id="dockRate">₹199</strong></span>
+    <span class="mono">From <strong id="dockRate">₹199</strong></span>
     <a href="#order">Place Order →</a>
   </div>
 
@@ -362,7 +411,7 @@
     window.addEventListener("scroll", () => {
       const el = document.documentElement;
       const max = el.scrollHeight - el.clientHeight;
-      document.getElementById("bar").style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + "%";
+      document.getElementById("progress").style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + "%";
     });
 
     function hideSplash() {
@@ -370,17 +419,17 @@
       if (s) s.classList.add("hide");
     }
     setTimeout(() => {
-      const g = document.getElementById("splashGap");
-      if (g) g.classList.add("show");
+      const st = document.getElementById("splashStatus");
+      if (st) st.classList.add("on");
     }, 5500);
     setTimeout(hideSplash, 7500);
 
     function syncRate() {
       const sel = document.getElementById("pkg");
       const rate = sel.options[sel.selectedIndex].dataset.rate || "₹199";
-      document.getElementById("rateView").textContent = rate;
+      document.getElementById("activeRate").textContent = rate;
       document.getElementById("dockRate").textContent = rate;
-      document.getElementById("subjectField").value = `Order Received - @ai_unique_creations_ (${sel.value})`;
+      document.getElementById("mailSubject").value = `Order Received - @ai_unique_creations_ (${sel.value})`;
     }
 
     function pickPkg(val) {
@@ -388,11 +437,11 @@
       syncRate();
     }
 
-    async function submitOrder(e) {
+    async function sendOrder(e) {
       e.preventDefault();
       const form = document.getElementById("orderForm");
-      const btn = document.getElementById("submitBtn");
-      const msg = document.getElementById("statusMsg");
+      const btn = document.getElementById("goBtn");
+      const status = document.getElementById("statusText");
       const key = document.getElementById("web3Key").value.trim();
 
       const name = document.getElementById("name").value.trim();
@@ -401,14 +450,14 @@
       const pkg = document.getElementById("pkg").value;
 
       if (!UUID_RE.test(key)) {
-        msg.classList.add("err");
-        msg.textContent = "Order key missing. DM @ai_unique_creations_.";
+        status.classList.add("err");
+        status.textContent = "Booking key missing. DM @ai_unique_creations_.";
         return;
       }
 
       syncRate();
-      msg.classList.remove("err");
-      msg.textContent = "SUBMITTING ORDER...";
+      status.classList.remove("err");
+      status.textContent = "TRANSMITTING ORDER...";
       btn.disabled = true;
       btn.textContent = "Submitting...";
 
@@ -426,15 +475,15 @@
         if (!res.ok || !data.success) throw new Error("fail");
 
         form.style.display = "none";
-        document.getElementById("doneText").textContent =
-          `${name} (${insta} • ${wa}) — ${pkg}. We'll reach out shortly for your media.`;
-        document.getElementById("doneBox").classList.add("show");
+        document.getElementById("placedSummary").textContent =
+          `${name} (${insta} • ${wa}) — ${pkg}. We'll reach out shortly for your clips.`;
+        document.getElementById("placedBox").classList.add("on");
       } catch (_) {
         clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = "Place Order Now";
-        msg.classList.add("err");
-        msg.textContent = "Could not place order right now. Try again or DM @ai_unique_creations_.";
+        status.classList.add("err");
+        status.textContent = "Could not send right now. Try again or DM @ai_unique_creations_.";
       }
     }
 
@@ -442,13 +491,13 @@
       const form = document.getElementById("orderForm");
       form.reset();
       syncRate();
-      const btn = document.getElementById("submitBtn");
+      const btn = document.getElementById("goBtn");
       btn.disabled = false;
       btn.textContent = "Place Order Now";
-      const msg = document.getElementById("statusMsg");
-      msg.classList.remove("err");
-      msg.textContent = "Instant confirmation — we'll reach out for media.";
-      document.getElementById("doneBox").classList.remove("show");
+      const status = document.getElementById("statusText");
+      status.classList.remove("err");
+      status.textContent = "Direct desk intake — we'll reach out for media.";
+      document.getElementById("placedBox").classList.remove("on");
       form.style.display = "grid";
     }
   </script>
