@@ -63,20 +63,21 @@
       background: var(--gold-grad); z-index: 10002; box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
     }
 
+    /* Pure black full-screen splash so no website text bleeds through */
     #splash {
-      position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.2), #040405 72%);
+      position: fixed; inset: 0; z-index: 99999;
+      background: #000000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px; transition: opacity 0.65s ease, visibility 0.65s ease;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .letterbox { position: absolute; left: 0; width: 100%; height: 26px; background: #000; }
-    .letterbox.top { top: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
-    .letterbox.bottom { bottom: 0; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+    .letterbox.top { top: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.14); }
+    .letterbox.bottom { bottom: 0; border-top: 1px solid rgba(212, 175, 55, 0.14); }
     .monogram {
       width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid var(--line-gold);
       display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 20px;
-      background: rgba(10, 10, 13, 0.92); box-shadow: 0 0 48px rgba(212, 175, 55, 0.28);
+      background: #000000; box-shadow: 0 0 48px rgba(212, 175, 55, 0.25);
       animation: logoKinetic 5.5s ease-in-out forwards;
     }
     .monogram::after {
@@ -252,7 +253,7 @@
     <div class="monogram"><span>AC</span></div>
     <div class="splash-kicker">Welcome to</div>
     <div class="splash-title">AiCreations</div>
-    <div class="splash-gap-note" id="splashGapNote">Opening Studio...</div>
+    <div class="splash-gap-note" id="splashGapNote">Entering Studio...</div>
     <div class="splash-hint">Tap anywhere to enter</div>
     <div class="letterbox bottom"></div>
   </div>
