@@ -452,13 +452,18 @@
       btn.disabled = true;
       btn.textContent = "Submitting Order...";
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             _subject: `New Order on AiCreations — ${pkg} (${price})`,
             _template: "table",
+            _captcha: "false",
             "Name / Brand": name,
             "Insta ID / WhatsApp": contact,
             "Package": pkg,
@@ -467,15 +472,21 @@
           })
         });
 
+        clearTimeout(timer);
         if (!res.ok) throw new Error("Submit failed");
 
         form.style.display = "none";
         summary.textContent = `${name}, your request for ${pkg} (${price}) is in. We'll reach out on ${contact}.`;
         successBox.classList.add("show");
       } catch (err) {
+        clearTimeout(timer);
+        const msg = `Hi @ai_unique_creations_!\nName/Brand: ${name}\nContact: ${contact}\nPackage: ${pkg} (${price})\nBrief: ${details || 'Not specified'}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).catch(() => {});
+        }
         btn.disabled = false;
         btn.textContent = "Place Order Now";
-        status.textContent = "Could not send right now. Please try again or DM @ai_unique_creations_.";
+        status.innerHTML = `Network delay — details copied! <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener" style="color:#f7de8c;font-weight:700;">Send in Instagram DM →</a>`;
       }
     }
 
