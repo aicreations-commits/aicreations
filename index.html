@@ -209,33 +209,41 @@
     .reel.pick .reel-btn { background: var(--grad-foil); color: #050507; border-color: transparent; }
     .reel.new-web .reel-btn { background: var(--grad-flare); color: #050507; border-color: transparent; }
 
-    /* Interactive Reel Preview Cards */
-    .preview-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    /* Vault QR Pass Card (replaces Watch on Insta) */
+    .qr-pass {
+      background: linear-gradient(155deg, rgba(230,184,92,0.12), rgba(12,12,16,0.9));
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line-foil); border-radius: 24px;
+      padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+      text-align: center;
     }
-    @media (min-width: 720px) { .preview-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
-    .preview-card {
-      position: relative; display: flex; flex-direction: column; justify-content: flex-end;
-      min-height: 190px; padding: 16px; border-radius: 20px; text-decoration: none; color: var(--ink);
-      border: 1px solid var(--line); overflow: hidden;
-      background: linear-gradient(155deg, rgba(230,184,92,0.22), rgba(12,12,16,0.94));
-      transition: transform 0.25s ease, border-color 0.25s ease;
+    @media (min-width: 720px) {
+      .qr-pass { flex-direction: row; text-align: left; justify-content: space-between; padding: 28px; }
     }
-    .preview-card:nth-child(2) { background: linear-gradient(155deg, rgba(255,94,58,0.22), rgba(12,12,16,0.94)); }
-    .preview-card:nth-child(3) { background: linear-gradient(155deg, rgba(255,240,189,0.16), rgba(12,12,16,0.94)); }
-    .preview-card:nth-child(4) { background: linear-gradient(155deg, rgba(230,184,92,0.18), rgba(255,94,58,0.12) 45%, rgba(12,12,16,0.94)); }
-    .preview-card:hover { transform: translateY(-4px); border-color: var(--line-foil); }
-    .play-ring {
-      position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
-      width: 46px; height: 46px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 1rem; color: var(--foil-hi);
-      background: rgba(5,5,7,0.55); border: 1px solid var(--line-foil);
-      backdrop-filter: blur(8px);
-      transition: transform 0.25s ease, background 0.25s ease;
+    .qr-frame {
+      width: 148px; height: 148px; border-radius: 18px; padding: 10px;
+      background: #f7f5f0; border: 2px solid var(--foil); flex-shrink: 0;
+      display: grid; place-items: center;
     }
-    .preview-card:hover .play-ring { transform: translate(-50%, -50%) scale(1.1); background: rgba(230,184,92,0.22); }
-    .preview-card span { font-size: 0.66rem; color: var(--foil); letter-spacing: 0.14em; text-transform: uppercase; }
-    .preview-card strong { font-size: 0.96rem; margin-top: 2px; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 10px; }
+    .qr-meta { max-width: 540px; }
+    .qr-meta .tag { font-size: 0.68rem; color: var(--foil); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; }
+    .qr-meta h3 { font-family: "Syne", sans-serif; font-size: 1.35rem; margin-bottom: 6px; }
+    .qr-meta p { font-size: 0.86rem; color: var(--dim); margin-bottom: 14px; }
+    .qr-url {
+      display: inline-block; padding: 8px 12px; border-radius: 10px;
+      background: #07070a; border: 1px solid var(--line); color: var(--foil-hi);
+      font-size: 0.76rem; word-break: break-all; margin-bottom: 14px;
+    }
+    .qr-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .qr-copy-btn {
+      border: none; cursor: pointer; font-weight: 700; font-size: 0.82rem; color: #050507;
+      background: var(--grad-foil); padding: 11px 20px; border-radius: 999px;
+    }
+    .qr-open-link {
+      text-decoration: none; font-weight: 600; font-size: 0.82rem; color: var(--ink);
+      border: 1px solid var(--line); background: var(--panel); padding: 11px 18px; border-radius: 999px;
+    }
 
     /* Workflow */
     .wf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -433,33 +441,30 @@
       </div>
     </section>
 
-    <!-- Upgrade 1: Interactive Reel Preview Cards -->
-    <section class="sec reveal" id="showcase">
+    <!-- Vault QR Pass Card (Swapped in place of Watch on Insta) -->
+    <section class="sec reveal" id="vault-pass">
       <div class="sec-head">
-        <h2>Watch on Insta</h2>
-        <span class="mono">02 / PREVIEW</span>
+        <h2>Vault Pass</h2>
+        <span class="mono">02 / SHARE</span>
       </div>
-      <div class="preview-grid">
-        <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="preview-card">
-          <div class="play-ring">▶</div>
-          <span class="mono">Reel 01</span>
-          <strong>Logo Reveal</strong>
-        </a>
-        <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="preview-card">
-          <div class="play-ring">▶</div>
-          <span class="mono">Reel 02</span>
-          <strong>Cinematic Edit</strong>
-        </a>
-        <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="preview-card">
-          <div class="play-ring">▶</div>
-          <span class="mono">Reel 03</span>
-          <strong>AI Transition</strong>
-        </a>
-        <a href="https://www.instagram.com/ai_unique_creations_/" target="_blank" rel="noopener noreferrer" class="preview-card">
-          <div class="play-ring">▶</div>
-          <span class="mono">Reel 04</span>
-          <strong>Promo Showcase</strong>
-        </a>
+      <div class="qr-pass">
+        <div class="qr-frame">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Faicreations-commits.github.io%2Fai-unique-creations%2F"
+            alt="QR Code for Ai_unique_creations_ order page"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',style:'color:#050507;font-weight:700;font-size:0.75rem;text-align:center',textContent:'SCAN DESK'}))"
+          />
+        </div>
+        <div class="qr-meta">
+          <div class="tag mono">Scan To Book</div>
+          <h3>Pocket Booking Pass</h3>
+          <p>Drop this QR on reel end-slates, story stickers, or poster prints so clients land straight on your order desk.</p>
+          <div class="qr-url mono" id="vaultUrl">https://aicreations-commits.github.io/ai-unique-creations/</div>
+          <div class="qr-actions">
+            <button type="button" class="qr-copy-btn" id="copyVaultBtn" onclick="copyVaultLink()">Copy Booking Link</button>
+            <a href="https://aicreations-commits.github.io/ai-unique-creations/" target="_blank" rel="noopener noreferrer" class="qr-open-link">Open Live Page →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -516,7 +521,7 @@
             </select>
           </div>
 
-          <!-- Upgrade 3: Smart Dynamic Website Fields -->
+          <!-- Smart Dynamic Website Fields -->
           <div id="webExtraFields">
             <div class="k-field">
               <label for="bizName">Business Name (Website)</label>
@@ -545,7 +550,7 @@
       </div>
     </section>
 
-    <!-- Upgrade 4: FAQ Accordion -->
+    <!-- FAQ Accordion -->
     <section class="sec reveal" id="faq">
       <div class="sec-head">
         <h2>Quick FAQ</h2>
@@ -574,7 +579,7 @@
     </div>
   </footer>
 
-  <!-- Upgraded Trust & Conversion Dock -->
+  <!-- Trust & Conversion Sticky Dock -->
   <div class="dock">
     <span class="mono">From <strong id="dockRate">₹199</strong></span>
     <div class="dock-actions">
@@ -602,7 +607,7 @@
     }, 5500);
     setTimeout(hideSplash, 7500);
 
-    // Upgrade 2: Smooth Scroll Reveal
+    // Smooth Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) e.target.classList.add("show");
@@ -610,7 +615,26 @@
     }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Upgrade 3: Sync Rate + Dynamic Website Fields
+    // Copy Vault Booking Link
+    async function copyVaultLink() {
+      const url = document.getElementById("vaultUrl").textContent.trim();
+      const btn = document.getElementById("copyVaultBtn");
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = "Copied ✓";
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        btn.textContent = "Copied ✓";
+      }
+      setTimeout(() => { btn.textContent = "Copy Booking Link"; }, 1800);
+    }
+
+    // Sync Rate + Dynamic Website Fields
     function syncRate() {
       const sel = document.getElementById("pkg");
       const rate = sel.options[sel.selectedIndex].dataset.rate || "₹199";
@@ -631,7 +655,7 @@
       syncRate();
     }
 
-    // Upgrade 4: FAQ Accordion
+    // FAQ Accordion
     document.querySelectorAll(".faq-q").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = btn.parentElement;
