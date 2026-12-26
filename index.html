@@ -155,95 +155,133 @@
     }
     .reveal.show { opacity: 1; transform: translateY(0); }
 
-    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
     .sec-head h2 { font-family: "Syne", sans-serif; font-size: clamp(1.5rem, 4.5vw, 2.2rem); }
     .sec-head span { font-size: 0.72rem; color: var(--foil); }
 
-    /* Swipeable Vault Deck on Mobile, Grid on Desktop */
-    .reel-grid {
-      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-bottom: 8px; scrollbar-width: none;
+    /* UNIQUE STUDIO RATE-CARD SYSTEM */
+    .filter-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
     }
-    .reel-grid::-webkit-scrollbar { display: none; }
-    @media (min-width: 780px) {
-      .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); overflow: visible; }
+    .f-pill {
+      border: 1px solid var(--line); background: var(--panel); color: var(--dim);
+      font-size: 0.74rem; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .reel {
-      flex: 0 0 min(82%, 260px); scroll-snap-align: start;
-      background: linear-gradient(170deg, rgba(255,255,255,0.045), rgba(12,12,16,0.82));
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line); border-radius: 22px; padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    .f-pill.active, .f-pill:hover {
+      color: #050507; background: var(--grad-foil); border-color: transparent;
     }
-    .reel:hover { border-color: var(--line-foil); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
-    .reel.pick {
-      border-color: var(--foil);
-      background: linear-gradient(165deg, rgba(230,184,92,0.14), rgba(12,12,16,0.86));
+
+    .rate-deck {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
-    .reel.new-web {
-      border-color: var(--flare);
-      background: linear-gradient(165deg, rgba(255,94,58,0.14), rgba(12,12,16,0.88));
-      box-shadow: 0 10px 28px rgba(255,94,58,0.14);
+    @media (min-width: 720px) {
+      .rate-deck { grid-template-columns: repeat(2, 1fr); }
+      .rate-card.span-2 { grid-column: span 2; }
     }
-    .reel-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: var(--foil); gap: 8px; }
+
+    .rate-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(255,255,255,0.045) 0%, rgba(12,12,16,0.92) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rate-card::before {
+      content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230,184,92,0.55), transparent);
+    }
+    .rate-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-foil);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+    }
+    .rate-card.hide-card { display: none; }
+
+    .rate-card.popular {
+      border-color: var(--line-foil);
+      background: linear-gradient(160deg, rgba(230,184,92,0.13) 0%, rgba(12,12,16,0.94) 100%);
+    }
+    .rate-card.new-web {
+      border-color: rgba(255,94,58,0.65);
+      background: linear-gradient(155deg, rgba(255,94,58,0.15) 0%, rgba(230,184,92,0.07) 48%, rgba(12,12,16,0.95) 100%);
+      box-shadow: 0 12px 32px rgba(255,94,58,0.15);
+    }
+
+    .rc-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .rc-code {
+      font-size: 0.68rem; color: var(--foil); letter-spacing: 0.14em;
+    }
+    .rc-tag {
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(230,184,92,0.14); color: var(--foil-hi); border: 1px solid var(--line-foil);
+    }
     .blink-badge {
-      padding: 3px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.64rem; font-weight: 800;
       letter-spacing: 0.08em; text-transform: uppercase;
       background: var(--flare); color: #050507;
       animation: badgeBlink 1.3s infinite ease-in-out;
       white-space: nowrap;
     }
     @keyframes badgeBlink {
-      0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(255,94,58,0.75); }
-      50% { opacity: 0.4; box-shadow: none; }
+      0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(255,94,58,0.8); }
+      50% { opacity: 0.42; box-shadow: none; }
     }
-    .reel-price { font-size: 2rem; font-weight: 700; color: var(--foil-hi); margin: 8px 0 4px; }
-    .reel h3 { font-size: 1.12rem; margin-bottom: 6px; }
-    .reel p { font-size: 0.84rem; color: var(--dim); }
-    .reel-btn {
-      text-decoration: none; text-align: center; font-size: 0.82rem; font-weight: 700;
-      padding: 11px 12px; border-radius: 999px; border: 1px solid var(--line-foil);
-      color: var(--foil-hi); background: rgba(230,184,92,0.06);
-    }
-    .reel.pick .reel-btn { background: var(--grad-foil); color: #050507; border-color: transparent; }
-    .reel.new-web .reel-btn { background: var(--grad-flare); color: #050507; border-color: transparent; }
 
-    /* Vault QR Pass Card (replaces Watch on Insta) */
-    .qr-pass {
-      background: linear-gradient(155deg, rgba(230,184,92,0.12), rgba(12,12,16,0.9));
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line-foil); border-radius: 24px;
-      padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px;
-      text-align: center;
+    .rc-title-row {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+      margin: 12px 0 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line);
     }
-    @media (min-width: 720px) {
-      .qr-pass { flex-direction: row; text-align: left; justify-content: space-between; padding: 28px; }
+    .rc-title-row h3 {
+      font-family: "Syne", sans-serif; font-size: 1.22rem; line-height: 1.2;
     }
-    .qr-frame {
-      width: 148px; height: 148px; border-radius: 18px; padding: 10px;
-      background: #f7f5f0; border: 2px solid var(--foil); flex-shrink: 0;
-      display: grid; place-items: center;
+    .rc-price {
+      font-size: 1.85rem; font-weight: 700; line-height: 1;
+      background: var(--grad-foil); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
     }
-    .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 10px; }
-    .qr-meta { max-width: 540px; }
-    .qr-meta .tag { font-size: 0.68rem; color: var(--foil); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; }
-    .qr-meta h3 { font-family: "Syne", sans-serif; font-size: 1.35rem; margin-bottom: 6px; }
-    .qr-meta p { font-size: 0.86rem; color: var(--dim); margin-bottom: 14px; }
-    .qr-url {
-      display: inline-block; padding: 8px 12px; border-radius: 10px;
-      background: #07070a; border: 1px solid var(--line); color: var(--foil-hi);
-      font-size: 0.76rem; word-break: break-all; margin-bottom: 14px;
+
+    .rc-specs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
     }
-    .qr-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .qr-copy-btn {
-      border: none; cursor: pointer; font-weight: 700; font-size: 0.82rem; color: #050507;
-      background: var(--grad-foil); padding: 11px 20px; border-radius: 999px;
+    .spec-chip {
+      font-size: 0.68rem; color: var(--dim); background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line); padding: 4px 9px; border-radius: 8px;
     }
-    .qr-open-link {
-      text-decoration: none; font-weight: 600; font-size: 0.82rem; color: var(--ink);
-      border: 1px solid var(--line); background: var(--panel); padding: 11px 18px; border-radius: 999px;
+
+    .rc-perks {
+      list-style: none; display: grid; gap: 6px;
     }
+    .rc-perks li {
+      font-size: 0.84rem; color: var(--dim); display: flex; align-items: flex-start; gap: 8px;
+    }
+    .rc-perks li::before {
+      content: "✦"; color: var(--foil); font-size: 0.72rem; margin-top: 2px; flex-shrink: 0;
+    }
+
+    .rc-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; font-size: 0.84rem; font-weight: 700;
+      padding: 13px 16px; border-radius: 999px;
+      border: 1px solid var(--line-foil); color: var(--foil-hi);
+      background: rgba(230,184,92,0.07);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .rc-cta:active { transform: scale(0.98); }
+    .rate-card.popular .rc-cta { background: var(--grad-foil); color: #050507; border-color: transparent; }
+    .rate-card.new-web .rc-cta { background: var(--grad-flare); color: #050507; border-color: transparent; }
 
     /* Workflow */
     .wf { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -370,7 +408,7 @@
       <p class="hero-copy">Luxury logo reveals, beat-synced Instagram reels, launch combos, and custom websites starting at ₹199.</p>
       <div class="hero-cta-row">
         <a href="#order" class="btn-primary">Order From ₹199</a>
-        <a href="#reels" class="btn-ghost">Swipe Packages</a>
+        <a href="#reels" class="btn-ghost">Explore Rate Card</a>
       </div>
 
       <div class="strip">
@@ -380,98 +418,143 @@
       </div>
     </section>
 
+    <!-- UNIQUE STUDIO RATE-CARD SECTION -->
     <section class="sec reveal" id="reels">
       <div class="sec-head">
-        <h2>Reel Vault</h2>
-        <span class="mono">SWIPE →</span>
+        <h2>Studio Rate Card</h2>
+        <span class="mono">01 / PACKAGES</span>
       </div>
-      <div class="reel-grid">
-        <article class="reel pick">
+
+      <div class="filter-bar" role="tablist">
+        <button type="button" class="f-pill active" onclick="filterPkgs('all', this)">All Packages (5)</button>
+        <button type="button" class="f-pill" onclick="filterPkgs('edit', this)">Video Edits</button>
+        <button type="button" class="f-pill" onclick="filterPkgs('bundle', this)">Combos &amp; Web</button>
+      </div>
+
+      <div class="rate-deck">
+        <article class="rate-card popular" data-cat="edit">
           <div>
-            <div class="reel-top mono"><span>01 / POPULAR</span></div>
-            <div class="reel-price mono">₹199</div>
-            <h3>Logo Promo Edit</h3>
-            <p>Sharp animated emblem reveal with audio hits and clean end slate.</p>
+            <div class="rc-head">
+              <span class="rc-code mono">SLATE 01 // INTRO</span>
+              <span class="rc-tag mono">Most Booked</span>
+            </div>
+            <div class="rc-title-row">
+              <h3>Logo Promo Edit</h3>
+              <div class="rc-price mono">₹199</div>
+            </div>
+            <div class="rc-specs mono">
+              <span class="spec-chip">9:16 / 16:9</span>
+              <span class="spec-chip">24H Delivery</span>
+            </div>
+            <ul class="rc-perks">
+              <li>Kinetic emblem reveal with beat-synced SFX</li>
+              <li>Custom color glow matched to your brand</li>
+              <li>Clean HD end-slate ready for Reels &amp; YouTube</li>
+            </ul>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Logo Promo Edit (₹199)')">Select ₹199 →</a>
+          <a href="#order" class="rc-cta" onclick="pickPkg('Logo Promo Edit (₹199)')">Book Logo Promo — ₹199 →</a>
         </article>
 
-        <article class="reel">
+        <article class="rate-card" data-cat="edit">
           <div>
-            <div class="reel-top mono"><span>02 / CREATOR</span></div>
-            <div class="reel-price mono">₹299</div>
-            <h3>Insta Reel Edit</h3>
-            <p>Paced cuts, kinetic captions, and transition sync for daily reach.</p>
+            <div class="rc-head">
+              <span class="rc-code mono">SLATE 02 // VIRAL CUT</span>
+              <span class="rc-tag mono">Creator Pick</span>
+            </div>
+            <div class="rc-title-row">
+              <h3>Insta Reel Edit</h3>
+              <div class="rc-price mono">₹299</div>
+            </div>
+            <div class="rc-specs mono">
+              <span class="spec-chip">9:16 60FPS</span>
+              <span class="spec-chip">24–36H Delivery</span>
+            </div>
+            <ul class="rc-perks">
+              <li>High-retention CapCut pacing &amp; beat transitions</li>
+              <li>Dynamic kinetic captions &amp; clean color grade</li>
+              <li>Optimized hook for maximum watch-time</li>
+            </ul>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Insta Reel Edit (₹299)')">Select ₹299 →</a>
+          <a href="#order" class="rc-cta" onclick="pickPkg('Insta Reel Edit (₹299)')">Book Insta Reel — ₹299 →</a>
         </article>
 
-        <article class="reel">
+        <article class="rate-card" data-cat="edit">
           <div>
-            <div class="reel-top mono"><span>03 / CINEMA</span></div>
-            <div class="reel-price mono">₹399</div>
-            <h3>Cinematic Promo Reel</h3>
-            <p>Moody grading, speed ramps, and layered sound design for launches.</p>
+            <div class="rc-head">
+              <span class="rc-code mono">SLATE 03 // AD FILM</span>
+              <span class="rc-tag mono">VFX + Ramps</span>
+            </div>
+            <div class="rc-title-row">
+              <h3>Cinematic Promo Reel</h3>
+              <div class="rc-price mono">₹399</div>
+            </div>
+            <div class="rc-specs mono">
+              <span class="spec-chip">4K / 1080p HD</span>
+              <span class="spec-chip">48H Delivery</span>
+            </div>
+            <ul class="rc-perks">
+              <li>Smooth speed ramps, AI VFX &amp; dramatic LUTs</li>
+              <li>Layered riser &amp; bass sound design for launches</li>
+              <li>1 free revision round included</li>
+            </ul>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Cinematic Promo Reel (₹399)')">Select ₹399 →</a>
+          <a href="#order" class="rc-cta" onclick="pickPkg('Cinematic Promo Reel (₹399)')">Book Cinematic Promo — ₹399 →</a>
         </article>
 
-        <article class="reel">
+        <article class="rate-card" data-cat="bundle">
           <div>
-            <div class="reel-top mono"><span>04 / COMBO</span></div>
-            <div class="reel-price mono">₹699</div>
-            <h3>Logo + Promo + Branding</h3>
-            <p>Complete store identity reel pack with logo intro and brand outro.</p>
+            <div class="rc-head">
+              <span class="rc-code mono">SLATE 04 // FULL KIT</span>
+              <span class="rc-tag mono">Best Value</span>
+            </div>
+            <div class="rc-title-row">
+              <h3>Logo + Promo + Branding</h3>
+              <div class="rc-price mono">₹699</div>
+            </div>
+            <div class="rc-specs mono">
+              <span class="spec-chip">3-in-1 Pack</span>
+              <span class="spec-chip">48H Delivery</span>
+            </div>
+            <ul class="rc-perks">
+              <li>Custom animated logo reveal + launch promo reel</li>
+              <li>Cohesive brand color palette &amp; typography kit</li>
+              <li>Built for new pages, shops &amp; personal brands</li>
+            </ul>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Select ₹699 →</a>
+          <a href="#order" class="rc-cta" onclick="pickPkg('Combo: Logo + Promo + Branding (₹699)')">Book Brand Combo — ₹699 →</a>
         </article>
 
-        <article class="reel new-web">
+        <article class="rate-card new-web span-2" data-cat="bundle">
           <div>
-            <div class="reel-top mono">
-              <span>05 / WEBSITE</span>
+            <div class="rc-head">
+              <span class="rc-code mono">SLATE 05 // WEB STUDIO</span>
               <span class="blink-badge">Newly Added</span>
             </div>
-            <div class="reel-price mono">₹1,500</div>
-            <h3>Website Creation</h3>
-            <p>Mobile-first portfolio or business booking site with animated intro &amp; direct order form.</p>
+            <div class="rc-title-row">
+              <h3>Website Creation</h3>
+              <div class="rc-price mono">₹1,500</div>
+            </div>
+            <div class="rc-specs mono">
+              <span class="spec-chip">Mobile-First</span>
+              <span class="spec-chip">Animated Intro</span>
+              <span class="spec-chip">Direct Order Form</span>
+              <span class="spec-chip">3–5 Days</span>
+            </div>
+            <ul class="rc-perks">
+              <li>Custom luxury portfolio or business booking website</li>
+              <li>Animated splash entrance + instant email order alerts</li>
+              <li>Fast mobile loading with zero monthly hosting fees</li>
+            </ul>
           </div>
-          <a href="#order" class="reel-btn" onclick="pickPkg('Website Creation (₹1,500)')">Select ₹1,500 →</a>
+          <a href="#order" class="rc-cta" onclick="pickPkg('Website Creation (₹1,500)')">Order Custom Website — ₹1,500 →</a>
         </article>
-      </div>
-    </section>
-
-    <!-- Vault QR Pass Card (Swapped in place of Watch on Insta) -->
-    <section class="sec reveal" id="vault-pass">
-      <div class="sec-head">
-        <h2>Vault Pass</h2>
-        <span class="mono">02 / SHARE</span>
-      </div>
-      <div class="qr-pass">
-        <div class="qr-frame">
-          <img
-            src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Faicreations-commits.github.io%2Fai-unique-creations%2F"
-            alt="QR Code for Ai_unique_creations_ order page"
-            onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',style:'color:#050507;font-weight:700;font-size:0.75rem;text-align:center',textContent:'SCAN DESK'}))"
-          />
-        </div>
-        <div class="qr-meta">
-          <div class="tag mono">Scan To Book</div>
-          <h3>Pocket Booking Pass</h3>
-          <p>Drop this QR on reel end-slates, story stickers, or poster prints so clients land straight on your order desk.</p>
-          <div class="qr-url mono" id="vaultUrl">https://aicreations-commits.github.io/ai-unique-creations/</div>
-          <div class="qr-actions">
-            <button type="button" class="qr-copy-btn" id="copyVaultBtn" onclick="copyVaultLink()">Copy Booking Link</button>
-            <a href="https://aicreations-commits.github.io/ai-unique-creations/" target="_blank" rel="noopener noreferrer" class="qr-open-link">Open Live Page →</a>
-          </div>
-        </div>
       </div>
     </section>
 
     <section class="sec reveal">
       <div class="sec-head">
         <h2>Pipeline</h2>
-        <span class="mono">03 / WORKFLOW</span>
+        <span class="mono">02 / WORKFLOW</span>
       </div>
       <div class="wf">
         <div class="wf-box"><b class="mono">01 / LOCK</b><h4>Drop Your Handle</h4><p>Share your Insta ID, WhatsApp number, and target vibe.</p></div>
@@ -483,7 +566,7 @@
     <section class="sec reveal" id="order">
       <div class="sec-head">
         <h2>Order Console</h2>
-        <span class="mono">04 / BOOKING</span>
+        <span class="mono">03 / BOOKING</span>
       </div>
 
       <div class="console">
@@ -554,7 +637,7 @@
     <section class="sec reveal" id="faq">
       <div class="sec-head">
         <h2>Quick FAQ</h2>
-        <span class="mono">05 / INFO</span>
+        <span class="mono">04 / INFO</span>
       </div>
       <div class="faq-list">
         <div class="faq-item">
@@ -615,23 +698,17 @@
     }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Copy Vault Booking Link
-    async function copyVaultLink() {
-      const url = document.getElementById("vaultUrl").textContent.trim();
-      const btn = document.getElementById("copyVaultBtn");
-      try {
-        await navigator.clipboard.writeText(url);
-        btn.textContent = "Copied ✓";
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        btn.textContent = "Copied ✓";
-      }
-      setTimeout(() => { btn.textContent = "Copy Booking Link"; }, 1800);
+    // Package Filter Tabs
+    function filterPkgs(cat, btn) {
+      document.querySelectorAll(".f-pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".rate-card").forEach((card) => {
+        if (cat === "all" || card.dataset.cat === cat) {
+          card.classList.remove("hide-card");
+        } else {
+          card.classList.add("hide-card");
+        }
+      });
     }
 
     // Sync Rate + Dynamic Website Fields
